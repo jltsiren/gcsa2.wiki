@@ -1,5 +1,3 @@
-# Data model
-
 ## Different graphs
 
 The **original graph** is the graph that is relevant to the user. It is a directed graph with **string labels** in its nodes. A **position** in the original graph is the combination of information required to specify a single character. In the simple case, the position contains just the **identifier** of a node and the **offset** within the label of the node. The position may contain other information, such as node **orientation** (forward or reverse complement).
