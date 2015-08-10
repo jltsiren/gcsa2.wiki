@@ -1,5 +1,3 @@
-# Version history
-
 ## Current version
 
 * Support for binary graph format and multiple graph files.
