@@ -1,6 +1,7 @@
 ## Current version
 
 * Support for binary graph format and multiple graph files.
+* Support for node orientations.
 * Multithreaded `mergePaths()` and `GCSA::mergeByLabel()`.
 
 ## Releases
