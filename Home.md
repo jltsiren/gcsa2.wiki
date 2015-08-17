@@ -1,8 +1,7 @@
 This wiki is going to contain the documentation.
 
 * [[Data model|DataModel]]
-* Input specifications
-* File formats
+* [[Graph formats|GraphFormat]]
 * Construction interface
 * Query interface
 * [[Version history|VersionHistory]]
