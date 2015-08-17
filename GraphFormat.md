@@ -9,6 +9,7 @@
 
 ### General
 
+* The **extension** for a graph in binary format is `.graph`.
 * Every field is an **unsigned 64-bit integer**. The bulk of the file is in native GCSA input format.
 * Each input file consists of one or more **sections**. Each section starts with a **header**, followed by **data**. Multiple files with the same kmer length can be **concatenated** into a single file.
 
@@ -45,3 +46,25 @@
 * If the path has **multiple extension nodes**, **separate** `KMer` objects with different `to` fields must be created for each of them. The `succ` field of the `key` may encode all extension node labels or just the one corresponding to this object, whichever is more convenient.
 
 ## Text format (for debugging purposes)
+
+### General
+
+* The **extension** for a graph in text format is `.gcsa2`. This will probably change in the future.
+* Each **path** is encoded as one or more **lines**. Each line consists of **five fields**, separated by tabs: **path label**, **start node**, **predecessor labels**, **extension node labels**, and **extension nodes**.
+* Because parsing each line takes a few microseconds, the text format is only suitable for **debugging purposes**.
+* Multiple files can be **concatenated** to form a single file.
+
+### Label
+
+* The label is encoded as a **byte string**.
+
+### Nodes
+
+* The **position** corresponding to a **node** is encoded as `id:offset` (for **forward orientation**) or as `id:-offset` (for **reverse complement orientation**).
+* See the binary format for further information about the **identifier**, the **offset**, and the **orientation**.
+* If a path has **multiple extension nodes**, the nodes can be **separated by commas** or encoded on **different lines**.
+
+## Predecessor and extension labels
+
+* The labels are encoded as strings of **comma-separated characters**.
+* If a path is represented as **multiple lines**, each line can have all possible extension labels or only those corresponding to the extension nodes on that line, whichever is more convenient.
