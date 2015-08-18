@@ -2,7 +2,7 @@
 
 * Support for binary graph format and multiple graph files.
 * Support for node orientations.
-* Multithreaded `mergePaths()` and `GCSA::mergeByLabel()`.
+* Multithreaded `joinPaths()`, `mergePaths()`, and `GCSA::mergeByLabel()`.
 * Separate implementation for de Bruijn graphs to speed up edge generation in `GCSA::build()`.
 
 ## Releases
@@ -23,7 +23,7 @@
 ## Future work
 
 * Optimizations
-  * Multithreaded `joinPaths()`, `GCSA::build()`, and `GCSA::sample()`.
+  * Multithreaded `GCSA::build()` and `GCSA::sample()`.
   * The size of a `PathNode` can be reduced to 16 bytes with a more efficient encoding for the *(id,offset)* pairs.
   * Semi-external construction. `joinPaths()` can be done for each chromosome separately. `mergePaths()`, `GCSA::mergeByLabel()`, `GCSA::build()`, and `GCSA::sample()` are all essentially sequential scans.
   * More space-efficient index representation.
