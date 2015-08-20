@@ -1,7 +1,5 @@
-This wiki is going to contain the documentation.
-
 * [[Data model|DataModel]]
 * [[Graph formats|GraphFormat]]
-* Construction interface
-* Query interface
+* [[Construction interface|ConstructionInterface]]
+* [[Query interface|QueryInterface]]
 * [[Version history|VersionHistory]]
