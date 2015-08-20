@@ -1,0 +1,5 @@
+Query `find(P)` returns the **lexicographic range** of path nodes matching **pattern** *P*. The pattern can be a pair of random-access iterators (e.g. those returned by `pattern.begin()` and `pattern.end()`), a container with random-access iterators (e.g. `std::string`, `std::vector`, or `sdsl::int_vector`), or a character pointer with string length.
+
+Query `locate(i, results)` returns the set of **start nodes** (in the original graph) of the paths corresponding to the path node with **lexicographic rank** *i*. Query `locate(range_type(sp,ep), results)` does the same for **lexicographic range** *[sp,ep]*. Optional parameter `append` tells what should be done with the existing contents of the result vector (clear the vector or append to the existing results). Optional parameter `sort` tells whether the results should be sorted and any duplicates filtered out after the query.
+
+The low-level interface and the graph navigation operations are still subject to change.
