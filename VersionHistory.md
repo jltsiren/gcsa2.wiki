@@ -1,11 +1,12 @@
-## Current version
-
-* Support for binary graph format and multiple graph files.
-* Support for node orientations.
-* Multithreaded `joinPaths()`, `mergePaths()`, and `GCSA::mergeByLabel()`.
-* Separate implementation for de Bruijn graphs to speed up edge generation in `GCSA::build()`.
-
 ## Releases
+
+### v0.3 (2015-08-20)
+
+* The third pre-release.
+* Binary input format with support for multiple input files.
+* Support for node orientations.
+* Faster construction due to multithreaded `joinPaths()`, `mergePaths()`, and `GCSA::mergeByLabel()`.
+* Separate implementation for de Bruijn graphs to speed up edge generation in `GCSA::build()`.
 
 ### v0.2 (2015-07-16)
 
@@ -52,4 +53,3 @@
   * Full GCSA.
   * Determinize the graph, using the multi-sampling approach to map back to original positions.
 * A paper describing the new algorithmic ideas.
-* Documentation in the wiki.
