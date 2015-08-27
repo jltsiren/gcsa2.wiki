@@ -2,7 +2,7 @@
 
 * All **paths** must have the **same length**. Paths ending at the sink node must be **padded** with `$`s.
 * Using excessively large node identifiers is probably a bad idea. The identifiers of different nodes do not have to form a contiguous range.
-* GCSA does not use node orientations, so they can also be encoded in ndoe identifiers. It is probably a bad idea to use the reverse complement orientation for the source node and the sink node.
+* GCSA does not use node orientations, so the orientations can also be encoded in node identifiers. It is probably a bad idea to use the reverse complement orientation for the source node and the sink node.
 * Node **offsets** can be from 0 to 1023. The offsets must start from 0 and be **contiguous** for the same node of the original graph.
 
 ## Binary format (default)
