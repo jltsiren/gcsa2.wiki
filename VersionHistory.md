@@ -23,6 +23,10 @@
 
 ## Future work
 
+* Construction steps
+  * `joinPaths()` -> `extend()`
+  * `mergePaths()` -> `prune()`
+  * `mergeByLabel()` -> `merge()`
 * Optimizations
   * Multithreaded `GCSA::build()` and `GCSA::sample()`.
   * The size of a `PathNode` can be reduced to 16 bytes with a more efficient encoding for the *(id,offset)* pairs.
