@@ -34,6 +34,9 @@
   * More space-efficient index representation.
   * Sample compression. More efficient encoding for the *(id,offset)* pairs would already help.
   * Determine when nodes have to be prefix-sorted and when we can make them prefix-range-sorted.
+* Forward navigation in a de Bruijn graph.
+  * Find the successor of node *i* with label ending with character *c*.
+  * Just store the successor values from `key_type` for each node and use them to determine which forward edge is the correct one.
 * Generalizations
   * Make index construction work with 0 doubling steps.
   * Support for larger alphabets.
