@@ -44,7 +44,7 @@
 
 * Encodes an **extension node** of the path in the same way as `from`.
 * If the path has **multiple extension nodes**, **separate** `KMer` objects with different `to` fields must be created for each of them. The `succ` field of the `key` may encode all extension node labels or just the one corresponding to this object, whichever is more convenient.
-* If the path **cannot be extended** because it ends at the sink node (it ends with one or more `$`s), it must be marked with `KMer::makeSorted()`. The key must still contain the successor character (`#` for the path starting at the sink node; `$` otherwise).
+* If the path **cannot be extended** because it ends at the sink node (it ends with one or more `$`s), it must be marked with `KMer::makeSorted()`. This is **automatically done** when the file is loaded with `readKMers()`.
 
 ## Text format (for debugging purposes)
 
