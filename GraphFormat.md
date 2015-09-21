@@ -44,6 +44,7 @@
 
 * Encodes an **extension node** of the path in the same way as `from`.
 * If the path has **multiple extension nodes**, **separate** `KMer` objects with different `to` fields must be created for each of them. The `succ` field of the `key` may encode all extension node labels or just the one corresponding to this object, whichever is more convenient.
+* If the path **cannot be extended** because it ends at the sink node (it ends with one or more `$`s), it must be marked with `KMer::makeSorted()`. The key must still contain the successor character (`#` for the path starting at the sink node; `$` otherwise).
 
 ## Text format (for debugging purposes)
 
@@ -64,7 +65,7 @@
 * See the binary format for further information about the **identifier**, the **offset**, and the **orientation**.
 * If a path has **multiple extension nodes**, the nodes can be **separated by commas** or encoded on **different lines**.
 
-## Predecessor and extension labels
+### Predecessor and extension labels
 
 * The labels are encoded as strings of **comma-separated characters**.
 * If a path is represented as **multiple lines**, each line can have all possible extension labels or only those corresponding to the extension nodes on that line, whichever is more convenient.
