@@ -37,6 +37,9 @@
 * Forward navigation in a de Bruijn graph.
   * Find the successor of node *i* with label ending with character *c*.
   * Just store the successor values from `key_type` for each node and use them to determine which forward edge is the correct one.
+* High-level queries that require new low-level operations
+  * Compare the kmer sets between two GCSAs. The algorithm is similar to building the rank array in BWT-merge.
+  * Efficient counting queries. A generalization of Sadakane's document counting structure should work.
 * Generalizations
   * Make index construction work with 0 doubling steps.
   * Support for larger alphabets.
