@@ -22,8 +22,32 @@ Grossi and Vitter originally presented their **compressed suffix array (CSA)** [
 
 A bit later, Ferragina and Manzini presented the **FM-index (FMI)** [2] in FOCS 2000. They **simulated** the functionality of a suffix array by using the **Burrows-Wheeler transform (BWT)** [3]. `find()` queries were done without the original text by using **backward searching**, which was based on `rank()` queries on the BWT. `locate()` queries were solved by moving backwards in the text until the nearest **sampled pointer** by using `access()` and `rank()` on the BWT. `extract()` queries worked in a similar way as `locate()` queries.
 
+Sadakane proposed a **simplified** version of the **compressed suffix array** that did not require the original text [4] in ISAAC 2000. Later he showed how to use **backward searching** with a CSA [5] in SODA 2002. All later compressed suffix arrays are based on these improvements.
+
+Sadakane's CSA is based on function *Ψ* such that *SA[Ψ(i)] = SA[i]+1*. If *SA[sp,ep]* is the range of suffixes starting with character *c*, then by definition *BWT[Ψ(i)] = c* for all *i* in that range. Therefore Sadakane's compressed suffix array encodes the BWT using **indicator bitvectors** *Bc* such that *Bc[i]=1* iff *BWT[i]=c*. Hence we can interpret it as using `rank()` on BWT for `find()` and `select()` on BWT for `locate()` and `extract()`.
+
+## Terminology
+
+The following is a best attempt at capturing the use of terms "compressed suffix array" and "FM-index" in computer science literature:
+
+* **compressed suffix array (1):** A descriptive term for any space-efficient text index with similar functionality as the suffix array.
+* **compressed suffix array (2):** A BWT-based compressed suffix array (1) using `rank()` for `find()` and `select()` for `locate()` and `extract()`.
+* **FM-index:** A compressed suffix array (1) using `rank()` for `find()` and both `access()` and `rank()` for `locate()` and `extract()`.
+
+The main difference between a compressed suffix array (2) and an FM-index is therefore the **relative performance** of `access()` and `select()` queries on the BWT. We can classify the existing general-purpose BWT-based indexes for graphs as follows:
+
+* **GCSA** [6] is a compressed suffix array (2). (It was originally called a graph CSA.)
+* The **Succinct de Bruijn Graph** [7] is an FM-index.
+* The **Graph FM-index** in HISAT2 [8] is an FM-index.
+* **GCSA2** is an FM-index.
+
 ## References
 
 1. Roberto Grossi and Jeffrey Scott Vitter: **Compressed Suffix Arrays and Suffix Trees with Applications to Text Indexing and String Matching**. SIAM Journal on Computing 35(2):378-407, 2005.
 2. Paolo Ferragina and Giovanni Manzini: **Indexing compressed text**. Journal of the ACM 52(4):552-581, 2005.
 3. Michael Burrows and David J. Wheeler: **A block sorting lossless data compression algorithm**. Technical report 124, Digital Equipment Corporation, 1994.
+4. Kunihiko Sadakane: **New text indexing functionalities of compressed suffix arrays**. Journal of Algorithms 48:294-313, 2003.
+5. Kunihiko Sadakane: **Succinct Representations of *lcp* Information and Improvements in the Compressed Suffix Arrays**. Proc. SODA 2002, pp. 225-232, SIAM, 2002.
+6. Jouni Sirén, Niko Välimäki, and Veli Mäkinen: **Indexing Graphs for Path Queries with Applications in Genome Research**. IEEE/ACM Transactions on Computational Biology and Bioinformatics 11(2):375-388, 2014.
+7. Alexander Bowe, Taku Onodera, Kunihiko Sadakane, and Tetsuo Shibuya: **Succinct de Bruijn Graphs**. Proc. WABI 2012, pp. 225-235, Springer, 2012.
+8. Daewhan Kim et al: **HISAT2**. [https://ccb.jhu.edu/software/hisat2/](https://ccb.jhu.edu/software/hisat2/)
