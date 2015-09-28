@@ -28,7 +28,7 @@ Sadakane's CSA is based on function *Ψ* such that *SA[Ψ(i)] = SA[i]+1*. If *SA
 
 ## Terminology
 
-The following is a best attempt at capturing the use of terms "compressed suffix array" and "FM-index" in computer science literature:
+The following is a best attempt in capturing the use of terms "compressed suffix array" and "FM-index" in computer science literature:
 
 * **compressed suffix array (1):** A descriptive term for any space-efficient text index with similar functionality as the suffix array.
 * **compressed suffix array (2):** A BWT-based compressed suffix array (1) using `rank()` for `find()` and `select()` for `locate()` and `extract()`.
@@ -36,7 +36,7 @@ The following is a best attempt at capturing the use of terms "compressed suffix
 
 The main difference between a compressed suffix array (2) and an FM-index is therefore the **relative performance** of `access()` and `select()` queries on the BWT. We can classify the existing general-purpose BWT-based indexes for graphs as follows:
 
-* **GCSA** [6] is a compressed suffix array (2). (It was originally called a graph CSA.)
+* **GCSA** [6] is a compressed suffix array (2). (It was originally called Graph CSA.)
 * The **Succinct de Bruijn Graph** [7] is an FM-index.
 * The **Graph FM-index** in HISAT2 [8] is an FM-index.
 * **GCSA2** is an FM-index.
