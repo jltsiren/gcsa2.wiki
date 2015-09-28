@@ -32,7 +32,7 @@ The following is a best attempt in capturing the use of terms "compressed suffix
 
 * **compressed suffix array (1):** A descriptive term for any space-efficient text index with similar functionality as the suffix array.
 * **compressed suffix array (2):** A BWT-based compressed suffix array (1) using `rank()` for `find()` and `select()` for `locate()` and `extract()`.
-* **FM-index:** A compressed suffix array (1) using `rank()` for `find()` and both `access()` and `rank()` for `locate()` and `extract()`.
+* **FM-index:** A BWT-based compressed suffix array (1) using `rank()` for `find()` and both `access()` and `rank()` for `locate()` and `extract()`.
 
 The main difference between a compressed suffix array (2) and an FM-index is therefore the **relative performance** of `access()` and `select()` queries on the BWT. We can classify the existing general-purpose BWT-based indexes for graphs as follows:
 
