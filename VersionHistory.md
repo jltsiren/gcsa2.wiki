@@ -28,6 +28,7 @@
   * `mergePaths()` -> `prune()`
   * `mergeByLabel()` -> `merge()`
 * Optimizations
+  * `bit_vector_il` is faster than `bit_vector` when there are (far) more `rank()` than `select()` queries.
   * Multithreaded `GCSA::build()` and `GCSA::sample()`.
   * The size of a `PathNode` can be reduced to 16 bytes with a more efficient encoding for the *(id,offset)* pairs.
   * Semi-external construction. `joinPaths()` can be done for each chromosome separately. `mergePaths()`, `GCSA::mergeByLabel()`, `GCSA::build()`, and `GCSA::sample()` are all essentially sequential scans.
@@ -54,6 +55,8 @@
   * Temporary file location.
 * Compilation options
   * Use 32-bit or 64-bit node identifiers in `PathNode`.
+* Switch from OpenMP to C++11 threads.
+  * This requires a space-efficient multithreaded replacement to `std::sort()`.
 * "Slow mode"
   * Include optional edges in the graph and find matches that contain exactly one optional edge.
   * Moves some complexity from index construction to queries.
