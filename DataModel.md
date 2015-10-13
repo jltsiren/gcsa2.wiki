@@ -4,7 +4,9 @@ The **original graph** is the graph that is relevant to the user. It is a direct
 
 The **input graph** is a directed graph with **character labels**. As the name suggests, it is the graph that is given to GCSA as input. It can be useful to think the input graph as a **finite automaton**, encoding information of type "If we are in node *x* and observe character *c*, which nodes we can end up in?". Each **node** of the input graph corresponds to a position in the original graph. Each node must have at least one **incoming edge** and one **outgoing edge**. For best results, nodes on unary paths should have successive identifiers.
 
-GCSA transforms the input graph into a **path graph**, which is then indexed. The path graph is a **prefix-sorted graph**, which is a generalization of **de Bruijn graphs**. The nodes of the path graph are called **path nodes**. Each of them corresponds to a set of **paths** in the input graph, and the **label** of the path node is the same as the label of those paths. The labels do not **intersect**: no label is a prefix of another label. The **order** of the path graph is similar to the order of a de Bruijn graph. It defines an upper bound for query length in GCSA.
+GCSA transforms the input graph into a **path graph**, which is then indexed. The nodes of the path graph are called **path nodes**. Each of them corresponds to a set of **paths** in the input graph, and the **label** of the path node is the same as the label of those paths. The labels do not **intersect**: no label is a prefix of another label. The **order** of the path graph is similar to the order of a **de Bruijn graph**. It defines an upper bound for query length in GCSA. Longer queries can be supported, but they may result in **false positives**.
+
+The path graph is a **pruned de Bruijn graph**. A pruned de Bruijn graph may use node labels that are shorter than the order of the graph, if a shorter label **uniquely defines** the **start node** of the corresponding path in the input graph.
 
 ## Further constrains
 
