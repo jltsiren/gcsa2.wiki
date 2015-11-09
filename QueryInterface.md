@@ -1,5 +1,22 @@
-Query `find(P)` returns the **lexicographic range** of path nodes matching **pattern** *P*. The pattern can be a pair of random-access iterators (e.g. those returned by `pattern.begin()` and `pattern.end()`), a container with random-access iterators (e.g. `std::string`, `std::vector`, or `sdsl::int_vector`), or a character pointer with string length.
+## High-level queries
 
-Query `locate(i, results)` returns the set of **start nodes** (in the original graph) of the paths corresponding to the path node with **lexicographic rank** *i*. Query `locate(range_type(sp,ep), results)` does the same for **lexicographic range** *[sp,ep]*. Optional parameter `append` tells what should be done with the existing contents of the result vector (clear the vector or append to the existing results). Optional parameter `sort` tells whether the results should be sorted and any duplicates filtered out after the query.
+* `find(P)` returns the **lexicographic range** of path nodes matching **pattern** *P*. The pattern can be a pair of random-access iterators (e.g. those returned by `pattern.begin()` and `pattern.end()`), a container with random-access iterators (e.g. `std::string`, `std::vector`, or `sdsl::int_vector`), or a character pointer with string length.
+* `count(sp, ep)` determines the number of distinct **start nodes** in **lexicographic range** *[sp,ep]*. ***This query has not been implemented yet!***
+* `locate(i, results)` returns the set of **start nodes** (in the input graph) of the paths corresponding to the path node with **lexicographic rank** *i*. Optional parameter `append` tells what should be done with the existing contents of the result vector (clear the vector or append to the existing results). Optional parameter `sort` tells whether the results should be sorted and any duplicates filtered out after the query.
+* `locate(range_type(sp, ep), results)` does the same for **lexicographic range** *[sp,ep]*.
 
-The low-level interface and the graph navigation operations are still subject to change.
+## Low-level queries
+
+### Statistics
+
+* `size()` returns the number of **path nodes**.
+* `edge_count()` returns the number of **edges** in the path graph.
+* `order()` returns the **order** of the path graph. Queries longer than the order may produce false positives (but no false negatives).
+
+### Searching
+
+* `charRange(comp)` returns the **lexicographic range** of paths starting with **comp value** `comp`.
+* `LF(range, comp)` returns the **predecessors** of the given **lexicographic range** of paths starting with **comp value** `comp`.
+* `LF(path_node)` returns a **predecessor** of the given **path**.
+
+The remaining queries are subject to change.
