@@ -1,3 +1,7 @@
+## Current version
+
+* The order of the graph is no longer a hard limit for query length.
+
 ## Releases
 
 ### v0.3 (2015-08-20)
