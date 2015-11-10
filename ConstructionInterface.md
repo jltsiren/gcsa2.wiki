@@ -1,4 +1,4 @@
-**Warning:** The optional arguments will change eventually.
+***WARNING: The construction interface is going to change completely!***
 
 The primary GCSA constructor takes up to five parameters:
 
