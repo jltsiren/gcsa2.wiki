@@ -27,35 +27,42 @@
 
 ## Future work
 
-* Construction steps
-  * `joinPaths()` -> `extend()`
-  * `mergePaths()` -> `prune()`
-  * `mergeByLabel()` -> `merge()`
+### Planned for v0.4 (pre-release)
+
+* Disk-based construction.
+
+### Planned for v0.5 (release)
+
+* Freeze the first version of index format.
+* Freeze the low-level interface.
+* Better time/space trade-offs:
+  * Use the faster `bit_vector_il` instead of `bit_vector` when there are far more `rank()` queries than `select()` queries.
+  * Use compressed bitvectors `rrr_vector` and/or `sd_vector` in certain places?
+  * Sample compression using `sd_vector`?
+* Fix `extendRange()` to make `prune()` more effective, reducing index size.
+
+### Planned for v0.6 (release)
+
+* High-level queries that require new low-level operations
+  * Compare the kmer sets between two GCSAs. The algorithm is similar to building the rank array in BWT-merge.
+  * Efficient counting queries. A generalization of Sadakane's document counting structure should work.
+
+### Other ideas
+
 * Optimizations
-  * `bit_vector_il` is faster than `bit_vector` when there are (far) more `rank()` than `select()` queries.
-  * Multithreaded `GCSA::build()` and `GCSA::sample()`.
   * The size of a `PathNode` can be reduced to 16 bytes with a more efficient encoding for the *(id,offset)* pairs.
-  * Semi-external construction. `joinPaths()` can be done for each chromosome separately. `mergePaths()`, `GCSA::mergeByLabel()`, `GCSA::build()`, and `GCSA::sample()` are all essentially sequential scans.
-  * More space-efficient index representation.
-  * Sample compression. More efficient encoding for the *(id,offset)* pairs would already help.
   * Determine when nodes have to be prefix-sorted and when we can make them prefix-range-sorted.
 * Forward navigation in a de Bruijn graph.
   * Find the successor of node *i* with label ending with character *c*.
   * Just store the successor values from `key_type` for each node and use them to determine which forward edge is the correct one.
-* High-level queries that require new low-level operations
-  * Compare the kmer sets between two GCSAs. The algorithm is similar to building the rank array in BWT-merge.
-  * Efficient counting queries. A generalization of Sadakane's document counting structure should work.
 * Generalizations
   * Make index construction work with 0 doubling steps.
   * Support for larger alphabets.
   * Support for inputs other than vg paths.
   * Sampling when starting positions are just node ids without offsets.
 * Interface
-  * Low-level interface.
   * Graph navigation operations.
 * Construction parameters
-  * Split the size limit into memory limit and disk space limit.
-  * What to do when the limits are exceeded? (Index the previous generation or fail.)
   * Temporary file location.
 * Compilation options
   * Use 32-bit or 64-bit node identifiers in `PathNode`.
