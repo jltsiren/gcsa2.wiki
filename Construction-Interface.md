@@ -2,7 +2,7 @@
 
 The primary GCSA constructor takes up to five parameters:
 
-* `std::vector<KMer>& kmers` contains the **input graph** (see [[GraphFormat]]).
+* `std::vector<KMer>& kmers` contains the **input graph** (see [[Graph Formats]]).
 * `size_type kmer_length` is the **length** of the paths.
 * `size_type doubling_steps` (optional; default 3) is the number of **doubling steps** to perform. The implementation currently supports 1-3 steps.
 * `size_type size_limit` (optional; default 500) is the **size limit** for **path graphs** in gigabytes. The graphs are stored on disk, and there are at most two graphs at once.
