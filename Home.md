@@ -1,11 +1,11 @@
 ## Documentation
 
-* [[Data model|DataModel]]
-* [[Graph formats|GraphFormat]]
-* [[Construction interface|ConstructionInterface]]
-* [[Query interface|QueryInterface]]
-* [[Version history|VersionHistory]]
+* [[Data model|Data Model]]
+* [[Graph formats|Graph Formats]]
+* [[Construction interface|Construction Interface]]
+* [[Query interface|Query Interface]]
+* [[Version history|Version History]]
 
 ## Background
 
-* [[Compressed suffix arrays and FM-indexes|CSA_FMI]]
+* [[Compressed suffix arrays and FM-indexes|CSA vs. FMI]]
