@@ -1,6 +1,8 @@
 ## Current version
 
+* Disk-based construction.
 * The order of the graph is no longer a hard limit for query length.
+* Reorganized headers.
 
 ## Releases
 
@@ -26,10 +28,6 @@
 * `find()` and `locate()` queries.
 
 ## Future work
-
-### Planned for v0.4 (pre-release)
-
-* Disk-based construction.
 
 ### Planned for v0.5 (release)
 
