@@ -22,7 +22,7 @@ This creates an **input graph** and determines the number of paths in the graph 
 * `base_names`: A list of base names for the graph files.
 * `binary_format`: Whether the graph files are in binary format or in text format. The extension for binary format is `.graph`, while the extension for text format is `.gcsa2`.
 
-**Example:** `InputGraph graph(argc - optind, argv + optind, true)` creates an input graph from the remaining command line arguments after `getopt()` has finished.
+**Example:** `InputGraph graph(argc - optind, argv + optind, true);` creates an input graph from the remaining command line arguments after `getopt()` has finished.
 
 ### Queries
 
@@ -34,14 +34,40 @@ The following queries are intended for the user:
 * `void read(std::vector<KMer>& kmers) const`: **Reads the graph** into `kmers`. Clears the existing contents of the vector.
 * `void read(std::vector<key_type>& keys) const`: **Reads the unique keys** into `keys`. The keys are sorted in lexicographic order. Clears the existing contents of the vector.
 
-## Constructor
+## GCSA
 
-The primary GCSA constructor takes up to five parameters:
+`GCSA` is defined in [gcsa.h](https://github.com/jltsiren/gcsa2/blob/master/gcsa.h).
 
-* `std::vector<KMer>& kmers` contains the **input graph** (see [[Graph Formats]]).
-* `size_type kmer_length` is the **length** of the paths.
-* `size_type doubling_steps` (optional; default 3) is the number of **doubling steps** to perform. The implementation currently supports 1-3 steps.
-* `size_type size_limit` (optional; default 500) is the **size limit** for **path graphs** in gigabytes. The graphs are stored on disk, and there are at most two graphs at once.
-* `const Alphabet& _alpha` (optional) is an object that maps **characters** to **comp values** (a contiguous range of small integers).
+### Constructor
 
-The constructor writes several large temporary files to disk to save memory. After the index has been built, it can be **serialized** and **loaded** by using the SDSL `serialize()` / `load()` interface.
+```
+GCSA(const InputGraph& graph,
+    size_type doubling_steps = DOUBLING_STEPS, size_type size_limit = SIZE_LIMIT,
+    const Alphabet& _alpha = Alphabet())
+```
+
+Builds the **index** from the input graph. ***All optional parameters will change in the next version.***
+
+* `graph`: Input graph.
+* `doubling_steps`: The number of doubling steps (default 3). Acceptable values are 1, 2, and 3.
+* `size_limit`: Limit for the size of graphs on disk in gigabytes (default 500). As the construction processes two graphs at once, the actual space usage may be up to 2x the specified limit.
+* `_alpha`: The mapping from characters to comp values used in the input graph.
+
+**Example:** `GCSA index(graph, 2, 200);` builds the index from `graph` using 2 doubling steps. The size limit for the temporary graphs is 200 GB.
+
+### Serialization
+
+GCSA uses the [SDSL](https://github.com/simongog/sdsl-lite) standards for serializing and loading structures.
+
+```
+size_type serialize(std::ostream& out, sdsl::structure_tree_node* v = nullptr, std::string name = "") const
+void load(std::istream& in)
+```
+
+* `out`: Any output stream.
+* `v`, `name`: These can be ignored by the user.
+* `in`: Any input stream.
+
+**Example:** `sdsl::store_to_file(index, filename);` writes `index` to `filename`.
+
+**Example:** `GCSA index; sdsl::load_from_file(index, filename);` loads `index` from `filename`.
