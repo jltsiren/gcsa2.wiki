@@ -6,6 +6,22 @@ If GCSA construction encounters an **unrecoverable error** (e.g. a file cannot b
 
 See also [[Data Model]] and [[Graph Formats]].
 
+## Construction program
+
+Using `build_gcsa` is the easiest way to build GCSA indexes.
+
+```
+build_gcsa [options] base_name [base_name2 ..]
+```
+
+* `-b`: The graph files are in binary format. This is the default.
+* `-d N`: Use `N` doubling steps, where `N` can be 1, 2, or 3. Default: 3.
+* `-l N`: Limit the size of the graphs on disk to `N` gigabytes. Peak disk usage may be up to 2x higher. Default: 500.
+* `-o X`: Use `X` as the base name for the output. Default: base name of the first input.
+* `-t`: The graph files are in text format.
+
+**Example:** `build_gcsa -d 2 -o 20_22 chr20_e4 chr21_e4 chr22_e4` builds GCSA from graph files `chr20_e4.graph`, `chr21_e4.graph`, and `chr22_e4.graph`. There are two doubling steps, and the output is written to `20_22.gcsa`.
+
 ## Input graph
 
 Input data is handled using `InputGraph`, which is defined in [files.h](https://github.com/jltsiren/gcsa2/blob/master/files.h).
