@@ -10,7 +10,7 @@ The path graph is a **pruned de Bruijn graph**. A pruned de Bruijn graph may use
 
 ## Further constrains
 
-GCSA assumes that each node of the input graph has at least one **incoming edge** and at least one **outgoing edge**. To guarantee this, we must add two sentinels (**source node** and **sink node**) to the graph. If node *v* has no incoming edges, we add an edge from the source node to node *v*. Similarly, if node *v* has no outgoing edges, we add an edge from *v* to the sink node. We also add an edge from the sink node to the source node. Finally, if the source node has no outgoing edges or the sink node has no incoming edges, we add and edge from the source node to the sink node. The source and the sink must have **unique labels**, which the `Alphabet` object must map to values that are smaller and larger, respectively, than for any real character.
+GCSA assumes that each node of the input graph has at least one **incoming edge** and at least one **outgoing edge**. To guarantee this, we must add two sentinels (**source node** and **sink node**) to the graph. If node *v* has no incoming edges, we add an edge from the source node to node *v*. Similarly, if node *v* has no outgoing edges, we add an edge from *v* to the sink node. We also add an edge from the sink node to the source node. Finally, if the source node has no outgoing edges or the sink node has no incoming edges, we add and edge from the source node to the sink node. The source and the sink must have **unique labels**, which the `Alphabet` object must map to values that are smaller and larger, respectively, than for any real character. At the moment, these comp values are assumed to be `0` and `6`.
 
 ## Construction and queries
 
