@@ -107,8 +107,26 @@ The remaining queries are subject to change.
 
 ## Algorithms
 
-* `GCSA::verifyIndex(kmers, kmer_length)` **verifies** that the index has been built correctly. It **queries** the index for all **kmer labels** in `kmers`. The verification is **successful**, if the set of **start nodes** returned by each query matches the set of start nodes of the kmers having the queried label.
-  * The intended use is querying with the **full set of kmers** used for building the index.
-  * A failure (or crash) typically indicates an **inconsistent input graph**. For example, some paths may be missing predecessors or successors that should be there.
-* `compareKMers(a, b, kmer_length)` compares the **kmer sets** of indexes `a` and `b`. The algorithm returns the **number of kmers** shared by both indexes, as well as the size of both sides of the **symmetric difference** of the kmer sets of the indexes.
-  * ***This query has not been implemented yet.***
+These algorithms are defined in [gcsa.h](https://github.com/jltsiren/gcsa2/blob/master/gcsa.h).
+
+### Index verification
+
+```
+bool verifyIndex(std::vector<KMer>& kmers, size_type kmer_length) const
+bool verifyIndex(const InputGraph& graph) const
+```
+
+This algorithm determines whether the **index has been built correctly**. It queries the index with all **distict path labels** in `kmers` or `graph`, and compares the returned **start nodes** with those found in the input. Verification should be done with the **entire input graph**, which is loaded into memory. It will also work with a **subset of the paths**, as long as the subset contains either **all paths** or **no paths** with any **given label**.
+
+If the verification **fails**, the error messages are written to `stderr`. Because the number of error messages can be very high, `stderr` should be **redirected** to a file. If the construction has failed badly enough, verification (like any querying) may result in a crash. This is typically caused by **missing predecessors** or **successors** in the input graph.
+
+**Example:**
+```
+std::vector<KMer> kmers; graph.read(kmers);
+return this->verifyIndex(kmers, graph.k());
+```
+This reads `graph` into memory and then verifies `index` with it. (This example is from the implementation of `verifyIndex(const InputGraph& graph)`.)
+
+### Kmer set comparison
+
+***These algorithms have not been implemented yet.*** They should return the size of the **symmetric difference** of the **kmer sets** of two **graphs**, or the kmers themselves.
