@@ -4,6 +4,7 @@
 * Using excessively large node identifiers is probably a bad idea. The identifiers of different nodes do not have to form a contiguous range.
 * GCSA does not use node orientations, so the orientations can also be encoded in node identifiers. It is probably a bad idea to use the reverse complement orientation for the source node and the sink node.
 * Node **offsets** can be from 0 to 1023. The offsets must start from 0 and be **contiguous** for the same node of the original graph.
+* If node orientations are used, offsets `0` to `k - 1` in the **forward strand** correspond to offsets `k - 1` to `0` in the **reverse complement strand**, in that order.
 
 ## Binary format (default)
 
