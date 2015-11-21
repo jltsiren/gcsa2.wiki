@@ -89,17 +89,19 @@ This finds the set of distinct start nodes of all paths matching pattern `GATTAC
 
 ## Low-level queries
 
+High-level queries work with **comp values** and **lexicographic ranges** of path nodes. They are defined in [gcsa.h](https://github.com/jltsiren/gcsa2/blob/master/gcsa.h).
+
 ### Statistics
 
-* `size()` returns the number of **path nodes**.
-* `edge_count()` returns the number of **edges** in the path graph.
-* `order()` returns the **order** of the path graph. Queries longer than the order may produce false positives (but no false negatives).
+* `size_type size() const`: Returns the number of **path nodes** in the path graph.
+* `size_type edge_count() const`: Returns the number of **edges** in the path graph.
+* `size_type order() const`: Returns the **order** of the path graph. Queries longer than the order may produce false positives (but no false negatives).
 
 ### Searching
 
-* `charRange(comp)` returns the **lexicographic range** of paths starting with **comp value** `comp`.
-* `LF(range, comp)` returns the **predecessors** of the given **lexicographic range** of paths starting with **comp value** `comp`.
-* `LF(path_node)` returns a **predecessor** of the given **path**.
+* `range_type charRange(comp_type comp) const`: Returns the **lexicographic range** of paths starting with **comp value** `comp`.
+* `range_type LF(range_type range, comp_type comp) const`: Returns the lexicographic range of **predecessors** of **lexicographic range** `range` of paths starting with **comp value** `comp`.
+* `size_type LF(size_type path_node)`: Returns the lexicographic range of a **predecessor** of the path node with **lexicographic rank** `path_node`. This should only be used with path nodes with one predecessor.
 
 The remaining queries are subject to change.
 
