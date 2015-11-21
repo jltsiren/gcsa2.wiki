@@ -6,13 +6,46 @@
 
 ## Utility methods
 
-* `Range`
-* `Key`
-* `Node`
+### Ranges
+
+The methods for handling **integer ranges** are defined in [utils.h](https://github.com/jltsiren/gcsa2/blob/master/utils.h), which is included by all GCSA headers.
+
+```
+typedef std::uint64_t size_type;
+typedef std::pair<size_type, size_type> range_type;
+```
+
+**Closed ranges** are represented as pairs of integers. If `rng` is a range, it denotes the integers from `rng.first` to `rng.second` (inclusive). If `rng.first + 1 > rng.second + 1`, the range is **empty**. This means that `range_type(0, -1)` is empty, even though the integers are unsigned.
+
+`struct Range` defines a number of static functions:
+
+* `size length(range_type range)`: The **length** of `range`.
+* `bool empty(range_type range)`: Is `range` **empty**?
+* `size_type bound(size_type value, range_type range)`: **Adjusts** `value` up or down until it falls within `range`. If `range` is empty, returns `range.first`.
+* `size_type bound(size_type value, size_type low, size_type high)`: As above with `range_type(low, high)` as `range`.
+* `range_type empty_range()`: Returns the **empty range** `range_type(1, 0)`.
+
+### Nodes and positions
+
+The mapping between the **nodes** of the **input graph** and the **positions** in the **original graph** is defined in [support.h](https://github.com/jltsiren/gcsa2/blob/master/support.h), which is included by [files.h](https://github.com/jltsiren/gcsa2/blob/master/files.h) and [gcsa.h](https://github.com/jltsiren/gcsa2/blob/master/gcsa.h). See [[Graph Formats]] for further details.
+
+```
+typedef std::uint64_t node_type;
+```
+
+`struct Node` defines the mapping as the following static functions:
+
+* `node_type encode(size_type node_id, size_type node_offset, bool reverse_complement)`: The **node** corresponding to offset `node_offset` in the forward or reverse complement strand (according to `reverse_complement`) of node `node_id` of the original graph.
+* `node_type encode(size_type node_id, size_type node_offset)`: As above, but only for the forward strand.
+* `size_type id(node_type node)`: The **identifier** of the node of the original graph corresponding to node `node` of the input graph.
+* `bool rc(node_type node)`: Does node `node` of the input graph map to the **reverse complement** strand?
+* `size_type offset(node_type node)`: The **offset** in the node of the original graph corresponding to node `node` of the input graph.
+* `std::string decode(node_type node)`: A **human-readable representation** of the position in the original graph corresponding to node `node` of the input graph.
+* `node_type encode(const std::string& token)`: Parses the **human-readable representation** `token` of a position in the original graph and returns the corresponding node of the input graph.
 
 ## High-level queries
 
-High-level queries work with **characters** and **lexicographic ranges** of path nodes.
+High-level queries work with **characters** and **lexicographic ranges** of path nodes. They are defined in [gcsa.h](https://github.com/jltsiren/gcsa2/blob/master/gcsa.h).
 
 ### find(P)
 
