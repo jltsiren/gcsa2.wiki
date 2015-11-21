@@ -1,15 +1,58 @@
 ## General
 
-* **Queries** are basic operations working in a **single thread**. They can be called **concurrently** from multiple threads, because they are `const` member functions.
-* **Algorithms** are complex operations using **multiple threads**. They work with `const` index objects.
+**Queries** are basic operations working in a **single thread**. They can be called **concurrently** from multiple threads, because they are `const` member functions. If something fails, a high-level query returns a **neutral value**. This can be value `0`, an empty range, or an empty vector. A failed low-level query may crash or return an unspecified value.
+
+**Algorithms** are complex operations using **multiple threads**. They work with `const` index objects. Like with high-level queries, a failed call returns a neutral value.
+
+## Utility methods
+
+* `Range`
+* `Key`
+* `Node`
 
 ## High-level queries
 
-* `find(P)` returns the **lexicographic range** of path nodes matching **pattern** *P*. The pattern can be a pair of random-access iterators (e.g. those returned by `pattern.begin()` and `pattern.end()`), a container with random-access iterators (e.g. `std::string`, `std::vector`, or `sdsl::int_vector`), or a character pointer with string length.
-* `count(sp, ep)` determines the number of distinct **start nodes** in **lexicographic range** *[sp,ep]*.
-  * ***This query has not been implemented yet!***
-* `locate(i, results)` returns the set of **start nodes** (in the input graph) of the paths corresponding to the path node with **lexicographic rank** *i*. Optional parameter `append` tells what should be done with the existing contents of the result vector (clear the vector or append to the existing results). Optional parameter `sort` tells whether the results should be sorted and any duplicates filtered out after the query.
-* `locate(range_type(sp, ep), results)` does the same for **lexicographic range** *[sp,ep]*.
+High-level queries work with **characters** and **lexicographic ranges** of path nodes.
+
+### find(P)
+
+```
+template<class Iterator> range_type find(Iterator begin, Iterator end) const
+template<class Container> range_type find(const Container& pattern) const
+template<class Element> range_type find(const Element* pattern, size_type length) const
+```
+
+Returns the **lexicographic range** of path nodes matching the **pattern**. The pattern can be given as a pair of **bidirectional iterators**, as a **container** with such iterators, or as a **pointer** to an array of characters.
+
+**Example:** `std::string p = "GATTACA"; range_type range = index.find(p);` finds the range of paths matching pattern `GATTACA`.
+
+**Example:** `const char* p = "CTAATGT"; range_type range = index.find(p, std::strlen(p));` finds the range of paths matching pattern `CTAATGT`.
+
+### count(sp, ep)
+
+***This query has not been implemented yet.*** It should return the **number of distinct start nodes** in the given **lexicographic range** of path nodes.
+
+### locate(sp, ep)
+
+```
+void locate(size_type path, std::vector<node_type>& results, bool append = false, bool sort = true) const
+void locate(range_type range, std::vector<node_type>& results, bool append = false, bool sort = true) const
+```
+
+This query determines all **start nodes** in the given **lexicographic range** of path nodes.
+
+* `path`: The lexicographic rank of a single path node.
+* `range`: A lexicographic range of path nodes.
+* `results`: The vector where the results should be written to.
+* `append`: Append the results to the existing contents of the vector instead of clearing it first.
+* `sort`: Sort the start nodes and remove duplicates.
+
+**Example:**
+```
+std::string p = "GATTACA"; range_type range = index.find(p);
+std::vector<node_type> results; index.locate(range, results);
+```
+This finds the set of distinct start nodes of all paths matching pattern `GATTACA`.
 
 ## Low-level queries
 
