@@ -1,10 +1,15 @@
-## Current version
+##  Current version
 
-* Disk-based construction.
-* The order of the graph is no longer a hard limit for query length.
-* Reorganized headers.
+* ...
 
 ## Releases
+
+### v0.4 (2015-11-22)
+
+* The fourth pre-release.
+* A disk-based construction algorithm that is 2x slower and much more memory-efficient than the old one.
+* The order of the graph is no longer a hard limit for query length.
+* Reorganized the headers into public and internal ones.
 
 ### v0.3 (2015-08-20)
 
@@ -32,6 +37,7 @@
 ### Planned for v0.5 (release)
 
 * Freeze the first version of index format.
+  * Provide a tool for converting indexes to the current version.
 * Freeze the low-level interface.
 * Better time/space trade-offs:
   * Use the faster `bit_vector_il` instead of `bit_vector` when there are far more `rank()` queries than `select()` queries.
