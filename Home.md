@@ -3,6 +3,7 @@
 * [[Data model|Data Model]]
 * [[Graph formats|Graph Formats]]
 * [[Construction interface|Construction Interface]]
+  * [[Benchmarks|Construction Benchmarks]]
 * [[Query interface|Query Interface]]
 * [[Version history|Version History]]
 
