@@ -1,6 +1,6 @@
 ##  Current version
 
-* ...
+* More aggressive `prune()` that handles LCPs that are not multiples of the original kmer length. Index size seems to be about 25% smaller, but the construction is too slow at the moment.
 
 ## Releases
 
@@ -43,7 +43,6 @@
   * Use the faster `bit_vector_il` instead of `bit_vector` when there are far more `rank()` queries than `select()` queries.
   * Use compressed bitvectors `rrr_vector` and/or `sd_vector` in certain places?
   * Sample compression using `sd_vector`?
-* Fix `extendRange()` to make `prune()` more effective, reducing index size.
 
 ### Planned for v0.6 (release)
 
