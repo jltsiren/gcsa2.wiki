@@ -1,6 +1,7 @@
 ##  Current version
 
 * More aggressive `prune()` that handles LCPs that are not multiples of the original kmer length. Index size seems to be about 25% smaller, but the construction is too slow at the moment.
+* Faster `DeBruijnGraph` using `sdsl::bit_vector_il`.
 
 ## Releases
 
@@ -39,16 +40,13 @@
 * Freeze the first version of index format.
   * Provide a tool for converting indexes to the current version.
 * Freeze the low-level interface.
-* Better time/space trade-offs:
-  * Use the faster `bit_vector_il` instead of `bit_vector` when there are far more `rank()` queries than `select()` queries.
-  * Use compressed bitvectors `rrr_vector` and/or `sd_vector` in certain places?
-  * Sample compression using `sd_vector`?
 
 ### Planned for v0.6 (release)
 
 * High-level queries that require new low-level operations
   * Compare the kmer sets between two GCSAs. The algorithm is similar to building the rank array in BWT-merge.
   * Efficient counting queries. A generalization of Sadakane's document counting structure should work.
+* Option to keep some/all temporary graphs in memory, improving construction time.
 
 ### Other ideas
 
@@ -58,6 +56,10 @@
 * Forward navigation in a de Bruijn graph.
   * Find the successor of node *i* with label ending with character *c*.
   * Just store the successor values from `key_type` for each node and use them to determine which forward edge is the correct one.
+* Better time/space trade-offs:
+  * Use compressed bitvectors `rrr_vector` and/or `sd_vector` in certain places?
+  * Sample compression using `sd_vector`?
+  * At the moment the samples are almost incompressible and take up ~50% of the space. As space optimizations will make the index several times slower, they are not worth at the moment.
 * Generalizations
   * Make index construction work with 0 doubling steps.
   * Support for larger alphabets.
