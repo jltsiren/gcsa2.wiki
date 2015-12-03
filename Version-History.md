@@ -73,6 +73,7 @@
   * Use 32-bit or 64-bit node identifiers in `PathNode`.
 * Switch from OpenMP to C++11 threads.
   * This requires a space-efficient multithreaded replacement to `std::sort()`.
+  * We can then make `ReadBuffer` support asynchronous I/O.
 * "Slow mode"
   * Include optional edges in the graph and find matches that contain exactly one optional edge.
   * Moves some complexity from index construction to queries.
