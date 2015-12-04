@@ -35,7 +35,7 @@
 
 ## Future work
 
-### Planned for v0.5 (release)
+### Planned for v0.5 (pre-release)
 
 * Freeze the first version of index format.
   * Provide a tool for converting indexes to the current version.
@@ -43,6 +43,9 @@
 
 ### Planned for v0.6 (release)
 
+* Switch from OpenMP to C++ threads.
+  * This requires a space-efficient multithreaded replacement to `std::sort()`. Essentially a multiway partition followed by `std::sort()`.
+  * We can then move the asynchronous I/O from `PriorityNodeReader` to `ReadBuffer`.
 * High-level queries that require new low-level operations
   * Compare the kmer sets between two GCSAs. The algorithm is similar to building the rank array in BWT-merge.
   * Efficient counting queries. A generalization of Sadakane's document counting structure should work.
@@ -71,9 +74,6 @@
   * Temporary file location.
 * Compilation options
   * Use 32-bit or 64-bit node identifiers in `PathNode`.
-* Switch from OpenMP to C++11 threads.
-  * This requires a space-efficient multithreaded replacement to `std::sort()`.
-  * We can then make `ReadBuffer` support asynchronous I/O.
 * "Slow mode"
   * Include optional edges in the graph and find matches that contain exactly one optional edge.
   * Moves some complexity from index construction to queries.
