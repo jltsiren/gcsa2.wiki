@@ -56,22 +56,38 @@ The following queries are intended for the user:
 
 `GCSA` is defined in [gcsa.h](https://github.com/jltsiren/gcsa2/blob/master/gcsa.h).
 
+### Construction parameters
+
+`ConstructionParameters` is a structure containing GCSA construction parameters. The default constructor creates a structure with default parameters, which can be changed with the following functions. The functions silently adjust the parameters up or down to guarantee that they are within the acceptable range.
+
+* `void setSteps(size_type steps)`: Sets the number of **doubling steps** to `steps`. Default 3, acceptable values 1 to 3.
+* `void setLimit(size_type gigabytes)`: Sets the **size limit** for disk-based graphs to `gigabytes` GB per graph. Default 500, acceptable values 1 to 16384.
+
+**Example:**
+```
+ConstructionParameters parameters;
+parameters.setSteps(2);
+parameters.setLimit(200);
+```
+This sets the number of doubling steps to 2 and the size limit for the temporary graphs to 200.
+
 ### Constructor
 
 ```
 GCSA(const InputGraph& graph,
-    size_type doubling_steps = DOUBLING_STEPS, size_type size_limit = SIZE_LIMIT,
-    const Alphabet& _alpha = Alphabet())
+     const ConstructionParameters& parameters = ConstructionParameters(),
+     const Alphabet& _alpha = Alphabet())
 ```
 
-Builds the **index** from the input graph. ***All optional parameters will change in the next version.***
+Builds the **index** from the input graph.
 
 * `graph`: Input graph.
+* `parameters`: Construction parameters.
 * `doubling_steps`: The number of doubling steps (default 3). Acceptable values are 1, 2, and 3.
 * `size_limit`: Limit for the size of graphs on disk in gigabytes (default 500). As the construction processes two graphs at once, the actual space usage may be up to 2x the specified limit.
 * `_alpha`: The mapping from characters to comp values used in the input graph.
 
-**Example:** `GCSA index(graph, 2, 200);` builds the index from `graph` using 2 doubling steps. The size limit for the temporary graphs is 200 GB.
+**Example:** `GCSA index(graph, parameters);` builds the index from `graph` using the parameters specified in `parameters`.
 
 ### Serialization
 
