@@ -2,6 +2,7 @@
 
 * More aggressive `prune()` that handles LCPs that are not multiples of the original kmer length. Index size seems to be about 25% smaller, but the construction is too slow at the moment.
 * Faster `DeBruijnGraph` using `sdsl::bit_vector_il`.
+* Stable construction inteface.
 
 ## Releases
 
@@ -67,8 +68,6 @@
   * Sampling when starting positions are just node ids without offsets.
 * Interface
   * Graph navigation operations.
-* Construction parameters
-  * Temporary file location.
 * Compilation options
   * Use 32-bit or 64-bit node identifiers in `PathNode`.
 * Switch from OpenMP to C++ threads.
