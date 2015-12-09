@@ -3,7 +3,7 @@
 * More aggressive `prune()` that handles LCPs that are not multiples of the original kmer length. Index size seems to be about 25% smaller, but the construction is too slow at the moment.
 * Faster `DeBruijnGraph` using `sdsl::bit_vector_il`.
 * Stable construction inteface, high-level interface, and low-level interface.
-* A tool for converting indexes to the current version of the GCSA file format.
+* A new index file format and a tool for converting indexes to the current format.
 
 ## Releases
 
@@ -39,7 +39,7 @@
 
 ### Planned for v0.5 (release)
 
-* Freeze the first version of index format.
+* Some further construction optimizations.
 
 ### Planned for v0.6 (release)
 
