@@ -89,19 +89,28 @@ This finds the set of distinct start nodes of all paths matching pattern `GATTAC
 
 ## Low-level queries
 
-High-level queries work with **comp values** and **lexicographic ranges** of path nodes. They are defined in [gcsa.h](https://github.com/jltsiren/gcsa2/blob/master/gcsa.h).
+High-level queries work with **comp values** and **lexicographic ranges** of path nodes. They are defined in [gcsa.h](https://github.com/jltsiren/gcsa2/blob/master/gcsa.h). These queries generally do not make any sanity checks for the parameter values.
 
 ### Statistics
 
 * `size_type size() const`: Returns the number of **path nodes** in the path graph.
-* `size_type edge_count() const`: Returns the number of **edges** in the path graph.
+* `size_type edgeCount() const`: Returns the number of **edges** in the path graph.
 * `size_type order() const`: Returns the **order** of the path graph. Queries longer than the order may produce false positives (but no false negatives).
+* `size_type sampleCount() const`: Returns the number of **sampled nodes** in the index.
+* `size_type sampleBits() const`: Returns the **size of a sample** in bits.
+* `size_type sampledPositions() const`: Returns the number of path nodes **containing samples**.
 
 ### Searching
 
 * `range_type charRange(comp_type comp) const`: Returns the **lexicographic range** of paths starting with **comp value** `comp`.
 * `range_type LF(range_type range, comp_type comp) const`: Returns the lexicographic range of **predecessors** of **lexicographic range** `range` of paths starting with **comp value** `comp`.
 * `size_type LF(size_type path_node)`: Returns the lexicographic range of a **predecessor** of the path node with **lexicographic rank** `path_node`. This should only be used with path nodes with one predecessor.
+
+### Samples
+
+* `bool sampled(size_type path_node) const`: Tells whether the path node with **lexicographic rank** `path_node` **contains samples**.
+* `range_type sampleRange(size_type path_node) const`: Returns the **range of sampled nodes** for the path node with **lexicographic rank** `path_node`, assuming that it contains samples.
+* `node_type sample(size_type i) const`: Returns the `i`th **sampled node**.
 
 The remaining queries are subject to change.
 
