@@ -2,6 +2,7 @@
 
 * [[Data model|Data Model]]
 * [[Graph formats|Graph Formats]]
+* [[GCSA formats|GCSA Formats]]
 * [[Construction interface|Construction Interface]]
   * [[Benchmarks|Construction Benchmarks]]
 * [[Query interface|Query Interface]]
