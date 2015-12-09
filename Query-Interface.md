@@ -89,7 +89,7 @@ This finds the set of distinct start nodes of all paths matching pattern `GATTAC
 
 ## Low-level queries
 
-High-level queries work with **comp values** and **lexicographic ranges** of path nodes. They are defined in [gcsa.h](https://github.com/jltsiren/gcsa2/blob/master/gcsa.h). These queries generally do not make any sanity checks for the parameter values.
+Low-level queries work with **comp values** and **lexicographic ranges** of path nodes. They are defined in [gcsa.h](https://github.com/jltsiren/gcsa2/blob/master/gcsa.h). These queries generally do not make any sanity checks for the parameter values.
 
 ### Statistics
 
