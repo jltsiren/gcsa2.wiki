@@ -1,6 +1,6 @@
 ##  Current version
 
-* More aggressive `prune()` that handles LCPs that are not multiples of the original kmer length. Index size seems to be about 25% smaller, but the construction is too slow at the moment.
+* More aggressive `prune()` that handles LCPs that are not multiples of the original kmer length. Index size seems to be about 25% smaller.
 * Faster `DeBruijnGraph` using `sdsl::bit_vector_il`.
 * Stable construction inteface, high-level interface, and low-level interface.
 * A new index file format and a tool for converting indexes to the current format.
@@ -37,10 +37,6 @@
 
 ## Future work
 
-### Planned for v0.5 (release)
-
-* Some further construction optimizations.
-
 ### Planned for v0.6 (release)
 
 * High-level queries that require new low-level operations
@@ -53,6 +49,7 @@
 * Optimizations
   * The size of a `PathNode` can be reduced to 16 bytes with a more efficient encoding for the *(id,offset)* pairs.
   * Determine when nodes have to be prefix-sorted and when we can make them prefix-range-sorted.
+  * Buffered writing to disk in `PathGraphBuilder` and elsewhere.
 * Forward navigation in a de Bruijn graph.
   * Find the successor of node *i* with label ending with character *c*.
   * Just store the successor values from `key_type` for each node and use them to determine which forward edge is the correct one.
