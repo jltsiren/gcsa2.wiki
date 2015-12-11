@@ -1,4 +1,4 @@
-The following benchmarks are from a system with two 16-core AMD Opteron 6378 processors and 256 gigabytes of memory. Temporary files were written to a distributed Lustre file system. GCSA2 v0.4 was used in the benchmarks.
+The following benchmarks are from a system with two 16-core AMD Opteron 6378 processors and 256 gigabytes of memory. Temporary files were written to a distributed Lustre file system. GCSA2 v0.5 was used in the benchmarks.
 
 ## Graph construction
 
@@ -41,9 +41,9 @@ The resulting index `human_e4_d2.gcsa` works correctly with patterns of length 6
 
 There are three phases in index construction:
 
-1. Transforming the **input graph** into an order-64 **pruned de Bruijn graph**. This took **9 hours**, required **45 gigabytes of memory**, and used **560 gigabytes of disk space**. This phase was mostly CPU-bound.
-1. Building the **index**. This phase was I/O bound and took **4 hours** with a light Lustre load and **5.5 hours** when the file system was under a heavier load.
-1. **Verifying** the index (optional). This phase was again CPU-bound and took a little over **1 hour**. Because the entire input graph had to be loaded into memory, memory usage increased to **125 gigabytes**.
+1. Transforming the **input graph** into an order-64 **pruned de Bruijn graph**. This took **9 hours**, required **44 gigabytes of memory**, and used **424 gigabytes of disk space**. This phase was mostly CPU-bound.
+1. Building the **index**. This phase was I/O bound and took **2-3 hours** with a light Lustre load.
+1. **Verifying** the index (optional). This phase was again CPU-bound and took a little over **1 hour**. Because the entire input graph had to be loaded into memory, memory usage increased to **121 gigabytes**.
 
 While the index can be built on a system with 64 gigabytes of memory, it is better to have at least 128 gigabytes. Some graph transformations write large files to disk and then read them into memory immediately. This is obviously much faster, if the file is still in disk cache.
 
@@ -51,51 +51,66 @@ Construction log:
 ```
 GCSA builder
 
-Input: chr1_e4.graph (binary format)
-Input: chr2_e4.graph (binary format)
-Input: chr3_e4.graph (binary format)
-Input: chr4_e4.graph (binary format)
-Input: chr5_e4.graph (binary format)
-Input: chr6_e4.graph (binary format)
-Input: chr7_e4.graph (binary format)
-Input: chr8_e4.graph (binary format)
-Input: chr9_e4.graph (binary format)
-Input: chr10_e4.graph (binary format)
-Input: chr11_e4.graph (binary format)
-Input: chr12_e4.graph (binary format)
-Input: chr13_e4.graph (binary format)
-Input: chr14_e4.graph (binary format)
-Input: chr15_e4.graph (binary format)
-Input: chr16_e4.graph (binary format)
-Input: chr17_e4.graph (binary format)
-Input: chr18_e4.graph (binary format)
-Input: chr19_e4.graph (binary format)
-Input: chr20_e4.graph (binary format)
-Input: chr21_e4.graph (binary format)
-Input: chr22_e4.graph (binary format)
-Input: chrX_e4.graph (binary format)
-Input: chrY_e4.graph (binary format)
-Output: human_e4_d2.gcsa
-Doubling steps: 2
-Size limit: 500 GB
+Input:           chr1_e4.graph (binary format)
+Input:           chr2_e4.graph (binary format)
+Input:           chr3_e4.graph (binary format)
+Input:           chr4_e4.graph (binary format)
+Input:           chr5_e4.graph (binary format)
+Input:           chr6_e4.graph (binary format)
+Input:           chr7_e4.graph (binary format)
+Input:           chr8_e4.graph (binary format)
+Input:           chr9_e4.graph (binary format)
+Input:           chr10_e4.graph (binary format)
+Input:           chr11_e4.graph (binary format)
+Input:           chr12_e4.graph (binary format)
+Input:           chr13_e4.graph (binary format)
+Input:           chr14_e4.graph (binary format)
+Input:           chr15_e4.graph (binary format)
+Input:           chr16_e4.graph (binary format)
+Input:           chr17_e4.graph (binary format)
+Input:           chr18_e4.graph (binary format)
+Input:           chr19_e4.graph (binary format)
+Input:           chr20_e4.graph (binary format)
+Input:           chr21_e4.graph (binary format)
+Input:           chr22_e4.graph (binary format)
+Input:           chrX_e4.graph (binary format)
+Input:           chrY_e4.graph (binary format)
+Output:          human_e4_d2.gcsa
+Doubling steps:  2
+Size limit:      500 GB
+Threads:         32
+Temp directory:  .
 
-Index built in 45080.3 seconds
-Memory usage: 44.6791 GB
-I/O volume: 2552.72 GB read, 2068.37 GB write
+Index built in 41065.6 seconds
+Memory usage: 43.8248 GB
+I/O volume: 2161.86 GB read, 1749.37 GB write
 
-Paths:            7424944106
-Edges:            7900454051
-Samples:          1252053836 (at 852707049 positions, 41 bits each)
+Paths:            5266590144
+Edges:            5434553930
+Samples:          917929101 (at 518740055 positions, 41 bits each)
 Max query:        64
-Index size:       13273 MB
-Without samples:  7153.44 MB
+Index size:       9443.61 MB
+Without samples:  4957.16 MB
 
-Index verification complete.
+Index verification complete
 
-Final memory usage: 124.978 GB
+Final memory usage: 120.982 GB
 ```
 
-## Results
+## Results (v0.5)
+
+|Doubling steps   |      1|      2|      3|
+|-----------------|:-----:|:-----:|:-----:|
+|Path length      |     32|     64|    128|
+|Paths            |       |  5.27G|       |
+|Index size       |       |9.22 GB|       |
+|Construction time|       | 11.4 h|       |
+|Memory usage     |       |43.8 GB|       |
+|Disk usage       |       | 424 GB|       |
+|Disk I/O: read   |       |2.11 TB|       |
+|Disk I/O: write  |       |1.71 TB|       |
+
+## Old results (v0.4)
 
 |Doubling steps   |      1|      2|      3|
 |-----------------|:-----:|:-----:|:-----:|
