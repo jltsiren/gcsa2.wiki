@@ -102,13 +102,14 @@ Final memory usage: 120.982 GB
 |Doubling steps   |      1|      2|      3|
 |-----------------|:-----:|:-----:|:-----:|
 |Path length      |     32|     64|    128|
-|Paths            |       |  5.27G|  5.76G|
-|Index size       |       |9.22 GB|9.23 GB|
-|Construction time|       | 11.4 h| 15.5 h|
-|Memory usage     |       |43.8 GB|43.8 GB|
-|Disk usage       |       | 424 GB| 489 GB|
-|Disk I/O: read   |       |2.11 TB|2.89 TB|
-|Disk I/O: write  |       |1.71 TB|2.47 TB|
+|Paths            |  4.39G|  5.27G|  5.76G|
+|Index size       |9.99 GB|9.22 GB|9.23 GB|
+|- without samples|4.10 GB|4.84 GB|5.27 GB|
+|Construction time| 7.20 h| 11.4 h| 15.5 h|
+|Memory usage     |43.8 GB|43.8 GB|43.8 GB|
+|Disk usage       | 401 GB| 424 GB| 489 GB|
+|Disk I/O: read   |1.43 TB|2.11 TB|2.89 TB|
+|Disk I/O: write  |1.05 TB|1.71 TB|2.47 TB|
 
 ## Old results (v0.4)
 
