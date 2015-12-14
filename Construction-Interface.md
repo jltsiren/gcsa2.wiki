@@ -69,7 +69,7 @@ ConstructionParameters parameters;
 parameters.setSteps(2);
 parameters.setLimit(200);
 ```
-This sets the number of doubling steps to 2 and the size limit for the temporary graphs to 200.
+This sets the number of doubling steps to 2 and the size limit for the temporary graphs to 200 gigabytes.
 
 ### Constructor
 
@@ -83,8 +83,6 @@ Builds the **index** from the input graph.
 
 * `graph`: Input graph.
 * `parameters`: Construction parameters.
-* `doubling_steps`: The number of doubling steps (default 3). Acceptable values are 1, 2, and 3.
-* `size_limit`: Limit for the size of graphs on disk in gigabytes (default 500). As the construction processes two graphs at once, the actual space usage may be up to 2x the specified limit.
 * `_alpha`: The mapping from characters to comp values used in the input graph.
 
 **Example:** `GCSA index(graph, parameters);` builds the index from `graph` using the parameters specified in `parameters`.
