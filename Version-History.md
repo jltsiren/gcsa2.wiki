@@ -1,11 +1,15 @@
 ##  Current version
 
-* More aggressive `prune()` that handles LCPs that are not multiples of the original kmer length. Index size seems to be about 25% smaller.
-* Faster `DeBruijnGraph` using `sdsl::bit_vector_il`.
-* Stable construction inteface, high-level interface, and low-level interface.
-* A new index file format and a tool for converting indexes to the current format.
+* ...
 
 ## Releases
+
+### v0.5 (2015-12-14)
+
+* Smaller indexes through a more aggressive `prune()`. The old implementation could only prune labels to multiples of the original kmer length.
+* Slightly faster index construction: asynchronous reading of temporary files, using `sdsl::bit_vector_il` in `DeBruijnGraph`.
+* Stable construction inteface, high-level interface, and low-level interface.
+* A new index file format and a tool for converting indexes to the current format.
 
 ### v0.4 (2015-11-22)
 
