@@ -104,15 +104,13 @@ Low-level queries work with **comp values** and **lexicographic ranges** of path
 
 * `range_type charRange(comp_type comp) const`: Returns the **lexicographic range** of paths starting with **comp value** `comp`.
 * `range_type LF(range_type range, comp_type comp) const`: Returns the lexicographic range of **predecessors** of **lexicographic range** `range` of paths starting with **comp value** `comp`.
-* `size_type LF(size_type path_node)`: Returns the lexicographic range of a **predecessor** of the path node with **lexicographic rank** `path_node`. This should only be used with path nodes with one predecessor.
+* `size_type LF(size_type path_node) const`: Returns the lexicographic range of a **predecessor** of the path node with **lexicographic rank** `path_node`. This should only be used with path nodes with one predecessor (e.g. when `sampled(path_node)` is false).
 
 ### Samples
 
 * `bool sampled(size_type path_node) const`: Tells whether the path node with **lexicographic rank** `path_node` **contains samples**.
 * `range_type sampleRange(size_type path_node) const`: Returns the **range of sampled nodes** for the path node with **lexicographic rank** `path_node`, assuming that it contains samples.
 * `node_type sample(size_type i) const`: Returns the `i`th **sampled node**.
-
-The remaining queries are subject to change.
 
 ## Algorithms
 
