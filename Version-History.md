@@ -41,12 +41,15 @@
 
 ## Future work
 
-### Planned for v0.6 (release)
+### Planned for v0.6
 
-* High-level queries that require new low-level operations
-  * Compare the kmer sets between two GCSAs. The algorithm is similar to building the rank array in BWT-merge.
-  * Efficient counting queries. A generalization of Sadakane's document counting structure should work.
-* Option to keep some/all temporary graphs in memory, improving construction time.
+* Count the kmers in the index. This is similar to rank array construction in BWT merging.
+* Counting queries. This is a generalization of Sadakane's document counting structure.
+
+### Planned for v0.7
+
+* Compare the kmers in two indexes and return either the size of the symmetric difference or the kmers in it.
+* Fast in-memory construction for small graphs.
 
 ### Other ideas
 
