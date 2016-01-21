@@ -103,8 +103,9 @@ Low-level queries work with **comp values** and **lexicographic ranges** of path
 ### Searching
 
 * `range_type charRange(comp_type comp) const`: Returns the **lexicographic range** of paths starting with **comp value** `comp`.
-* `range_type LF(range_type range, comp_type comp) const`: Returns the lexicographic range of **predecessors** of **lexicographic range** `range` of paths starting with **comp value** `comp`.
+* `range_type LF(range_type range, comp_type comp) const`: Returns the lexicographic range of **predecessors** of the **lexicographic range** `range` of paths starting with **comp value** `comp`.
 * `size_type LF(size_type path_node) const`: Returns the lexicographic range of a **predecessor** of the path node with **lexicographic rank** `path_node`. This should only be used with path nodes with one predecessor (e.g. when `sampled(path_node)` is false).
+* `void LF(range_type range, std::vector<range_type>& results) const`: Finds the lexicographic ranges of **predecessors** of the **lexicographic range** `range` of paths as `results[comp] = LF(range, comp)` for **all comp values** `comp > 0`.
 
 ### Samples
 
@@ -130,10 +131,16 @@ If the verification **fails**, the error messages are written to `stderr`. Becau
 **Example:**
 ```
 std::vector<KMer> kmers; graph.read(kmers);
-return this->verifyIndex(kmers, graph.k());
+index.verifyIndex(kmers, graph.k());
 ```
 This reads `graph` into memory and then verifies `index` with it. (This example is from the implementation of `verifyIndex(const InputGraph& graph)`.)
 
 ### Kmer set comparison
 
-***These algorithms have not been implemented yet.*** They should return the size of the **symmetric difference** of the **kmer sets** of two **graphs**, or the kmers themselves.
+***Most of these algorithms have not been implemented yet.*** They should return the size of the **symmetric difference** of the **kmer sets** of two **graphs**, or the kmers themselves.
+
+```
+size_type countKMers(size_type k, bool force = false) const
+```
+
+Counts the **number of kmers** of length `k` in the index. Fails if `k` is greater than the **order** of the path graph, unless `force` is set to `true`.
