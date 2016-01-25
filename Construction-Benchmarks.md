@@ -20,7 +20,7 @@ Then we create temporary **pruned graphs** and extract all **16-mers** from the 
 ```
 for i in $(seq 1 22; echo X; echo Y)
 do
-  vg mod -pl 16 -t 16 -e ${1} ${i}.vg | vg mod -S -l 100 - > ${i}_e4.vg
+  vg mod -pl 16 -t 16 -e 4 ${i}.vg | vg mod -S -l 100 - > ${i}_e4.vg
   vg kmers -gB -k 16 -F -H 1000000000 -T 1000000001 \
      -t 16 ${i}_e4.vg > chr${i}_e4.graph
   rm -f ${i}_e4.vg
