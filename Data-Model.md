@@ -6,7 +6,7 @@ The **input graph** is a directed graph with **character labels**. As the name s
 
 GCSA transforms the input graph into a **path graph**, which is then indexed. The nodes of the path graph are called **path nodes**. Each of them corresponds to a set of **paths** in the input graph, and the **label** of the path node is the same as the label of those paths. The labels do not **intersect**: no label is a prefix of another label. The **order** of the path graph is similar to the order of a **de Bruijn graph**. It defines an upper bound for query length in GCSA. Longer queries can be supported, but they may result in **false positives**.
 
-The path graph is a **pruned de Bruijn graph**. A pruned de Bruijn graph may use node labels that are shorter than the order of the graph, if a shorter label **uniquely defines** the **start node** of the corresponding path in the input graph.
+The path graph is a **pruned de Bruijn graph**. A pruned de Bruijn graph may use node labels that are shorter than the order of the graph, if a shorter label **uniquely defines** the **start node** of the corresponding path in the input graph. We can also use further pruning to make the construction easier. If path label *B* is **unique**, all paths with label *AB* have the **same extensions** of any length, and they can be represented by the same node.
 
 ## Further constrains
 
