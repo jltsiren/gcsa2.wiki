@@ -1,6 +1,6 @@
 ##  Current version
 
-* ...
+* Counting the kmers in the index to measure the effect of pruning the de Bruijn graph.
 
 ## Releases
 
@@ -43,13 +43,18 @@
 
 ### Planned for v0.6
 
-* Count the kmers in the index. This is similar to rank array construction in BWT merging.
 * Counting queries. This is a generalization of Sadakane's document counting structure.
 
-### Planned for v0.7
+### Planned for v0.7 or later
 
 * Compare the kmers in two indexes and return either the size of the symmetric difference or the kmers in it.
 * Fast in-memory construction for small graphs.
+* Handling the edges removed when pruning the original graph.
+  * Split the pattern into all prefix-suffix-pairs.
+  * Search for the reverse prefix in the reverse index and for the suffix in the forward index.
+  * Form full matches from the partial matches with a 2d range query over the matrix of removed edges.
+  * Chris Thachuk: **Indexing hypertext.**  Journal of Discrete Algorithms 18:113-122, 2013.
+  * Application: Index only the paths matching known haplotypes, while allowing for one unknown recombination.
 
 ### Other ideas
 
@@ -75,11 +80,6 @@
   * Use 32-bit or 64-bit node identifiers in `PathNode`.
 * Switch from OpenMP to C++ threads.
   * This requires a space-efficient multithreaded replacement to `std::sort()`. Essentially a multiway partition followed by `std::sort()`.
-* "Slow mode"
-  * Include optional edges in the graph and find matches that contain exactly one optional edge.
-  * Moves some complexity from index construction to queries.
-  * Requires a partial index for the reverse graph and an edge matrix with 2d range queries for the optional edges.
-  * Chris Thachuk: **Indexing hypertext.**  Journal of Discrete Algorithms 18:113-122, 2013.
 * Alternative approaches
   * Full GCSA.
   * Determinize the graph, using the multi-sampling approach to map back to original positions.
