@@ -58,6 +58,9 @@
 
 ### Other ideas
 
+* Dynamic GCSA
+  * We can easily support updates if we build the index for an ordinary de Bruijn graph instead of a pruned de Bruijn graph.
+  * We need the equivalents of `sdsl::bit_vector`, `sdsl::int_vector`, and `sdsl::wt_pc` with support for insertions and updates.
 * Optimizations
   * The size of a `PathNode` can be reduced to 16 bytes with a more efficient encoding for the *(id,offset)* pairs.
   * Determine when nodes have to be prefix-sorted and when we can make them prefix-range-sorted.
