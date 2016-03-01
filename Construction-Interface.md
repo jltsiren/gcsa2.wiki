@@ -21,6 +21,7 @@ build_gcsa [options] base_name [base_name2 ..]
 * `-o X`: Use `X` as the base name for the output. Default: base name of the first input.
 * `-t`: The graph files are in text format.
 * `-T N`: Use `N` threads. Alternatively set the environment variable `OMP_NUM_THREADS`. The default depends on the hardware.
+* `-v`: Verify the index by querying it with the kmers in the input graph. This increases the memory usage of construction significantly (See [[Construction Benchmarks]].)
 
 **Example:** `build_gcsa -d 2 -o 20_22 chr20_e4 chr21_e4 chr22_e4` builds GCSA from graph files `chr20_e4.graph`, `chr21_e4.graph`, and `chr22_e4.graph`. There are two doubling steps, and the output is written to `20_22.gcsa`.
 
