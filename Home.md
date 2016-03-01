@@ -3,7 +3,7 @@
 * Graphs: [[Data model|Data Model]] | [[File formats|Graph Formats]]
 * [[GCSA formats|GCSA Formats]]
 * Construction: [[Interface|Construction Interface]] | [[Benchmarks|Construction Benchmarks]]
-* [[Query interface|Query Interface]]
+* Queries: [[Interface|Query Interface]] | [[Benchmarks|Query Benchmarks]]
 * [[Version history|Version History]]
 
 ## Background
