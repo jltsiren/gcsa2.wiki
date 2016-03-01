@@ -1,10 +1,8 @@
 ## Documentation
 
-* [[Data model|Data Model]]
-* [[Graph formats|Graph Formats]]
+* Graphs: [[Data model|Data Model]] | [[File formats|Graph Formats]]
 * [[GCSA formats|GCSA Formats]]
-* [[Construction interface|Construction Interface]]
-  * [[Benchmarks|Construction Benchmarks]]
+* Construction: [[Interface|Construction Interface]] | [[Benchmarks|Construction Benchmarks]]
 * [[Query interface|Query Interface]]
 * [[Version history|Version History]]
 
