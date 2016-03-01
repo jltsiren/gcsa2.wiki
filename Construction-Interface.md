@@ -31,14 +31,23 @@ Input data is handled using `InputGraph`, which is defined in [files.h](https://
 ### Construction
 
 ```
+InputGraph(const std::vector<std::string>& files, bool binary_format)
 InputGraph(size_type file_count, char** base_names, bool binary_format)
 ```
 
 This creates an **input graph** and determines the number of paths in the graph by reading the graph files. If the files are in binary format, only the headers need to be checked. Graphs in text format must be parsed completely.
 
+* `files`: A list of full file names for the graph files.
 * `file_count`: The number of graph files.
 * `base_names`: A list of base names for the graph files.
 * `binary_format`: Whether the graph files are in binary format or in text format. The extension for binary format is `.graph`, while the extension for text format is `.gcsa2`.
+
+**Example:**
+```
+std::vector<std::string> files = { "foo", "bar" };
+InputGraph graph(files, true);
+```
+This creates an input graph from binary graph files `foo` and `bar`.
 
 **Example:** `InputGraph graph(argc - optind, argv + optind, true);` creates an input graph from the remaining command line arguments after `getopt()` has finished.
 
@@ -50,7 +59,8 @@ The following queries are intended for the user:
 * `size_type k() const`: The **length of the paths** in the graph.
 * `size_type files() const`: The **number of graph files**.
 * `void read(std::vector<KMer>& kmers) const`: **Reads the graph** into `kmers`. Clears the existing contents of the vector.
-* `void read(std::vector<key_type>& keys) const`: **Reads the unique keys** into `keys`. The keys are sorted in lexicographic order. Clears the existing contents of the vector.
+* `void readKeys(std::vector<key_type>& keys) const`: **Reads the unique keys** into `keys`. The keys are sorted in lexicographic order. Clears the existing contents of the vector.
+* `void readFrom(std::vector<node_type>& from_nodes) const`: **Reads the unique from ndoes** into `from_nodes`. The nodes are sorted in increasing order. Clears the existing contents of the vector.
 
 ## GCSA
 
