@@ -1,11 +1,10 @@
-## New file format
+## Current file format
 
-The index file format changed in **GCSA2 v0.5**. The new format has a new header, but the body is still the same as before. See below for converting indexes to the new file format.
-
-|Index version|GCSA2 version|
-|:-----------:|:-----------:|
+|Index version|GCSA2 version|Changes|
+|:-----------:|:-----------:|:------|
+|2            |v0.6         |Added counting structures to the body.|
+|1            |v0.5         |Added a proper header to the file.|
 |0            |v0.1 to v0.4 |
-|1            |v0.5         |
 
 ### Header
 
@@ -22,7 +21,7 @@ struct GCSAHeader
 ```
 
 * `tag` identifies the **file format**. Its value must be `0x6C5A6C5A`.
-* `version` identifies the **version** of the index file. The current version is `1`.
+* `version` identifies the **version** of the index file. The current version is `2`.
 * `path_nodes` and `edges` store the number of **path nodes** and **edges**, respectively.
 * `order` is the **order** of the path graph. Longer queries may result in false positives.
 * `flags` is currently unused.
@@ -53,6 +52,10 @@ In the following, `bwt_type` is a shorthand for `sdsl::wt_huff<>`, while `bit_ve
   sdsl::int_vector<0>       stored_samples;
   bit_vector                samples;
   bit_vector::select_1_type sample_select;
+
+  // Structures used for counting queries.
+  SadaSparse                extra_pointers;
+  SadaCount                 redundant_pointers;
 ```
 
 * `bwt` is the **Burrows-Wheeler transform**, which encodes the **incoming edges**. For each incoming edge in **lexicographic order**, `bwt` contains the **comp value** of the **label** of the **from node** of the path node at the other end of the edge.
@@ -63,10 +66,12 @@ In the following, `bwt_type` is a shorthand for `sdsl::wt_huff<>`, while `bit_ve
 * `stored_samples` contains the **sampled from nodes**.
 * `samples` is a mapping between **path nodes** with samples and the **sampled from nodes**.
 * `_rank` and `_select` denote structures supporting **rank** and **select** queries on the corresponding bitvector.
+* `extra_pointers` stores the number of additional **from nodes** in each **path node**. The encoding supports counting the **sum** of stored values over **lexicographic ranges**.
+* `redundant_pointers` stores the number of **from nodes** that become **redundant** at each **internal suffix tree node** in inorder. The encoding is a **less compressed** variant of the one used for `extra_pointers`.
 
 ## Conversion tool
 
-`convert_gcsa` can be used for **identifying** the version of the GCSA index file and for **converting** the file to the current version.
+`convert_gcsa` can be used for **identifying** the version of the GCSA index file and for **converting** the file to the current version. ***The tool has not been updated for index version 2 yet.***
 
 ### Identification
 
