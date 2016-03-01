@@ -1,5 +1,6 @@
 ##  Current version
 
+* Counting the number of distinct start nodes in a lexicographic range using a generalization of Sadakane's document counting structure.
 * Counting the kmers in the index to measure the effect of pruning the de Bruijn graph.
 
 ## Releases
@@ -43,7 +44,7 @@
 
 ### Planned for v0.6
 
-* Counting queries. This is a generalization of Sadakane's document counting structure.
+* More space-efficient construction of the counting structures.
 
 ### Planned for v0.7 or later
 
