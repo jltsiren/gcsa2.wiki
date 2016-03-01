@@ -63,7 +63,18 @@ Returns the **lexicographic range** of path nodes matching the **pattern**. The 
 
 ### count(sp, ep)
 
-***This query has not been implemented yet.*** It should return the **number of distinct start nodes** in the given **lexicographic range** of path nodes.
+```
+size_type count(range_type range) const
+```
+
+This query counts the number of **distinct start nodes** in the given **lexicographic range** of path nodes. The query only works on ranges corresponding to **suffix tree nodes**, such as ranges returned by `find()` queries.
+
+**Example:**
+```
+std::string p = "GATTACA"; range_type range = index.find(p);
+size_type count = index.count(range);
+```
+This counts the number of distinct start nodes of all paths matching pattern `GATTACA`.
 
 ### locate(sp, ep)
 
