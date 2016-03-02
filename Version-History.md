@@ -50,6 +50,7 @@
 
 * Compare the kmers in two indexes and return either the size of the symmetric difference or the kmers in it.
 * Fast in-memory construction for small graphs.
+* Full CST functionality using LCP array and a range minimum tree.
 * Handling the edges removed when pruning the original graph.
   * Split the pattern into all prefix-suffix-pairs.
   * Search for the reverse prefix in the reverse index and for the suffix in the forward index.
