@@ -105,15 +105,15 @@ Final memory usage: 122.411 GB
 |Path length      |     32|     64|    128|
 |Paths            |  4.39G|  5.27G|  5.76G|
 |- de Bruijn Graph|  6.23G|  16.9G|   118G|
-|Index size       |       |10.4 GB|       |
-|- without samples|       |6.04 GB|       |
-|Construction time|       | 13.8 h|       |
-|Memory usage     |       |56.1 GB|       |
-|Disk usage       |       | 424 GB|       |
-|Disk I/O: read   |       |2.22 TB|       |
-|Disk I/O: write  |       |1.71 TB|       |
+|Index size       |11.1 GB|10.4 GB|       |
+|- without samples|5.18 GB|6.04 GB|       |
+|Construction time| 9.39 h| 13.8 h|       |
+|Memory usage     |63.2 GB|56.1 GB|       |
+|Disk usage       | 401 GB| 424 GB|       |
+|Disk I/O: read   |1.54 TB|2.22 TB|       |
+|Disk I/O: write  |1.05 TB|1.71 TB|       |
 
-Construction requires more time and memory than in v0.5 because of the counting structures.
+Construction requires more time and memory than in v0.5 because of the counting structures. With one doubling step, the index requires more samples and hence more memory to build.
 
 ## Old results (v0.5)
 
