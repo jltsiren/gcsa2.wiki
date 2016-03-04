@@ -41,8 +41,8 @@ The resulting index `human_e4_d2.gcsa` works correctly with patterns of length 6
 
 There are three phases in index construction:
 
-1. Transforming the **input graph** into an order-64 **pruned de Bruijn graph**. This took **9-10 hours**, required **56 gigabytes of memory**, and used **424 gigabytes of disk space**. This phase was sometimes CPU-bound, sometimes I/O bound.
-1. Building the **index**. This phase was I/O bound and took **3-4 hours** with a light Lustre load.
+1. Transforming the **input graph** into an order-64 **pruned de Bruijn graph**. This took **9 hours**, required **56 gigabytes of memory**, and used **424 gigabytes of disk space**. This phase was sometimes CPU-bound, sometimes I/O bound.
+1. Building the **index**. This phase was I/O bound and took **4 hours** under a light Lustre load.
 1. **Verifying** the index (optional). This phase was again CPU-bound and took about **1.5 hours**. Because the entire input graph had to be loaded into memory, memory usage increased to **122 gigabytes**.
 
 While the index can be built on a system with 64 gigabytes of memory, it is better to have at least 128 gigabytes. Some graph transformations write large files to disk and then read them into memory immediately. This is obviously much faster, if the file is still in disk cache.
