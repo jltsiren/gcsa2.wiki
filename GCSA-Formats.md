@@ -1,12 +1,14 @@
-## Current file format
+## File format versions
 
 |Index version|GCSA2 version|Changes|
 |:-----------:|:-----------:|:------|
 |2            |v0.6         |Added counting structures to the body.|
 |1            |v0.5         |Added a proper header to the file.|
-|0            |v0.1 to v0.4 |
+|0            |v0.1 to v0.4 | |
 
-### Header
+There used to be a tool for converting index files to the new version. It turned out to be inconvenient to maintain, as the new index extensions cannot be efficiently generated from the index itself.
+
+## Header
 
 ```
 struct GCSAHeader
@@ -26,7 +28,7 @@ struct GCSAHeader
 * `order` is the **order** of the path graph. Longer queries may result in false positives.
 * `flags` is currently unused.
 
-### Body
+## Body
 
 In the following, `bwt_type` is a shorthand for `sdsl::wt_huff<>`, while `bit_vector` is `sdsl::bit_vector`.
 
@@ -68,29 +70,3 @@ In the following, `bwt_type` is a shorthand for `sdsl::wt_huff<>`, while `bit_ve
 * `_rank` and `_select` denote structures supporting **rank** and **select** queries on the corresponding bitvector.
 * `extra_pointers` stores the number of additional **from nodes** in each **path node**. The encoding supports counting the **sum** of stored values over **lexicographic ranges**.
 * `redundant_pointers` stores the number of **from nodes** that become **redundant** at each **internal suffix tree node** in inorder. The encoding is a **less compressed** variant of the one used for `extra_pointers`.
-
-## Conversion tool
-
-`convert_gcsa` can be used for **identifying** the version of the GCSA index file and for **converting** the file to the current version. ***The tool has not been updated for index version 2 yet.***
-
-### Identification
-
-```
-convert_gcsa -i input
-```
-
-This **identifies** the file format version of file `input`, which is the **full name** of the index file, and prints the **header** in a human-readable form.
-
-The identification is based on **parsing the header** and verifying various invariants. If the version **cannot be identified**, the tool falls back to **version 0**, which cannot be identified reliably.
-
-**Example:** `convert_gcsa -i index.gcsa` identifies the version of index file `index.gcsa`.
-
-### Conversion
-
-```
-convert_gcsa input output
-```
-
-This **converts** the index in `input` to the **current version** and writes the result to `output`. Both filenames are **full names** of the index files, and the names must point to **different files**. The version of the input file is determined as above.
-
-**Example:** `convert_gcsa old.gcsa new.gcsa` converts the index in `old.gcsa` to the current format and writes the result to `new.gcsa`.
