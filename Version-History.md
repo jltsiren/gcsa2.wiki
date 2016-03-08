@@ -44,17 +44,16 @@
 
 ### Planned for v0.6
 
-* More space-efficient construction of the counting structures.
+* Full CST functionality using LCP array and a range minimum tree.
 
 ### Planned for v0.7 or later
 
 * Compare the kmers in two indexes and return either the size of the symmetric difference or the kmers in it.
 * Fast in-memory construction for small graphs.
-* Full CST functionality using LCP array and a range minimum tree.
-* Handling the edges removed when pruning the original graph.
-  * Split the pattern into all prefix-suffix-pairs.
-  * Search for the reverse prefix in the reverse index and for the suffix in the forward index.
-  * Form full matches from the partial matches with a 2d range query over the matrix of removed edges.
+* Handling the edges that were removed when pruning the original graph.
+  * Index both strands of the graph.
+  * For each removed edge `(u,v)`, create a special edge from each reverse complement path starting at `u` to each forward path starting at `v`.
+  * Search for both the pattern and its reverse complement, and combine the partial matches using a 2d range query in the matrix of special edges.
   * Chris Thachuk: **Indexing hypertext.**  Journal of Discrete Algorithms 18:113-122, 2013.
   * Application: Index only the paths matching known haplotypes, while allowing for one unknown recombination.
 
