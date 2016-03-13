@@ -46,10 +46,19 @@
 
 * Full CST functionality using LCP array and a range minimum tree.
 
-### Planned for v0.7 or later
+### Planned for v0.7 (construction update)
+
+* Simplified I/O:
+  * `ElementReader` will be integrated into `ReadBuffer`.
+  * `PathGraph` will have two files for each input file: one for path nodes and another for labels.
+  * Reading `PathGraph` will always occur either using a `ReadBuffer` or an entire file at once.
+  * Writing will always use a `WriteBuffer`, automatically updating the label pointers.
+  * When multiple threads are writing into the same file (as in `extend()`), each thread also has its own buffer.
+* Fast in-memory construction for small graphs.
+
+### Planned for v0.8 or later
 
 * Compare the kmers in two indexes and return either the size of the symmetric difference or the kmers in it.
-* Fast in-memory construction for small graphs.
 * Handling the edges that were removed when pruning the original graph.
   * Index both strands of the graph.
   * For each removed edge `(u,v)`, create a special edge from each reverse complement path starting at `u` to each forward path starting at `v`.
