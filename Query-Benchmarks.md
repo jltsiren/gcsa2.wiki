@@ -15,11 +15,11 @@ The tool reads the index corresponding to **base name** `base_name` and a set of
 
 ## Benchmarks
 
-The following benchmarks are from a system with two 16-core AMD Opteron 6378 processors and 256 gigabytes of memory. Temporary files were written to a distributed Lustre file system.
+The following benchmarks are from a system with two 16-core AMD Opteron 6378 processors and 256 gigabytes of memory.
 
 ### Datasets
 
-We use the order-64 index from the [[construction benchmarks|Construction Benchmarks]]. We extracted 351555 patterns of length 16 and 32 from the original vg files using the following script:
+We use the order-64 index from the [[construction benchmarks|Construction Benchmarks]]. We extracted patterns of length 16 and 32 from the original vg files using the following script:
 
 ```
 OUTPUT=../gcsa/reads_$1
@@ -33,3 +33,13 @@ done
 
 ### Results (v0.6)
 
+|Pattern length      |                          16|                          32|
+|:-------------------|:--------------------------:|:--------------------------:|
+|Patterns            |                      351584|                      351555|
+|Matching patterns   |                      347453|                      333258|
+|Total occurrences   |                  1828744900|                    52608886|
+|Distinct occurrences|                   872392294|                    34262169|
+|`find()`            |  18.1 µs/query<br>0.84 MB/s|  37.9 µs/query<br>0.81 MB/s|
+|`parent()`          |               0.40 µs/query|               0.28 µs/query|
+|`count()`           |               0.94 µs/query|               0.43 µs/query|
+|`locate()`          |                            |468 µs/query<br>219755 occ/s|
