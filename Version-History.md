@@ -54,6 +54,7 @@
   * Reading `PathGraph` will always occur either using a `ReadBuffer` or an entire file at once.
   * Writing will always use a `WriteBuffer`, automatically updating the label pointers.
   * When multiple threads are writing into the same file (as in `extend()`), each thread also has its own buffer.
+  * Measure the size of `MergedGraph` on disk.
 * Fast in-memory construction for small graphs.
 
 ### Planned for v0.8 or later
