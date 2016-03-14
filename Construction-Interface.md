@@ -24,7 +24,7 @@ build_gcsa [options] base_name [base_name2 ..]
 * `-T N`: Use `N` threads. Alternatively set the environment variable `OMP_NUM_THREADS`. The default depends on the hardware.
 * `-v`: Verify the index by querying it with the kmers in the input graph. This may increase the memory usage of the construction significantly. See [[Algorithms]] for more information.
 
-**Example:** `build_gcsa -d 2 -o 20_22 chr20_e4 chr21_e4 chr22_e4` builds GCSA from graph files `chr20_e4.graph`, `chr21_e4.graph`, and `chr22_e4.graph`. There are two doubling steps, and the output is written to `20_22.gcsa`.
+**Example:** `build_gcsa -d 2 -o 20_22 chr20_e4 chr21_e4 chr22_e4` builds GCSA from graph files `chr20_e4.graph`, `chr21_e4.graph`, and `chr22_e4.graph`. There are two doubling steps, and the output is written to `20_22.gcsa` (GCSA) and `20_22.lcp` (LCP array).
 
 ## Input graph
 
