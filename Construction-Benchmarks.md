@@ -39,11 +39,12 @@ build_gcsa -d 2 -o human_e4_d2 -v \
 ```
 The resulting index `human_e4_d2.gcsa` works correctly with patterns of length 64 or less. Longer queries may result in false positives.
 
-There are three phases in index construction:
+There are four phases in index construction:
 
-1. Transforming the **input graph** into an order-64 **pruned de Bruijn graph**. This took **9 hours**, required **56 gigabytes of memory**, and used **424 gigabytes of disk space**. This phase was sometimes CPU-bound, sometimes I/O bound.
-1. Building the **index**. This phase was I/O bound and took **4 hours** under a light Lustre load.
-1. **Verifying** the index (optional). This phase was again CPU-bound and took about **1.5 hours**. Because the entire input graph had to be loaded into memory, memory usage increased to **122 gigabytes**.
+1. **Preprocessing** the input graph and building some supporting data structures. This takes almost **an hour** and requires **48 gigabytes** of memory. Preprocessing is mostly I/O bound.
+1. **Transforming** the input graph into an order-64 pruned de Bruijn graph. This requires almost **9 hours** while using less memory than preprocessing. Some parts of this phase are CPU-bound, while others are I/O bound.
+1. **Building** the index and the LCP array. This heavily I/O bound phase takes almost **4 hours** and increases memory usage to **56 gigabytes**.
+1. **Verifying** the index (optional). This phase is heavily CPU-bound and takes slightly over **1.5 hours**. Because the entire input graph has to be loaded into memory, memory usage increases to **126 gigabytes**.
 
 While the index can be built on a system with 64 gigabytes of memory, it is better to have at least 128 gigabytes. Some graph transformations write large files to disk and then read them into memory immediately. This is obviously much faster, if the file is still in disk cache.
 
@@ -51,39 +52,40 @@ Construction log:
 ```
 GCSA builder
 
-Input:           chr1_e4.graph (binary format)
-Input:           chr2_e4.graph (binary format)
-Input:           chr3_e4.graph (binary format)
-Input:           chr4_e4.graph (binary format)
-Input:           chr5_e4.graph (binary format)
-Input:           chr6_e4.graph (binary format)
-Input:           chr7_e4.graph (binary format)
-Input:           chr8_e4.graph (binary format)
-Input:           chr9_e4.graph (binary format)
-Input:           chr10_e4.graph (binary format)
-Input:           chr11_e4.graph (binary format)
-Input:           chr12_e4.graph (binary format)
-Input:           chr13_e4.graph (binary format)
-Input:           chr14_e4.graph (binary format)
-Input:           chr15_e4.graph (binary format)
-Input:           chr16_e4.graph (binary format)
-Input:           chr17_e4.graph (binary format)
-Input:           chr18_e4.graph (binary format)
-Input:           chr19_e4.graph (binary format)
-Input:           chr20_e4.graph (binary format)
-Input:           chr21_e4.graph (binary format)
-Input:           chr22_e4.graph (binary format)
-Input:           chrX_e4.graph (binary format)
-Input:           chrY_e4.graph (binary format)
-Output:          human_e4_d2.gcsa
-Doubling steps:  2
-Size limit:      500 GB
-Threads:         32
-Temp directory:  .
+Input:              chr1_e4.graph (binary format)
+Input:              chr2_e4.graph (binary format)
+Input:              chr3_e4.graph (binary format)
+Input:              chr4_e4.graph (binary format)
+Input:              chr5_e4.graph (binary format)
+Input:              chr6_e4.graph (binary format)
+Input:              chr7_e4.graph (binary format)
+Input:              chr8_e4.graph (binary format)
+Input:              chr9_e4.graph (binary format)
+Input:              chr10_e4.graph (binary format)
+Input:              chr11_e4.graph (binary format)
+Input:              chr12_e4.graph (binary format)
+Input:              chr13_e4.graph (binary format)
+Input:              chr14_e4.graph (binary format)
+Input:              chr15_e4.graph (binary format)
+Input:              chr16_e4.graph (binary format)
+Input:              chr17_e4.graph (binary format)
+Input:              chr18_e4.graph (binary format)
+Input:              chr19_e4.graph (binary format)
+Input:              chr20_e4.graph (binary format)
+Input:              chr21_e4.graph (binary format)
+Input:              chr22_e4.graph (binary format)
+Input:              chrX_e4.graph (binary format)
+Input:              chrY_e4.graph (binary format)
+Output:             human_e4_d2.gcsa, human_e4_d2.lcp
+Doubling steps:     2
+Size limit:         500 GB
+Branching factor:   64
+Threads:            32
+Temp directory:     .
 
-Index built in 49732.8 seconds
-Memory usage: 56.1138 GB
-I/O volume: 2274.09 GB read, 1754.28 GB write
+Index built in 48835.5 seconds
+Memory usage: 56.1141 GB
+I/O volume: 2279.02 GB read, 1754.28 GB write
 
 Paths:            5266590144
 Edges:            5434553930
@@ -91,27 +93,30 @@ Samples:          917929101 (at 518740055 positions, 41 bits each)
 Max query:        64
 Index size:       10668.5 MB
 Without samples:  6182.01 MB
+LCP size:         3826.75 MB
 
-Queried the index with 1531142677 patterns in 5778.78 seconds (264960 patterns / second)
+Queried the index with 1531142677 patterns in 5998.17 seconds (255268 patterns / second)
 Index verification complete
 
-Final memory usage: 122.411 GB
+Final memory usage: 126.148 GB
 ```
 
 ## Results (v0.6)
 
-|Doubling steps   |      1|      2|      3|
-|-----------------|:-----:|:-----:|:-----:|
-|Path length      |     32|     64|    128|
-|Paths            |  4.39G|  5.27G|  5.76G|
-|- de Bruijn Graph|  6.23G|  16.9G|   118G|
-|Index size       |11.1 GB|10.4 GB|10.5 GB|
-|- without samples|5.18 GB|6.04 GB|6.53 GB|
-|Construction time| 9.39 h| 13.8 h| 18.0 h|
-|Memory usage     |63.2 GB|56.1 GB|56.8 GB|
-|Disk usage       | 401 GB| 424 GB| 489 GB|
-|Disk I/O: read   |1.54 TB|2.22 TB|3.00 TB|
-|Disk I/O: write  |1.05 TB|1.71 TB|2.47 TB|
+|Doubling steps        |      1|      2|      3|
+|----------------------|:-----:|:-----:|:-----:|
+|Path length           |     32|     64|    128|
+|Paths                 |  4.39G|  5.27G|  5.76G|
+|- de Bruijn Graph     |  6.23G|  16.9G|   118G|
+|Index size            |13.7 GB|14.2 GB|       |
+|- GCSA only           |11.1 GB|10.4 GB|       |
+|- GCSA without samples|5.18 GB|6.04 GB|       |
+|- LCP array           |2.60 GB|3.74 GB|       |
+|Construction time     | 9.85 h| 13.6 h|       |
+|Memory usage          |63.2 GB|56.1 GB|       |
+|Disk usage            | 401 GB| 424 GB|       |
+|Disk I/O: read        |1.55 TB|2.23 TB|       |
+|Disk I/O: write       |1.05 TB|1.71 TB|       |
 
 Construction requires more time and memory than in v0.5 because of the counting structures. With one doubling step, the index requires more samples and hence more memory to build.
 
