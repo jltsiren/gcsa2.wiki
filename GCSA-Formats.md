@@ -70,3 +70,16 @@ In the following, `bwt_type` is a shorthand for `sdsl::wt_huff<>`, while `bit_ve
 * `_rank` and `_select` denote structures supporting **rank** and **select** queries on the corresponding bitvector.
 * `extra_pointers` stores the number of additional **from nodes** in each **path node**. The encoding supports counting the **sum** of stored values over **lexicographic ranges**.
 * `redundant_pointers` stores the number of **from nodes** that become **redundant** at each **internal suffix tree node** in inorder. The encoding is a **less compressed** variant of the one used for `extra_pointers`.
+
+## LCP array
+
+```
+  sdsl::int_vector<0>  data;
+  sdsl::int_vector<64> offsets;
+  size_type            lcp_size, branching_factor;
+```
+
+* `data` contains the **LCP array** and the **range minimum tree** in level-wise order, starting from the leaves (level 0).
+* `offsets` points to the **starting offset** of each level in `data`. Level `i` is stored as `data[offsets[i]]` to `data[offsets[i + 1] - 1]`.
+* `lcp_size` is the **size** of the LCP array (the number of path nodes). It is stored separately to avoid handling empty objects as special cases.
+* `branching_factor` is the **branching factor** in the range minimum tree.
