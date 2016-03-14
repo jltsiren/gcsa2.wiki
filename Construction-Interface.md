@@ -15,6 +15,7 @@ build_gcsa [options] base_name [base_name2 ..]
 ```
 
 * `-b`: The graph files are in binary format. This is the default.
+* `-B N`: Set the branching factor in the range minimum tree over the LCP array to `N`. Default: 64.
 * `-d N`: Use `N` doubling steps, where `N` can be 1, 2, or 3. Default: 3.
 * `-D X`: Use directory `X` for temporary files. Default: the working directory.
 * `-l N`: Limit the size of the graphs on disk to `N` gigabytes. Peak disk usage may be up to 2x higher. Default: 500.
@@ -73,6 +74,7 @@ The following queries are intended for the user:
 
 * `void setSteps(size_type steps)`: Sets the number of **doubling steps** to `steps`. Default 3, acceptable values 1 to 3.
 * `void setLimit(size_type gigabytes)`: Sets the **size limit** for disk-based graphs to `gigabytes` GB per graph. Default 500, acceptable values 1 to 16384.
+* `void setLCPBranching(size_type factor)`: Sets the **branching factor** in the range minimum tree over the LCP array to `factor`. Default 64, minimum 2.
 
 **Example:**
 ```
@@ -85,7 +87,7 @@ This sets the number of doubling steps to 2 and the size limit for the temporary
 ### Constructor
 
 ```
-GCSA(const InputGraph& graph,
+GCSA(InputGraph& graph,
      const ConstructionParameters& parameters = ConstructionParameters(),
      const Alphabet& _alpha = Alphabet())
 ```
@@ -98,9 +100,25 @@ Builds the **index** from the input graph.
 
 **Example:** `GCSA index(graph, parameters);` builds the index from `graph` using the parameters specified in `parameters`.
 
-### Serialization
+## LCP array
 
-GCSA uses the [SDSL](https://github.com/simongog/sdsl-lite) standards for serializing and loading structures.
+`LCPArray` is defined in [lcp.h](https://github.com/jltsiren/gcsa2/blob/master/lcp.h).
+
+```
+LCPArray(const InputGraph& graph, const ConstructionParameters& parameters = ConstructionParameters())
+```
+Builds the **LCP array** and a **range minimum tree** over it from the **input graph**.
+
+* `graph`: Input graph. This must be the same object that was used for GCSA construction.
+* `parameters`: Construction parameters.
+
+Most of the work is done inside the `GCSA` constructor, as the LCP array is also needed for the counting structures. The `InputGraph` object is used to pass the relevant structures to the `LCPArray()` constructor.
+
+**Example:** `LCPArray lcp(graph, parameters);` builds the lcp array from `graph` using the parameters specified in `parameters`.
+
+## Serialization
+
+GCSA classes use the [SDSL](https://github.com/simongog/sdsl-lite) standards for serializing and loading structures.
 
 ```
 size_type serialize(std::ostream& out, sdsl::structure_tree_node* v = nullptr, std::string name = "") const
@@ -114,3 +132,11 @@ void load(std::istream& in)
 **Example:** `sdsl::store_to_file(index, filename);` writes `index` to `filename`.
 
 **Example:** `GCSA index; sdsl::load_from_file(index, filename);` loads `index` from `filename`.
+
+**Example:**
+```
+std::ofstream out(filename.c_str());
+sdsl::write_structure<sdsl::HTML_FORMAT>(index, out);
+out.close();
+```
+This writes the size breakdown of `index` in an interactive HTML format to file `filename`. Also available: `sdsl::JSON_FORMAT`.
