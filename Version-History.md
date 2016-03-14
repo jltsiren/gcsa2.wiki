@@ -1,9 +1,14 @@
 ##  Current version
 
-* Counting the number of distinct start nodes in a lexicographic range using a generalization of Sadakane's document counting structure.
-* Counting the kmers in the index to measure the effect of pruning the de Bruijn graph.
+* ...
 
 ## Releases
+
+### v0.6 (2016-03-14)
+
+* Counting the number of distinct start nodes in a lexicographic range using a generalization of Sadakane's document counting structure.
+* `parent()` queries in the suffix tree to support efficient maximal exact matches queries. The implementation is based on a range minimum tree over the LCP array, which is enough to support the entire suffix tree functionality.
+* Counting the kmers in the index to measure the effect of pruning the de Bruijn graph.
 
 ### v0.5 (2015-12-14)
 
@@ -41,10 +46,6 @@
 * `find()` and `locate()` queries.
 
 ## Future work
-
-### Planned for v0.6
-
-* Full CST functionality using LCP array and a range minimum tree.
 
 ### Planned for v0.7 (construction update)
 
