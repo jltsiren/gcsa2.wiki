@@ -6,7 +6,7 @@
 
 ### Ranges
 
-The methods for handling **integer ranges** are defined in [utils.h](https://github.com/jltsiren/gcsa2/blob/master/utils.h), which is included by all GCSA headers.
+The methods for handling **integer ranges** are defined in [utils.h](https://github.com/jltsiren/gcsa2/blob/master/utils.h).
 
 ```
 typedef std::uint64_t size_type;
@@ -25,7 +25,7 @@ typedef std::pair<size_type, size_type> range_type;
 
 ### Nodes and positions
 
-The mapping between the **nodes** of the **input graph** and the **positions** in the **original graph** is defined in [support.h](https://github.com/jltsiren/gcsa2/blob/master/support.h), which is included by [files.h](https://github.com/jltsiren/gcsa2/blob/master/files.h) and [gcsa.h](https://github.com/jltsiren/gcsa2/blob/master/gcsa.h). See [[Graph Formats]] for further details.
+The mapping between the **nodes** of the **input graph** and the **positions** in the **original graph** is defined in [support.h](https://github.com/jltsiren/gcsa2/blob/master/support.h). See [[Graph Formats]] for further details.
 
 ```
 typedef std::uint64_t node_type;
@@ -121,3 +121,38 @@ Low-level queries work with **comp values** and **lexicographic ranges** of path
 * `bool sampled(size_type path_node) const`: Tells whether the path node with **lexicographic rank** `path_node` **contains samples**.
 * `range_type sampleRange(size_type path_node) const`: Returns the **range of sampled nodes** for the path node with **lexicographic rank** `path_node`, assuming that it contains samples.
 * `node_type sample(size_type i) const`: Returns the `i`th **sampled node**.
+
+## LCP array
+
+The following **low-level queries** are members of the `LCPArray` class, which is defined in [lcp.h](https://github.com/jltsiren/gcsa2/blob/master/lcp.h).
+
+### Statistics
+
+* `size_type size() const`: Returns the number of **path nodes** in the path graph.
+* `size_type values() const`: Return the total number of **LCP values** in the LCP array and the range minimum tree.
+* `size_type levels()`: Returns the number of **levels** in the range minimum tree.
+* `size_type branching()`: Returns the **branching factor** of the range minimum tree.
+
+### LCP array
+
+* `size_type operator[] (size_type i) const`: Returns the `i`th **LCP value**, which tells the length of the **longest common prefix** of **path nodes** `i - 1` and `i` in **lexicographic order**.
+
+### Suffix tree nodes
+
+**Suffix tree nodes** correspond to **lexicographic ranges** of path nodes. They are represented by `STNode` objects, which have the following queries.
+
+* `range_type range() const`: Returns the **lexicographic range** of path nodes corresponding to the node.
+* `size_type lcp() const`: Returns the **LCP value** or the **string depth** of the node.
+
+The following operators can be used to compare **suffix tree nodes** to other `STNode` objects and **lexicographic ranges** of path nodes.
+
+* `bool operator== (const STNode& node) const`
+* `bool operator== (range_type range) const`
+* `bool operator!= (const STNode& node) const`
+* `bool operator!= (range_type range) const`
+
+### Suffix tree
+
+* `STNode root() const`: Returns the **root** of the suffix tree.
+* `STNode parent(const STNode& node) const`: Returns the **parent** of the **suffix tree node** `node`.
+* `STNode parent(range_type range) const`: Returns the **parent** of the **suffix tree node** corresponding to **lexicographic range** `range`.
