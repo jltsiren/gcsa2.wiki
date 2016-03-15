@@ -60,6 +60,7 @@
 
 ### Planned for v0.8 or later
 
+* Switch to a proper LCP array file format when the GCSA format changes again.
 * Compare the kmers in two indexes and return either the size of the symmetric difference or the kmers in it.
 * Handling the edges that were removed when pruning the original graph.
   * Index both strands of the graph.
