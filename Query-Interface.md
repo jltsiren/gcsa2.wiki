@@ -133,9 +133,15 @@ The following **low-level queries** are members of the `LCPArray` class, which i
 * `size_type levels()`: Returns the number of **levels** in the range minimum tree.
 * `size_type branching()`: Returns the **branching factor** of the range minimum tree.
 
-### LCP array
+### LCP values
 
 * `size_type operator[] (size_type i) const`: Returns the `i`th **LCP value**, which tells the length of the **longest common prefix** of **path nodes** `i - 1` and `i` in **lexicographic order**.
+
+### Suffix tree operations
+
+* `STNode root() const`: Returns the **root** of the suffix tree.
+* `STNode parent(const STNode& node) const`: Returns the **parent** of the **suffix tree node** `node`.
+* `STNode parent(range_type range) const`: Returns the **parent** of the **suffix tree node** corresponding to **lexicographic range** `range`.
 
 ### Suffix tree nodes
 
@@ -151,8 +157,26 @@ The following operators can be used to compare **suffix tree nodes** to other `S
 * `bool operator!= (const STNode& node) const`
 * `bool operator!= (range_type range) const`
 
-### Suffix tree
+### Example
 
-* `STNode root() const`: Returns the **root** of the suffix tree.
-* `STNode parent(const STNode& node) const`: Returns the **parent** of the **suffix tree node** `node`.
-* `STNode parent(range_type range) const`: Returns the **parent** of the **suffix tree node** corresponding to **lexicographic range** `range`.
+The following is adapted from `verifyIndex()` in [algorithms.cpp](https://github.com/jltsiren/gcsa2/blob/master/algorithms.cpp). It determines whether the `parent()` operation works correctly with the range matching query string `kmer`.
+
+```
+  range_type range = index.find(kmer);
+  if(!Range::empty(range))
+  {
+    STNode parent_result = lcp.parent(range);
+    range_type find_result = range;
+    std::string::iterator end = kmer.end();
+    while(find_result == range)
+    {
+      --end;
+      find_result = index.find(kmer.begin(), end);
+    }
+    if(parent_result != find_result)
+    {
+      std::cerr << "parent" << range << " returned " << parent_result
+                << ", expected " << find_result << std::endl;
+    }
+  }
+```
