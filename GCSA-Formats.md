@@ -1,8 +1,12 @@
+## General
+
+The main GCSA file format consists of a header and a body. The LCP array is stored in a separate file. The default extensions for the files are `.gcsa` and `.lcp`, respectively.
+
 ## File format versions
 
 |Index version|GCSA2 version|Changes|
 |:-----------:|:-----------:|:------|
-|2            |v0.6         |Added counting structures to the body.|
+|2            |v0.6         |Added counting structures to the body. The first version of the LCP array.|
 |1            |v0.5         |Added a proper header to the file.|
 |0            |v0.1 to v0.4 | |
 
