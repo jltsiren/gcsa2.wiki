@@ -145,10 +145,10 @@ The following **low-level queries** are members of the `LCPArray` class, which i
 
 ### Suffix tree nodes
 
-**Suffix tree nodes** correspond to **lexicographic ranges** of path nodes. They are represented by `STNode` objects, which have the following queries.
+**Suffix tree nodes** correspond to **lexicographic ranges** of path nodes. They are represented by `STNode` objects, which support the following queries.
 
 * `range_type range() const`: Returns the **lexicographic range** of path nodes corresponding to the node.
-* `size_type lcp() const`: Returns the **LCP value** or the **string depth** of the node.
+* `size_type lcp() const`: Returns the **LCP value** or the **string depth** of the node. The LCP value is the length of the **longest pattern** matching the **lexicographic range** `range()`.
 
 The following operators can be used to compare **suffix tree nodes** to other `STNode` objects and **lexicographic ranges** of path nodes.
 
