@@ -108,15 +108,15 @@ Final memory usage: 126.148 GB
 |Path length           |     32|     64|    128|
 |Paths                 |  4.39G|  5.27G|  5.76G|
 |- de Bruijn Graph     |  6.23G|  16.9G|   118G|
-|Index size            |13.7 GB|14.2 GB|       |
-|- GCSA only           |11.1 GB|10.4 GB|       |
-|- GCSA without samples|5.18 GB|6.04 GB|       |
-|- LCP array           |2.60 GB|3.74 GB|       |
-|Construction time     | 9.85 h| 13.6 h|       |
-|Memory usage          |63.2 GB|56.1 GB|       |
-|Disk usage            | 401 GB| 424 GB|       |
-|Disk I/O: read        |1.55 TB|2.23 TB|       |
-|Disk I/O: write       |1.05 TB|1.71 TB|       |
+|Index size            |13.7 GB|14.2 GB|15.3 GB|
+|- GCSA only           |11.1 GB|10.4 GB|10.5 GB|
+|- GCSA without samples|5.18 GB|6.04 GB|6.53 GB|
+|- LCP array           |2.60 GB|3.74 GB|4.77 GB|
+|Construction time     | 9.85 h| 13.6 h| 18.0 h|
+|Memory usage          |63.2 GB|56.1 GB|56.9 GB|
+|Disk usage            | 401 GB| 424 GB| 489 GB|
+|Disk I/O: read        |1.55 TB|2.23 TB|3.00 TB|
+|Disk I/O: write       |1.05 TB|1.71 TB|2.47 TB|
 
 Construction requires more time and memory than in v0.5 because of the counting structures. With one doubling step, the index requires more samples and hence more memory to build.
 
