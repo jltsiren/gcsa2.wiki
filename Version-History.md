@@ -4,6 +4,11 @@
 
 ## Releases
 
+### v0.6.1 (2016-03-16)
+
+* Bug fix to `STNode::lcp()`, which returned the string depth of the parent instead of that of the node itself.
+* Query `LCPArray::depth()` for determining the string depth.
+
 ### v0.6 (2016-03-14)
 
 * Counting the number of distinct start nodes in a lexicographic range using a generalization of Sadakane's document counting structure.
@@ -62,6 +67,11 @@
 
 * Switch to a proper LCP array file format when the GCSA format changes again.
 * Compare the kmers in two indexes and return either the size of the symmetric difference or the kmers in it.
+* Bidirectional BWT using the forward and reverse complement strands in the same index.
+  * We need a guarantee that the number of path nodes matching a pattern and its reverse complement is always the same, at least up to the order of the graph.
+  * This is trivially true in a de Bruijn graph.
+  * We need a symmetric pruning mechanism. If we merge nodes corresponding to prefix X, the mechanism must merge nodes corresponding to the reverse complement of X as well.
+  * Note that X and its reverse complement correspond to the same paths in the input graph.
 * Handling the edges that were removed when pruning the original graph.
   * Index both strands of the graph.
   * For each removed edge `(u,v)`, create a special edge from each reverse complement path starting at `u` to each forward path starting at `v`.
