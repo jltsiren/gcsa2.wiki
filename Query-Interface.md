@@ -133,22 +133,40 @@ The following **low-level queries** are members of the `LCPArray` class, which i
 * `size_type levels()`: Returns the number of **levels** in the range minimum tree.
 * `size_type branching()`: Returns the **branching factor** of the range minimum tree.
 
-### LCP values
+### General operations
 
 * `size_type operator[] (size_type i) const`: Returns the `i`th **LCP value**, which tells the length of the **longest common prefix** of **path nodes** `i - 1` and `i` in **lexicographic order**.
-
-### Suffix tree operations
-
 * `STNode root() const`: Returns the **root** of the suffix tree.
-* `STNode parent(const STNode& node) const`: Returns the **parent** of the **suffix tree node** `node`.
-* `STNode parent(range_type range) const`: Returns the **parent** of the **suffix tree node** corresponding to **lexicographic range** `range`.
+
+### parent(v)
+
+```
+STNode parent(const STNode& node) const
+STNode parent(range_type range) const
+```
+
+Returns the **parent** of the **suffix tree node** `node` or the node corresponding to **lexicographic range** `range`. Stores the **string depth** of the parent in the returned node.
+
+### depth(v)
+
+```
+size_type depth(const STNode& node) const
+size_type depth(STNode& node) const
+size_type depth(range_type range)
+```
+
+Returns the **string depth** of the **suffix tree node** `node` or the node corresponding to **lexicographic range** `range`. The string depth of a node is the **length of the longest pattern** matching the corresponding lexicographic range. If the depth is already stored in `node`, the query returns the stored depth. If `node` is not `const`, the string depth is stored in it.
+
+String depth is not well-defined for **leaf nodes**, and the query returns `STNode::UNKNOWN`. If `node` is a leaf node, its string depth can be anything from `depth(parent(node)) + 1` to the order of the pruned de Bruijn graph.
 
 ### Suffix tree nodes
 
 **Suffix tree nodes** correspond to **lexicographic ranges** of path nodes. They are represented by `STNode` objects, which support the following queries.
 
 * `range_type range() const`: Returns the **lexicographic range** of path nodes corresponding to the node.
-* `size_type lcp() const`: Returns the **LCP value** or the **string depth** of the node. The LCP value is the length of the **longest pattern** matching the **lexicographic range** `range()`.
+* `size_type lcp() const`: Returns the **LCP value** or the **string depth** of the node. If the string depth has not been stored in the node, the return value is `STNode::UNKNOWN`. See also `LCPArray::depth()`.
+
+There is also an alias `LCPArray::node_type` for `STNode`. While it can be confused with `gcsa::node_type`, it may be useful for future compatibility with SDSL compressed suffix trees.
 
 The following operators can be used to compare **suffix tree nodes** to other `STNode` objects and **lexicographic ranges** of path nodes.
 
@@ -167,16 +185,16 @@ The following is adapted from `verifyIndex()` in [algorithms.cpp](https://github
   {
     STNode parent_result = lcp.parent(range);
     range_type find_result = range;
-    std::string::iterator end = kmer.end();
+    std::string::iterator begin = kmer.begin(), end = kmer.end();
     while(find_result == range)
     {
       --end;
-      find_result = index.find(kmer.begin(), end);
+      find_result = index.find(begin, end);
     }
-    if(parent_result != find_result)
+    if(parent_result != find_result || parent_result.lcp() != (size_type)(end - begin))
     {
       std::cerr << "parent" << range << " returned " << parent_result
-                << ", expected " << find_result << std::endl;
+                << ", expected " << find_result << " at depth " << (end - begin) << std::endl;
     }
   }
 ```
