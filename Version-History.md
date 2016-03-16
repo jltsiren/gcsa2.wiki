@@ -71,7 +71,7 @@
   * We need a guarantee that the number of path nodes matching a pattern and its reverse complement is always the same, at least up to the order of the graph.
   * This is trivially true in a de Bruijn graph.
   * We need a symmetric pruning mechanism. If we merge nodes corresponding to prefix X, the mechanism must merge nodes corresponding to the reverse complement of X as well.
-  * Note that X and its reverse complement correspond to the same paths in the input graph.
+  * Note that X and its reverse complement correspond to the same paths in the original graph.
 * Handling the edges that were removed when pruning the original graph.
   * Index both strands of the graph.
   * For each removed edge `(u,v)`, create a special edge from each reverse complement path starting at `u` to each forward path starting at `v`.
