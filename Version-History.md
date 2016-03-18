@@ -62,6 +62,7 @@
   * When multiple threads are writing into the same file (as in `extend()`), each thread also has its own buffer.
   * Measure the size of `MergedGraph` on disk.
 * Fast in-memory construction for small graphs.
+* Include version information in command line helps.
 
 ### Planned for v0.8 or later
 
