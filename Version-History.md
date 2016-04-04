@@ -1,6 +1,6 @@
 ##  Current version
 
-* ...
+* Verbosity level can be changed runtime.
 
 ## Releases
 
