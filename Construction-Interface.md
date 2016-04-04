@@ -4,6 +4,15 @@ The input graph can be stored in multiple graph files. Each file must have the s
 
 If GCSA construction encounters an **unrecoverable error** (e.g. a file cannot be opened), the program exits with `std::exit(EXIT_FAILURE)`.
 
+The construction writes status information to `stderr`. There are four possible verbosity levels, which can be set using `Verbosity::set(size_type new_level)`:
+
+|Level                |Numerical|Description|
+|---------------------|:-------:|-----------|
+|`Verbosity::SILENT`  |        0|No status information|
+|`Verbosity::BASIC`   |        1|Basic progress information and statistics on the input and the final index|
+|`Verbosity::EXTENDED`|        2|Adds intermediate statistics during construction|
+|`Verbosity::FULL`    |        3|Adds information on reading/writing/sorting/etc individual files (default)|
+
 See also [[Data Model]] and [[Graph Formats]].
 
 ## Construction program
@@ -23,6 +32,7 @@ build_gcsa [options] base_name [base_name2 ..]
 * `-t`: The graph files are in text format.
 * `-T N`: Use `N` threads. Alternatively set the environment variable `OMP_NUM_THREADS`. The default depends on the hardware.
 * `-v`: Verify the index by querying it with the kmers in the input graph. This may increase the memory usage of the construction significantly. See [[Algorithms]] for more information.
+* `-V N`: Set verbosity level to `N`. Default: 3.
 
 **Example:** `build_gcsa -d 2 -o 20_22 chr20_e4 chr21_e4 chr22_e4` builds GCSA from graph files `chr20_e4.graph`, `chr21_e4.graph`, and `chr22_e4.graph`. There are two doubling steps, and the output is written to `20_22.gcsa` (GCSA) and `20_22.lcp` (LCP array).
 
