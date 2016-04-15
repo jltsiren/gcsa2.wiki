@@ -61,6 +61,10 @@
   * Writing will always use a `WriteBuffer`, automatically updating the label pointers.
   * When multiple threads are writing into the same file (as in `extend()`), each thread also has its own buffer.
   * Measure the size of `MergedGraph` on disk.
+* Maximal pruning:
+  * Merge paths with a common prefix during `merge()` (as in `prune()`) if the sets of from nodes are identical.
+  * This guarantees that key always prefix-matches the query.
+  * The suffix tree will work correctly in some edge cases it may fail in the current implementation.
 * Fast in-memory construction for small graphs.
 * Include version information in command line helps.
 
