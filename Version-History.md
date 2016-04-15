@@ -71,6 +71,10 @@
 
 ### Planned for v0.8 or later
 
+* New (old) GCSA encoding for maximally pruned de Bruijn graphs.
+  * Use indicator bitvectors instead of a wavelet tree for the BWT.
+  * No need for the mapping from nodes to BWT ranges, avoiding the select() queries in each LF step.
+  * Sampling conditions must change, as there is no fast support for general LF, and we must search for the samples forward (using select() instead of rank()).
 * Switch to a proper LCP array file format when the GCSA format changes again.
 * Compare the kmers in two indexes and return either the size of the symmetric difference or the kmers in it.
 * Bidirectional BWT using the forward and reverse complement strands in the same index.
