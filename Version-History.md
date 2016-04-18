@@ -64,8 +64,9 @@
 * Maximal pruning:
   * Merge paths with a common prefix during `merge()` (as in `prune()`) if the sets of from nodes are identical.
   * This guarantees that key always prefix-matches the query.
-  * The suffix tree will work correctly in some edge cases it may fail in the current implementation.
-  * Each node will have at most one predecessor with a given character, which would allow using the faster GCSA representation currently used for de Bruijn graphs.
+  * The suffix tree will be more intuitive.
+  * It might be possible to use bidirectional BWT (as in BWA-MEM) in GCSA2.
+  * Each node will have at most one predecessor with a given character, which would allow using the "faster" GCSA representation currently used for de Bruijn graphs (`find()` would be faster but `locate()` would be slower).
 * Fast in-memory construction for small graphs.
 * Include version information in command line helps.
 
