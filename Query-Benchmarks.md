@@ -11,7 +11,7 @@ The tool reads the index corresponding to **base name** `base_name` and a set of
 * `find()`: Total time for all queries in seconds and query speed in microseconds/query and in megabytes/second.
 * `parent()`: Total time for all non-empty queries in seconds and query speed in microseconds/query.
 * `count()`: Total time for non-empty queries in seconds and query speed in microseconds/query.
-* `locate()`: Total time for non-empty queries in seconds and query speed in microseconds/query and in occurrences/second.
+* `locate()`: Total time for non-empty queries in seconds and query speed in microseconds/query and in microseconds/occurrence.
 
 ## Benchmarks
 
@@ -19,7 +19,7 @@ The following benchmarks are from a system with two 16-core AMD Opteron 6378 pro
 
 ### Datasets
 
-We use the order-64 index from the [[construction benchmarks|Construction Benchmarks]]. We extracted patterns of length 16 and 32 from the original vg files using the following script:
+We use the order-64 index from the [[construction benchmarks|Construction Benchmarks]]. We extracted patterns of length 16, 32, and 64 from the original vg files using the following script:
 
 ```
 OUTPUT=../gcsa/reads_$1
@@ -31,15 +31,15 @@ do
 done
 ```
 
-### Results (v0.6)
+### Results (v0.6.1)
 
-|Pattern length      |                          16|                          32|
-|:-------------------|:--------------------------:|:--------------------------:|
-|Patterns            |                      351584|                      351555|
-|Matching patterns   |                      347453|                      333258|
-|Total occurrences   |                  1828744900|                    52608886|
-|Distinct occurrences|                   872392294|                    34262169|
-|`find()`            |  18.1 µs/query<br>0.84 MB/s|  37.9 µs/query<br>0.81 MB/s|
-|`parent()`          |               0.40 µs/query|               0.28 µs/query|
-|`count()`           |               0.94 µs/query|               0.43 µs/query|
-|`locate()`          |26.2 ms/query<br>95953 occ/s|468 µs/query<br>219755 occ/s|
+|Pattern length   |           16|           32|           64|
+|:----------------|:-----------:|:-----------:|:-----------:|
+|Patterns         |       351584|       351555|       351567|
+|Matching patterns|       347453|       333258|       326101|
+|Matching nodes   |   1828744900|     52608886|       326323|
+|Occurrences      |    872392294|     34262169|      1345914|
+|`find()`         |18.0 µs/query|37.7 µs/query|75.3 µs/query|
+|`parent()`       |0.40 µs/query|0.27 µs/query|0.25 µs/query|
+|`count()`        |0.93 µs/query|0.44 µs/query|0.33 µs/query|
+|`locate()`       |  8.61 µs/occ|  4.52 µs/occ|1.66 µs/query|
