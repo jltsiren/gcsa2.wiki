@@ -65,19 +65,21 @@
   * Merge paths with a common prefix during `merge()` (as in `prune()`) if the sets of from nodes are identical.
   * This guarantees that key always prefix-matches the query.
   * The suffix tree will be more intuitive.
-  * It might be possible to use bidirectional BWT (as in BWA-MEM) in GCSA2.
-  * Each node will have at most one predecessor with a given character, which would allow using the "faster" GCSA representation currently used for de Bruijn graphs (`find()` would be faster but `locate()` would be slower).
-* Fast in-memory construction for small graphs.
+* Move the `Alphabet` object from the `GCSA` constructor to the `InputGraph` constructor.
+* Add support for haplotype-based pruning.
+  * When a complex subgraph is found, vg should output paths corresponding to known haplotypes instead of using pruning heuristics.
+  * This duplicates vg nodes; use ((node, haplotype), orientation, offset) as input graph nodes.
+  * Map the integers encoding (node, haplotype) to actual vg node identifiers before `merge()`.
 * Include version information in command line helps.
 
 ### Planned for v0.8 or later
 
-* New (old) GCSA encoding for maximally pruned de Bruijn graphs.
-  * Use indicator bitvectors instead of a wavelet tree for the BWT.
-  * No need for the mapping from nodes to BWT ranges, avoiding the select() queries in each LF step.
-  * Sampling conditions must change, as there is no fast support for general LF, and we must search for the samples forward (using select() instead of rank()).
+* Fast in-memory construction for small graphs.
 * Switch to a proper LCP array file format when the GCSA format changes again.
 * Compare the kmers in two indexes and return either the size of the symmetric difference or the kmers in it.
+
+### Other ideas
+
 * Bidirectional BWT using the forward and reverse complement strands in the same index.
   * We need a guarantee that the number of path nodes matching a pattern and its reverse complement is always the same, at least up to the order of the graph.
   * This is trivially true in a de Bruijn graph.
@@ -89,9 +91,10 @@
   * Search for both the pattern and its reverse complement, and combine the partial matches using a 2d range query in the matrix of special edges.
   * Chris Thachuk: **Indexing hypertext.**  Journal of Discrete Algorithms 18:113-122, 2013.
   * Application: Index only the paths matching known haplotypes, while allowing for one unknown recombination.
-
-### Other ideas
-
+* New (old) GCSA encoding for maximally pruned de Bruijn graphs.
+  * Use indicator bitvectors instead of a wavelet tree for the BWT.
+  * No need for the mapping from nodes to BWT ranges, avoiding the select() queries in each LF step.
+  * Sampling conditions must change, as there is no fast support for general LF, and we must search for the samples forward (using select() instead of rank()).
 * Dynamic GCSA
   * We can easily support updates if we build the index for an ordinary de Bruijn graph instead of a pruned de Bruijn graph.
   * We need the equivalents of `sdsl::bit_vector`, `sdsl::int_vector`, and `sdsl::wt_pc` with support for insertions and updates.
@@ -120,4 +123,3 @@
 * Alternative approaches
   * Full GCSA.
   * Determinize the graph, using the multi-sampling approach to map back to original positions.
-* A paper describing the new algorithmic ideas.
