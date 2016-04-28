@@ -69,6 +69,8 @@
 * Add support for haplotype-based pruning.
   * When a complex subgraph is found, vg should output paths corresponding to known haplotypes instead of using pruning heuristics.
   * This duplicates vg nodes; use ((node, haplotype), orientation, offset) as input graph nodes.
+  * Encode (node, haplotype) as `identifier = (max_node + 1) * haplotype + node`. Now `node == identifier % (max_node + 1)`.
+  * Include `max_node` in binary graph headers; add into `ConstructionParameters` for the text format.
   * Map the integers encoding (node, haplotype) to actual vg node identifiers before `merge()`.
 * Include version information in command line helps.
 
