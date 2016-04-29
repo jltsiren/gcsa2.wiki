@@ -73,6 +73,7 @@
   * Include `max_node` in binary graph headers; add into `ConstructionParameters` for the text format.
   * Map the integers encoding (node, haplotype) to actual vg node identifiers before `merge()`.
 * Include version information in command line helps.
+* Support for more than 3 doubling steps.
 
 ### Planned for v0.8 or later
 
