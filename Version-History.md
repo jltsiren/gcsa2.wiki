@@ -72,6 +72,7 @@
   * Encode (node, haplotype) as `identifier = (max_node + 1) * haplotype + node`. Now `node == identifier % (max_node + 1)`.
   * Include `max_node` in binary graph headers; add into `ConstructionParameters` for the text format.
   * Map the integers encoding (node, haplotype) to actual vg node identifiers before `merge()`.
+  * An easier way might be to consider nodes from different files with the same identifier as separate nodes during `extend()` and `prune()` but the same node during `merge()`. The implementation kind of does this already, but it is uncertain whether it really works.
 * Include version information in command line helps.
 * Support for more than 3 doubling steps.
 
