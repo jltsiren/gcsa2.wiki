@@ -72,7 +72,12 @@
   * Encode (node, haplotype) as `identifier = (max_node + 1) * haplotype + node`. Now `node == identifier % (max_node + 1)`.
   * Include `max_node` in binary graph headers; add into `ConstructionParameters` for the text format.
   * Map the integers encoding (node, haplotype) to actual vg node identifiers before `merge()`.
-  * An easier way might be to consider nodes from different files with the same identifier as separate nodes during `extend()` and `prune()` but the same node during `merge()`. The implementation kind of does this already, but it is uncertain whether it really works.
+* Semantics for multiple graph files:
+  * Each graph file must contain all paths in a subgraph of the input graph.
+  * Multiple files may cover the same nodes of the input graph (e.g. reference sequence in one file, pruned variation graph in another).
+  * `extend()` considers separate files separate graphs.
+  * `prune()` marks paths corresponding to a common prefix sorted. It merges them only if they are from the same file. (We might also place a copy of the merged path into each file, if the labels are identical.)
+  * `merge()` merges the paths from all graph files into a single pruned de Bruijn graph.
 * Include version information in command line helps.
 * Support for more than 3 doubling steps.
 
