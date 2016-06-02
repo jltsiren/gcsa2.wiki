@@ -65,7 +65,6 @@
   * Merge paths with a common prefix during `merge()` (as in `prune()`) if the sets of from nodes are identical.
   * This guarantees that key always prefix-matches the query.
   * The suffix tree will be more intuitive.
-* Move the `Alphabet` object from the `GCSA` constructor to the `InputGraph` constructor.
 * Add support for haplotype-based pruning.
   * When a complex subgraph is found, vg should output paths corresponding to known haplotypes instead of using pruning heuristics.
   * This duplicates vg nodes; use ((node, haplotype), orientation, offset) as input graph nodes.
