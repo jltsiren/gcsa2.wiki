@@ -1,6 +1,8 @@
 ##  Current version
 
 * Verbosity level can be changed runtime.
+* The `Alphabet` object is now given to the constructor of `InputGraph`, not `GCSA`.
+* Simplified disk I/O that is faster than before and makes future changes to index construction easier.
 
 ## Releases
 
@@ -54,13 +56,6 @@
 
 ### Planned for v0.7 (construction update)
 
-* Simplified I/O:
-  * `ElementReader` will be integrated into `ReadBuffer`.
-  * `PathGraph` will have two files for each input file: one for path nodes and another for labels.
-  * Reading `PathGraph` will always occur either using a `ReadBuffer` or an entire file at once.
-  * Writing will always use a `WriteBuffer`, automatically updating the label pointers.
-  * When multiple threads are writing into the same file (as in `extend()`), each thread also has its own buffer.
-  * Measure the size of `MergedGraph` on disk.
 * Maximal pruning:
   * Merge paths with a common prefix during `merge()` (as in `prune()`) if the sets of from nodes are identical.
   * This guarantees that key always prefix-matches the query.
