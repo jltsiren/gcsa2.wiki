@@ -43,8 +43,8 @@ Input data is handled using `InputGraph`, which is defined in [files.h](https://
 ### Construction
 
 ```
-InputGraph(const std::vector<std::string>& files, bool binary_format)
-InputGraph(size_type file_count, char** base_names, bool binary_format)
+InputGraph(const std::vector<std::string>& files, bool binary_format, const Alphabet& alphabet = Alphabet())
+InputGraph(size_type file_count, char** base_names, bool binary_format, const Alphabet& alphabet = Alphabet())
 ```
 
 This creates an **input graph** and determines the number of paths in the graph by reading the graph files. If the files are in binary format, only the headers need to be checked. Graphs in text format must be parsed completely.
@@ -53,6 +53,7 @@ This creates an **input graph** and determines the number of paths in the graph 
 * `file_count`: The number of graph files.
 * `base_names`: A list of base names for the graph files.
 * `binary_format`: Whether the graph files are in binary format or in text format. The extension for binary format is `.graph`, while the extension for text format is `.gcsa2`.
+* `alphabet`: The mapping between characters and comp values.
 
 **Example:**
 ```
@@ -97,16 +98,13 @@ This sets the number of doubling steps to 2 and the size limit for the temporary
 ### Constructor
 
 ```
-GCSA(InputGraph& graph,
-     const ConstructionParameters& parameters = ConstructionParameters(),
-     const Alphabet& _alpha = Alphabet())
+GCSA(InputGraph& graph, const ConstructionParameters& parameters = ConstructionParameters())
 ```
 
 Builds the **index** from the input graph.
 
 * `graph`: Input graph.
 * `parameters`: Construction parameters.
-* `_alpha`: The mapping from characters to comp values used in the input graph.
 
 **Example:** `GCSA index(graph, parameters);` builds the index from `graph` using the parameters specified in `parameters`.
 
