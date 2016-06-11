@@ -42,4 +42,4 @@ done
 |`find()`         |18.0 µs/query|37.7 µs/query|75.3 µs/query|
 |`parent()`       |0.40 µs/query|0.27 µs/query|0.25 µs/query|
 |`count()`        |0.93 µs/query|0.44 µs/query|0.33 µs/query|
-|`locate()`       |  8.61 µs/occ|  4.52 µs/occ|1.66 µs/query|
+|`locate()`       |  8.61 µs/occ|  4.52 µs/occ|  1.66 µs/occ|
