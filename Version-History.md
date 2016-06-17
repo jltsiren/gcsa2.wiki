@@ -3,6 +3,7 @@
 * Verbosity level can be changed runtime.
 * The `Alphabet` object is now given to the constructor of `InputGraph`, not `GCSA`.
 * Simplified disk I/O that is faster than before and makes future changes to index construction easier.
+* Partial support for compiling with OpenMP-enabled clang. Index construction is slower than with g++, because all sorting is single-threaded.
 
 ## Releases
 
