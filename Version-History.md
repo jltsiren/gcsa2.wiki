@@ -1,8 +1,9 @@
 ##  Current version
 
+* Faster index construction with simplified disk I/O.
+* The index is now based on maximally pruned de Bruijn graphs, which are easier to understand than the former non-maximally pruned graphs.
 * Verbosity level can be changed runtime.
 * The `Alphabet` object is now given to the constructor of `InputGraph`, not `GCSA`.
-* Simplified disk I/O that is faster than before and makes future changes to index construction easier.
 * Partial support for compiling with OpenMP-enabled clang. Index construction is slower than with g++, because all sorting is single-threaded.
 
 ## Releases
@@ -57,10 +58,6 @@
 
 ### Planned for v0.7 (construction update)
 
-* Maximal pruning:
-  * Merge paths with a common prefix during `merge()` (as in `prune()`) if the sets of from nodes are identical.
-  * This guarantees that key always prefix-matches the query.
-  * The suffix tree will be more intuitive.
 * Add support for haplotype-based pruning.
   * When a complex subgraph is found, vg should output paths corresponding to known haplotypes instead of using pruning heuristics.
   * This duplicates vg nodes; use ((node, haplotype), orientation, offset) as input graph nodes.
