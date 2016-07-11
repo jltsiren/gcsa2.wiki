@@ -1,6 +1,12 @@
 ## General
 
-The input graph can be stored in multiple graph files. Each file must have the same **path length** and the same identifiers for the **source node** and the **sink node**. Each file must be **self-contained**: there cannot be paths crossing from one file to another.
+The input graph can be stored in multiple graph files. Each file must have the same **path length** and contain all paths in a **subgraph** of the input graph. Each subgraph must be a [[valid input graph|Data Model]] in itself. When there are multiple subgraphs, paths will not cross from one into another during prefix-doubling, but they may do so after `merge()`.
+
+There are several approaches to index construction:
+
+1. One graph file, which may be a concatenation of multiple files. This option indexes all possible combinations of the paths.
+1. Multiple files containing disjoint subgraphs (e.g. chromosomes). This option uses less memory than option 1.
+1. Multiple files containing overlapping subgraphs (e.g. pruned variation graphs and reference paths). This option uses less memory than option 1 but ignores most paths crossing from one subgraph into another.
 
 If GCSA construction encounters an **unrecoverable error** (e.g. a file cannot be opened), the program exits with `std::exit(EXIT_FAILURE)`.
 
@@ -73,7 +79,7 @@ The following queries are intended for the user:
 * `size_type files() const`: The **number of graph files**.
 * `void read(std::vector<KMer>& kmers) const`: **Reads the graph** into `kmers`. Clears the existing contents of the vector.
 * `void readKeys(std::vector<key_type>& keys) const`: **Reads the unique keys** into `keys`. The keys are sorted in lexicographic order. Clears the existing contents of the vector.
-* `void readFrom(std::vector<node_type>& from_nodes) const`: **Reads the unique from ndoes** into `from_nodes`. The nodes are sorted in increasing order. Clears the existing contents of the vector.
+* `void readFrom(std::vector<node_type>& from_nodes) const`: **Reads the unique from nodes** into `from_nodes`. The nodes are sorted in increasing order. Clears the existing contents of the vector.
 
 ## GCSA
 
