@@ -1,4 +1,4 @@
-## Different graphs
+## Graph types
 
 The **original graph** is the graph that is relevant to the user. It is a directed graph with **string labels** in its nodes. A **position** in the original graph is the combination of information required to specify a single character. In the simple case, the position contains just the **identifier** of a node and the **offset** within the label of the node. The position may contain other information, such as node **orientation** (forward or reverse complement).
 
@@ -10,14 +10,19 @@ The final path graph is a **maximally pruned de Bruijn graph**. It is a **genera
 
 ## Further constrains
 
-GCSA assumes that each node of the input graph has at least one **incoming edge** and at least one **outgoing edge**. To guarantee this, we must add two sentinels (**source node** and **sink node**) to the graph. If node *v* has no incoming edges, we add an edge from the source node to node *v*. Similarly, if node *v* has no outgoing edges, we add an edge from *v* to the sink node. We also add an edge from the sink node to the source node. Finally, if the source node has no outgoing edges or the sink node has no incoming edges, we add and edge from the source node to the sink node.
+GCSA assumes that each node of the input graph has at least one **incoming edge** and at least one **outgoing edge**. To guarantee this, we may have to add two kinds of sentinel nodes to the graph. If sentinel nodes are necessary, we add a chain of *1* to *k* **source nodes** and a chain of *k* **sink nodes**, where *k* is the length of the **input paths** (see below).
 
-The source and the sink must have **unique labels**, which the `Alphabet` object must map to values that are smaller and larger, respectively, than for any real character. At the moment, these comp values are assumed to be `0` and `6`. For convenience, the input graph may have a chain of additional sink nodes after the real sink node, and a chain of additional source nodes before the real source node. In that case, the last sink node is connected to the first source node.
+If node *v* has no incoming edges, we add an edge from the last source node to node *v*. Similarly, if node *v* has no outgoing edges, we add an edge from *v* to the first sink node. We also add an edge from the last sink node to the first source node. Finally, if the last source node has no outgoing edges or the first sink node has no incoming edges, we add and edge from the last source node to the first sink node.
 
+The source and sink nodes must have **distinct labels** not used in the actual nodes. The `Alphabet` object must map them to values that are smaller and larger, respectively, than for any real character. At the moment, these comp values are assumed to be `0` and `6`.
 ## Construction and queries
 
-GCSA construction sees the input graph as a set of short **paths**, and transforms the graph into an equivalent path graph of higher order, which is then indexed. Each input path has a **label**, a **start node**, and a set of **extension nodes**. If path *B* starts from an extension node of path *A*, path *AB* is a valid path in the input graph.
+GCSA construction sees the input graph as a set of short **input paths**, and transforms the graph into higher-order path graph using **prefix-doubling**. The higher-order graph is then indexed. Each input path has a **label**, a **start node**, and a set of **extension nodes**. If path *B* starts from an extension node of path *A*, path *AB* is a valid path in the input graph.
 
 **Path nodes** are identified by the **ranks** of their labels in **lexicographic order**. All paths having the same label are represented by the same path node. A path node **matches** pattern *P*, if its label **prefix-matches** with the pattern (one of the two strings is a prefix of another). Given the lexicographic rank of a path node, GCSA can find the **identifiers** of the start nodes of the paths corresponding to the path node. The default mapping between node identifiers in the input graph and **positions** in the original graph is handled by `Node`.
 
 GCSA is similar to a **de Bruijn graph** with a **mapping** from path nodes (nodes of the de Bruijn graph) to positions in the original graph. The index works correctly, as long as **query length** does not exceed the **order** of the path graph. Longer queries may produce **false positives**.
+
+## Indexing subgraphs
+
+GCSA2 always indexes a **single graph**. However, it is possible to index **multiple subgraphs**  of the same graph independently at the same time, and combine the subgraphs into a single index. The subgraphs may be **disjoint** (e.g. chromosomes) or **overlapping** (e.g. a pruned variation graph and the reference path). Paths will not cross from one subgraph into another during prefix-doubling. Merging the path graphs into a single maximally pruned de Bruijn graph may introduce paths that exist in the input graph but not in any of the subgraphs.
