@@ -41,8 +41,8 @@ The resulting index `human_e4_d3.gcsa` works correctly with patterns of length 1
 
 There are four phases in index construction:
 
-1. **Preprocessing** the input graph and building some supporting data structures. This takes almost **1.5 hours** and requires **48 gigabytes** of memory. Preprocessing is mostly I/O bound.
-1. **Transforming** the input graph into an order-64 pruned de Bruijn graph. This requires **9 hours** while using less memory than preprocessing. Some parts of this phase are CPU-bound, while others are I/O bound.
+1. **Preprocessing** the input graph and building some supporting data structures. This takes **1.5 hours** and requires **48 gigabytes** of memory. Preprocessing is mostly I/O bound.
+1. **Transforming** the input graph into an order-128 pruned de Bruijn graph. This requires **10.5 hours** while using less memory than preprocessing. Some parts of this phase are CPU-bound, while others are I/O bound.
 1. **Building** the index and the LCP array. This heavily I/O bound phase takes **4 hours** and increases memory usage to **57 gigabytes**.
 1. **Verifying** the index (optional). This phase is heavily CPU-bound and takes slightly over **1.5 hours**. Because the entire input graph has to be loaded into memory, memory usage increases to **127 gigabytes**.
 
