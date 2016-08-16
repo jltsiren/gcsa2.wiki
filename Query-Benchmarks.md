@@ -19,7 +19,7 @@ The following benchmarks are from a system with two 16-core AMD Opteron 6378 pro
 
 ### Datasets
 
-We use the order-64 index from the [[construction benchmarks|Construction Benchmarks]]. We extracted patterns of length 16, 32, and 64 from the original vg files using the following script:
+We use the order-128 index from the [[construction benchmarks|Construction Benchmarks]]. We extracted patterns of length 16, 32, 64, and 128 from the original vg files using the following script:
 
 ```
 OUTPUT=../gcsa/reads_$1
@@ -31,15 +31,15 @@ do
 done
 ```
 
-### Results (v0.6.1)
+### Results (v0.7)
 
-|Pattern length   |           16|           32|           64|
-|:----------------|:-----------:|:-----------:|:-----------:|
-|Patterns         |       351584|       351555|       351567|
-|Matching patterns|       347453|       333258|       326101|
-|Matching nodes   |   1828744900|     52608886|       326323|
-|Occurrences      |    872392294|     34262169|      1345914|
-|`find()`         |18.0 µs/query|37.7 µs/query|75.3 µs/query|
-|`parent()`       |0.40 µs/query|0.27 µs/query|0.25 µs/query|
-|`count()`        |0.93 µs/query|0.44 µs/query|0.33 µs/query|
-|`locate()`       |  8.61 µs/occ|  4.52 µs/occ|  1.66 µs/occ|
+|Pattern length   |           16|           32|           64|          128|
+|:----------------|:-----------:|:-----------:|:-----------:|:-----------:|
+|Patterns         |       351584|       351555|       351567|       351596|
+|Matching patterns|       347453|       333258|       326101|       316500|
+|Matching nodes   |   2476958723|    112223394|      2625471|       316500|
+|Occurrences      |    872392294|     34262169|      1345914|       374917|
+|`find()`         |18.3 µs/query|37.9 µs/query|76.1 µs/query| 149 µs/query|
+|`parent()`       |0.41 µs/query|0.28 µs/query|0.26 µs/query|0.26 µs/query|
+|`count()`        |0.87 µs/query|0.38 µs/query|0.28 µs/query|0.26 µs/query|
+|`locate()`       |  12.1 µs/occ|  11.1 µs/occ|  5.76 µs/occ|  5.98 µs/occ|
