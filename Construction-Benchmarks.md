@@ -31,22 +31,22 @@ Now we have the **input graph** in files `chr*_e4.graph`, one file per chromosom
 
 ## GCSA construction
 
-We build a **GCSA index** for the **input graph** using **2 doubling steps**, increasing the path length from 16 to 64:
+We build a **GCSA index** for the **input graph** using **3 doubling steps**, increasing the path length from 16 to 128:
 ```
-build_gcsa -d 2 -o human_e4_d2 -v \
+build_gcsa -d 3 -o human_e4_d3 -v \
            $(for i in $(seq 1 22; echo X; echo Y); do echo chr${i}_e4; done) \
            > log.txt 2> errors.txt
 ```
-The resulting index `human_e4_d2.gcsa` works correctly with patterns of length 64 or less. Longer queries may result in false positives.
+The resulting index `human_e4_d3.gcsa` works correctly with patterns of length 128 or less. Longer queries may result in false positives.
 
 There are four phases in index construction:
 
-1. **Preprocessing** the input graph and building some supporting data structures. This takes almost **an hour** and requires **48 gigabytes** of memory. Preprocessing is mostly I/O bound.
-1. **Transforming** the input graph into an order-64 pruned de Bruijn graph. This requires almost **9 hours** while using less memory than preprocessing. Some parts of this phase are CPU-bound, while others are I/O bound.
-1. **Building** the index and the LCP array. This heavily I/O bound phase takes almost **4 hours** and increases memory usage to **56 gigabytes**.
-1. **Verifying** the index (optional). This phase is heavily CPU-bound and takes slightly over **1.5 hours**. Because the entire input graph has to be loaded into memory, memory usage increases to **126 gigabytes**.
+1. **Preprocessing** the input graph and building some supporting data structures. This takes almost **1.5 hours** and requires **48 gigabytes** of memory. Preprocessing is mostly I/O bound.
+1. **Transforming** the input graph into an order-64 pruned de Bruijn graph. This requires **9 hours** while using less memory than preprocessing. Some parts of this phase are CPU-bound, while others are I/O bound.
+1. **Building** the index and the LCP array. This heavily I/O bound phase takes **4 hours** and increases memory usage to **57 gigabytes**.
+1. **Verifying** the index (optional). This phase is heavily CPU-bound and takes slightly over **1.5 hours**. Because the entire input graph has to be loaded into memory, memory usage increases to **127 gigabytes**.
 
-While the index can be built on a system with 64 gigabytes of memory, it is better to have at least 128 gigabytes. Some graph transformations write large files to disk and then read them into memory immediately. This is obviously much faster, if the file is still in disk cache.
+While the index can be built on a system with 64 gigabytes of memory, it is better to have at least 96 gigabytes. Some graph transformations write large files to disk and then read them into memory immediately. This is obviously much faster, if the file is still in disk cache.
 
 Construction log:
 ```
@@ -76,32 +76,54 @@ Input:              chr21_e4.graph (binary format)
 Input:              chr22_e4.graph (binary format)
 Input:              chrX_e4.graph (binary format)
 Input:              chrY_e4.graph (binary format)
-Output:             human_e4_d2.gcsa, human_e4_d2.lcp
-Doubling steps:     2
+Output:             human_e4_d3.gcsa, human_e4_d3.lcp
+Doubling steps:     3
 Size limit:         500 GB
 Branching factor:   64
 Threads:            32
 Temp directory:     .
+Verbosity:          full
 
-Index built in 48835.5 seconds
-Memory usage: 56.1141 GB
-I/O volume: 2279.02 GB read, 1754.28 GB write
+Index built in 57886.8 seconds
+Memory usage: 56.644 GB
+I/O volume: 2842.67 GB read, 2300.21 GB write
 
-Paths:            5266590144
-Edges:            5434553930
-Samples:          917929101 (at 518740055 positions, 41 bits each)
-Max query:        64
-Index size:       10668.5 MB
-Without samples:  6182.01 MB
-LCP size:         3826.75 MB
+Paths:            5728783771
+Edges:            5903661943
+Samples:          824889654 (at 538785240 positions, 41 bits each)
+Max query:        128
 
-Queried the index with 1531142677 patterns in 5998.17 seconds (255268 patterns / second)
+Core index:       4392.59 MB
+Samples:          4998.39 MB
+Counter:          1270.71 MB
+LCP array:        4856.35 MB
+Total size:       15518 MB
+
+Queried the index with 1531142677 patterns in 5597.06 seconds (273562 patterns / second)
 Index verification complete
 
-Final memory usage: 126.148 GB
-```
+Final memory usage: 127.424 GB```
 
-## Results (v0.6)
+## Results (v0.7)
+
+|Doubling steps        |      1|      2|      3|
+|----------------------|:-----:|:-----:|:-----:|
+|Path length           |     32|     64|    128|
+|Kmers                 |  6.20G|  16.7G|   116G|
+|Path nodes            |  4.37G|  5.24G|  5.73G|
+|Index size            |       |       |       |
+|- Graph only          |3.28 GB|3.93 GB|4.29 GB|
+|- Basic index         |9.97 GB|9.19 GB|9.17 GB|
+|- With extensions     |13.6 GB|14.1 GB|15.2 GB|
+|Construction time     | 8.62 h| 12.1 h| 16.1 h|
+|Memory usage          |63.1 GB|55.9 GB|56.6 GB|
+|Disk usage            | 387 GB| 415 GB| 478 GB|
+|Disk I/O: read        |1.37 TB|2.02 TB|2.78 TB|
+|Disk I/O: write       |0.88 TB|1.51 TB|2.25 TB|
+
+With more doubling steps, the path graph starts to resemble the input graph better. As a result, the index requires less samples, index construction takes less memory, and the size of the basic index gets smaller.
+
+## Old results (v0.6)
 
 |Doubling steps        |      1|      2|      3|
 |----------------------|:-----:|:-----:|:-----:|
@@ -117,20 +139,3 @@ Final memory usage: 126.148 GB
 |Disk usage            | 401 GB| 424 GB| 489 GB|
 |Disk I/O: read        |1.55 TB|2.23 TB|3.00 TB|
 |Disk I/O: write       |1.05 TB|1.71 TB|2.47 TB|
-
-Construction requires more time and memory than in v0.5 because of the counting structures. With one doubling step, the index requires more samples and hence more memory to build.
-
-## Old results (v0.5)
-
-|Doubling steps   |      1|      2|      3|
-|-----------------|:-----:|:-----:|:-----:|
-|Path length      |     32|     64|    128|
-|Paths            |  4.39G|  5.27G|  5.76G|
-|- de Bruijn Graph|  6.23G|  16.9G|   118G|
-|Index size       |9.99 GB|9.22 GB|9.23 GB|
-|- without samples|4.10 GB|4.84 GB|5.27 GB|
-|Construction time| 7.20 h| 11.4 h| 15.5 h|
-|Memory usage     |43.8 GB|43.8 GB|43.8 GB|
-|Disk usage       | 401 GB| 424 GB| 489 GB|
-|Disk I/O: read   |1.43 TB|2.11 TB|2.89 TB|
-|Disk I/O: write  |1.05 TB|1.71 TB|2.47 TB|
