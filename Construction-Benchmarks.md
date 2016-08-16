@@ -102,7 +102,8 @@ Total size:       15518 MB
 Queried the index with 1531142677 patterns in 5597.06 seconds (273562 patterns / second)
 Index verification complete
 
-Final memory usage: 127.424 GB```
+Final memory usage: 127.424 GB
+```
 
 ## Results (v0.7)
 
