@@ -1,13 +1,17 @@
 ##  Current version
 
+* ...
+
+## Releases
+
+### v0.7 (2016-08-16)
+
 * It is now possible to have overlapping subgraphs (e.g. a pruned variation graph and the reference path) in separate input files without excessive space usage during index construction.
 * Faster index construction with simplified disk I/O.
 * The index is now based on maximally pruned de Bruijn graphs, which are easier to understand than the former non-maximally pruned graphs.
 * Verbosity level can be changed runtime.
 * The `Alphabet` object is now given to the constructor of `InputGraph`, not `GCSA`.
 * Partial support for compiling with OpenMP-enabled clang. Index construction is slower than with g++, because all sorting is single-threaded.
-
-## Releases
 
 ### v0.6.1 (2016-03-16)
 
@@ -57,7 +61,7 @@
 
 ## Future work
 
-### Planned for v0.7 (construction update)
+### Planned for v0.8 or later
 
 * Add support for haplotype-based pruning.
   * When a complex subgraph is found, vg should output paths corresponding to known haplotypes instead of using pruning heuristics.
@@ -67,9 +71,6 @@
   * Map the integers encoding (node, haplotype) to actual vg node identifiers before `merge()`.
 * Include version information in command line helps.
 * Support for more than 3 doubling steps.
-
-### Planned for v0.8 or later
-
 * Fast in-memory construction for small graphs.
 * Switch to a proper LCP array file format when the GCSA format changes again.
 * Compare the kmers in two indexes and return either the size of the symmetric difference or the kmers in it.
