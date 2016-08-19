@@ -61,6 +61,16 @@
 
 ## Future work
 
+### Planned for v0.8 (faster queries)
+
+* Use the same CSA encoding for `GCSA` as for `DeBruijnGraph`.
+  * Backward searching will be much faster than with the current FM-index encoding, and `locate()` queries should be as fast as before.
+  * Index size will probably grow by around 5n bits (20-25%).
+  * We will lose the potential on more complex operations on the BWT using a wavelet tree.
+  * Verify that the maximally pruned de Bruijn graph is really reverse deterministic.
+* Avoid `select()` queries, use `bit_vector_il` instead of `bit_vector` when possible.
+* Switch to a proper LCP array file format when the GCSA format changes again.
+
 ### Planned for v0.8 or later
 
 * Add support for haplotype-based pruning.
@@ -72,7 +82,6 @@
 * Include version information in command line helps.
 * Support for more than 3 doubling steps.
 * Fast in-memory construction for small graphs.
-* Switch to a proper LCP array file format when the GCSA format changes again.
 * Compare the kmers in two indexes and return either the size of the symmetric difference or the kmers in it.
 
 ### Other ideas
