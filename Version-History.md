@@ -78,7 +78,7 @@
   * This duplicates vg nodes; use ((node, haplotype), orientation, offset) as input graph nodes.
   * Encode (node, haplotype) as `identifier = (max_node + 1) * haplotype + node`. Now `node == identifier % (max_node + 1)`.
   * Include `max_node` in binary graph headers; add into `ConstructionParameters` for the text format.
-  * Map the integers encoding (node, haplotype) to actual vg node identifiers before `merge()`.
+  * Map the integers encoding (node, haplotype) to actual vg node identifiers during `merge()` (in `SameFromSet::fromNodes()`).
 * Include version information in command line helps.
 * Support for more than 3 doubling steps.
 * Fast in-memory construction for small graphs.
