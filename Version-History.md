@@ -74,6 +74,9 @@
 
 ### Planned for v0.8 or later
 
+* Integrated tests.
+  * Empty graph, chr22, chr20-22.
+  * Construction, verification, queries.
 * Add support for haplotype-based pruning.
   * When a complex subgraph is found, vg should output paths corresponding to known haplotypes instead of using pruning heuristics.
   * This duplicates vg nodes; use ((node, haplotype), orientation, offset) as input graph nodes.
