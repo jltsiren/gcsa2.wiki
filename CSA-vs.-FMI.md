@@ -39,7 +39,8 @@ The main difference between a compressed suffix array (2) and an FM-index is the
 * **GCSA** [6] is a compressed suffix array (2). (It was originally called Graph CSA.)
 * The **Succinct de Bruijn Graph** [7] is an FM-index.
 * The **Graph FM-index** in HISAT2 [8] is an FM-index.
-* **GCSA2** is an FM-index.
+* **GCSA2 v0.7** and below was an FM-index.
+* **GCSA2 v0.8** and above is a compressed suffix array (2). However, it uses an FM-index-like `locate()` implementation, which is efficient due to the small alphabet.
 
 ## References
 
