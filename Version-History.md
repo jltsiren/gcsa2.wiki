@@ -1,6 +1,8 @@
 ##  Current version
 
-* ...
+* Faster CSA-based encoding that replaces the earlier FMI-based encoding.
+  * 3.5x to 4x faster `find()` queries and 1.5x to 2x faster `locate()` queries, resulting in BWA-like performance.
+  * The index is also a bit smaller.
 
 ## Releases
 
@@ -63,13 +65,6 @@
 
 ### Planned for v0.8 (faster queries)
 
-* Use similar CSA encoding for `GCSA` as for `DeBruijnGraph`.
-  * Backward searching will be much faster than with the current FM-index encoding, and `locate()` queries should be as fast as before.
-  * Index size will probably grow by around n bits (less than 10%).
-  * We will lose the potential on more complex operations on the BWT using a wavelet tree.
-  * Verify that the maximally pruned de Bruijn graph is really reverse deterministic.
-* Avoid `select()` queries, use `bit_vector_il` instead of `bit_vector` when possible, compress only the indicator bitvectors corresponding to bases.
-* Speed up `locate()` by checking the bitvectors corresponding to bases first during LF-mapping.
 * Switch to a proper LCP array file format when the GCSA format changes again.
 
 ### Planned for v0.8 or later
