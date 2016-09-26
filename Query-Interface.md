@@ -114,7 +114,8 @@ Low-level queries work with **comp values** and **lexicographic ranges** of path
 * `range_type charRange(comp_type comp) const`: Returns the **lexicographic range** of paths starting with **comp value** `comp`.
 * `range_type LF(range_type range, comp_type comp) const`: Returns the lexicographic range of **predecessors** of the **lexicographic range** `range` of paths starting with **comp value** `comp`.
 * `size_type LF(size_type path_node) const`: Returns the lexicographic range of a **predecessor** of the path node with **lexicographic rank** `path_node`. This should only be used with path nodes with one predecessor (e.g. when `sampled(path_node)` is false).
-* `void LF(range_type range, std::vector<range_type>& results) const`: Finds the lexicographic ranges of **predecessors** of the **lexicographic range** `range` of paths as `results[comp] = LF(range, comp)` for **all comp values** `comp > 0`.
+* `void LF_fast(range_type range, std::vector<range_type>& results) const`: Finds the lexicographic ranges of **predecessors** of the **lexicographic range** `range` of paths as `results[comp] = LF(range, comp)` for **comp values** `comp` encoded using **fast bitvectors**. By default this means comp values 1 to 4 corresponding to the bases `ACGT`.
+* `void LF_all(range_type range, std::vector<range_type>& results) const`: As `LF_fast`, but also include non-technical characters using **sparse bitvectors**. By default this adds comp value 5 corresponding to `N`.
 
 ### Samples
 
