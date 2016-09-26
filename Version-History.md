@@ -96,10 +96,6 @@
   * Search for both the pattern and its reverse complement, and combine the partial matches using a 2d range query in the matrix of special edges.
   * Chris Thachuk: **Indexing hypertext.**  Journal of Discrete Algorithms 18:113-122, 2013.
   * Application: Index only the paths matching known haplotypes, while allowing for one unknown recombination.
-* New (old) GCSA encoding for maximally pruned de Bruijn graphs.
-  * Use indicator bitvectors instead of a wavelet tree for the BWT.
-  * No need for the mapping from nodes to BWT ranges, avoiding the select() queries in each LF step.
-  * Sampling conditions must change, as there is no fast support for general LF, and we must search for the samples forward (using select() instead of rank()).
 * Dynamic GCSA
   * We can easily support updates if we build the index for an ordinary de Bruijn graph instead of a pruned de Bruijn graph.
   * We need the equivalents of `sdsl::bit_vector`, `sdsl::int_vector`, and `sdsl::wt_pc` with support for insertions and updates.
