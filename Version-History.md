@@ -65,6 +65,7 @@
 
 ### Planned for v0.8 (faster queries)
 
+* Compare the kmers in two indexes, report the number of shared and unique kmers, and optionally output the symmetric difference.
 * Switch to a proper LCP array file format when the GCSA format changes again.
 
 ### Planned for v0.8 or later
@@ -81,7 +82,6 @@
 * Include version information in command line helps.
 * Support for more than 3 doubling steps.
 * Fast in-memory construction for small graphs.
-* Compare the kmers in two indexes and return either the size of the symmetric difference or the kmers in it.
 
 ### Other ideas
 
@@ -110,17 +110,11 @@
 * Forward navigation in a de Bruijn graph.
   * Find the successor of node *i* with label ending with character *c*.
   * Just store the successor values from `key_type` for each node and use them to determine which forward edge is the correct one.
-* Better time/space trade-offs:
-  * Use compressed bitvectors `rrr_vector` and/or `sd_vector` in certain places?
-  * Sample compression using `sd_vector`?
-  * At the moment the samples are almost incompressible and take up ~50% of the space. As space optimizations will make the index several times slower, they are not worth at the moment.
 * Generalizations
   * Make index construction work with 0 doubling steps.
   * Support for larger alphabets.
   * Support for inputs other than vg paths.
   * Sampling when starting positions are just node ids without offsets.
-* Interface
-  * Graph navigation operations.
 * Compilation options
   * Use 32-bit or 64-bit node identifiers in `PathNode`.
 * Switch from OpenMP to C++ threads.
