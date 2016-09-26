@@ -3,6 +3,10 @@
 * Faster CSA-based encoding that replaces the earlier FMI-based encoding.
   * 3.5x to 4x faster `find()` queries and 1.5x to 2x faster `locate()` queries, resulting in BWA-like performance.
   * The index is also a bit smaller.
+* Compare the kmers in two indexes (for k <= 64).
+  * Report the number of shared kmers and kmers unique to one of the indexes.
+  * Optionally output the kmers in the symmetric difference.
+  * 32-mer comparison of two whole-genome human indexes takes a few hours on a 32-core server.
 
 ## Releases
 
@@ -65,7 +69,6 @@
 
 ### Planned for v0.8 (faster queries)
 
-* Compare the kmers in two indexes, report the number of shared and unique kmers, and optionally output the symmetric difference.
 * Switch to a proper LCP array file format when the GCSA format changes again.
 
 ### Planned for v0.8 or later
