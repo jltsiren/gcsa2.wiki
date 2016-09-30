@@ -4,16 +4,16 @@ The main GCSA file format consists of a header and a body. The LCP array is stor
 
 ## File format versions
 
-|Index version|GCSA2 version|Changes|
-|:-----------:|:-----------:|:------|
-|3            |v0.8         |Faster and smaller GCSA encoding based on compressed suffix arrays.
-|2            |v0.6         |Added counting structures to the body. The first version of the LCP array.|
-|1            |v0.5         |Added a proper header to the file.|
-|0            |v0.1 to v0.4 | |
+|Index version|LCP version|GCSA2 version|Changes|
+|:-----------:|:---------:|:-----------:|:------|
+|3            |1          |v0.8         |Faster and smaller GCSA encoding based on compressed suffix arrays. A proper file format for the LCP array.|
+|2            |0          |v0.6         |Added counting structures to the body. The first version of the LCP array.|
+|1            |-          |v0.5         |Added a proper header to the file.|
+|0            |-          |v0.1 to v0.4 | |
 
 There used to be a tool for converting index files to the new version. It turned out to be inconvenient to maintain, as the new index extensions cannot be efficiently generated from the index itself.
 
-## Header
+## GCSA header
 
 ```
 struct GCSAHeader
@@ -33,7 +33,7 @@ struct GCSAHeader
 * `order` is the **order** of the path graph. Longer queries may result in false positives.
 * `flags` is currently unused.
 
-## Body
+## GCSA body
 
 ```
   typedef sdsl::bit_vector      bit_vector;
@@ -80,15 +80,29 @@ struct GCSAHeader
 * `extra_pointers` stores the number of additional **from nodes** in each **path node**. The encoding supports counting the **sum** of stored values over **lexicographic ranges**.
 * `redundant_pointers` stores the number of **from nodes** that become **redundant** at each **internal suffix tree node** in inorder. The encoding is a **less compressed** variant of the one used for `extra_pointers`.
 
-## LCP array
+## LCP array header
+
+struct LCPHeader
+{
+  uint32_t tag;
+  uint32_t version;
+  uint64_t size;
+  uint64_t branching;
+  uint64_t flags;
+};
+
+* `tag` identifies the **file format**. Its value must be `0x6C5A7C94`.
+* `version` identifies the **version** of the LCP file. The current version is `1`.
+* `size` is the **size** of the LCP array (the number of path nodes). It is stored separately to avoid handling empty objects as special cases.
+* `branching` is the **branching factor** in the range minimum tree.
+* `flags` is currently unused.
+
+## LCP array body
 
 ```
   sdsl::int_vector<0>  data;
   sdsl::int_vector<64> offsets;
-  size_type            lcp_size, branching_factor;
 ```
 
 * `data` contains the **LCP array** and the **range minimum tree** in level-wise order, starting from the leaves (level 0).
 * `offsets` points to the **starting offset** of each level in `data`. Level `i` is stored as `data[offsets[i]]` to `data[offsets[i + 1] - 1]`.
-* `lcp_size` is the **size** of the LCP array (the number of path nodes). It is stored separately to avoid handling empty objects as special cases.
-* `branching_factor` is the **branching factor** in the range minimum tree.
