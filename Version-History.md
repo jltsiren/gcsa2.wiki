@@ -71,11 +71,7 @@
 
 ## Future work
 
-### Planned for v0.8 (faster queries)
-
-* Switch to a proper LCP array file format when the GCSA format changes again.
-
-### Planned for v0.8 or later
+### Planned for v0.9 or later
 
 * Integrated tests.
   * Empty graph, chr22, chr20-22.
