@@ -7,6 +7,9 @@
   * Report the number of shared kmers and kmers unique to one of the indexes.
   * Optionally output the kmers in the symmetric difference.
   * 32-mer comparison of two whole-genome human indexes takes a few hours on a 32-core server.
+* Reorganized the files.
+  * Benchmarks are now under `benchmark/`.
+  * Headers are now under `include/gcsa/`.
 
 ## Releases
 
