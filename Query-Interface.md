@@ -6,7 +6,7 @@
 
 ### Ranges
 
-The methods for handling **integer ranges** are defined in [utils.h](https://github.com/jltsiren/gcsa2/blob/master/utils.h).
+The methods for handling **integer ranges** are defined in [utils.h](https://github.com/jltsiren/gcsa2/blob/master/include/gcsa/utils.h).
 
 ```
 typedef std::uint64_t size_type;
@@ -25,7 +25,7 @@ typedef std::pair<size_type, size_type> range_type;
 
 ### Nodes and positions
 
-The mapping between the **nodes** of the **input graph** and the **positions** in the **original graph** is defined in [support.h](https://github.com/jltsiren/gcsa2/blob/master/support.h). See [[Graph Formats]] for further details.
+The mapping between the **nodes** of the **input graph** and the **positions** in the **original graph** is defined in [support.h](https://github.com/jltsiren/gcsa2/blob/master/include/gcsa/support.h). See [[Graph Formats]] for further details.
 
 ```
 typedef std::uint64_t node_type;
@@ -43,7 +43,7 @@ typedef std::uint64_t node_type;
 
 ## High-level queries
 
-High-level queries work with **characters** and **lexicographic ranges** of path nodes. They are defined in [gcsa.h](https://github.com/jltsiren/gcsa2/blob/master/gcsa.h).
+High-level queries work with **characters** and **lexicographic ranges** of path nodes. They are defined in [gcsa.h](https://github.com/jltsiren/gcsa2/blob/master/include/gcsa/gcsa.h).
 
 ### find(P)
 
@@ -98,7 +98,7 @@ This finds the set of distinct start nodes of all paths matching pattern `GATTAC
 
 ## Low-level queries
 
-Low-level queries work with **comp values** and **lexicographic ranges** of path nodes. They are defined in [gcsa.h](https://github.com/jltsiren/gcsa2/blob/master/gcsa.h). These queries generally do not make any sanity checks for the parameter values.
+Low-level queries work with **comp values** and **lexicographic ranges** of path nodes. They are defined in [gcsa.h](https://github.com/jltsiren/gcsa2/blob/master/include/gcsa/gcsa.h). These queries generally do not make any sanity checks for the parameter values.
 
 ### Statistics
 
@@ -125,7 +125,7 @@ Low-level queries work with **comp values** and **lexicographic ranges** of path
 
 ## LCP array
 
-The following **low-level queries** are members of the `LCPArray` class, which is defined in [lcp.h](https://github.com/jltsiren/gcsa2/blob/master/lcp.h).
+The following **low-level queries** are members of the `LCPArray` class, which is defined in [lcp.h](https://github.com/jltsiren/gcsa2/blob/master/include/gcsa/lcp.h).
 
 ### Statistics
 
