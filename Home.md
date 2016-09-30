@@ -8,18 +8,18 @@
 
 ## Public interface
 
-* [algorithms.h](https://github.com/jltsiren/gcsa2/blob/master/algorithms.h): Algorithms
-  * Includes [gcsa.h](https://github.com/jltsiren/gcsa2/blob/master/gcsa.h)
-  * Includes [lcp.h](https://github.com/jltsiren/gcsa2/blob/master/lcp.h)
-* [gcsa.h](https://github.com/jltsiren/gcsa2/blob/master/gcsa.h): GCSA
-  * Includes [files.h](https://github.com/jltsiren/gcsa2/blob/master/files.h)
-* [lcp.h](https://github.com/jltsiren/gcsa2/blob/master/lcp.h): LCP array
-  * Includes [files.h](https://github.com/jltsiren/gcsa2/blob/master/files.h)
-* [files.h](https://github.com/jltsiren/gcsa2/blob/master/files.h): Graph files and file formats
-  * Includes [support.h](https://github.com/jltsiren/gcsa2/blob/master/support.h)
-* [support.h](https://github.com/jltsiren/gcsa2/blob/master/support.h): Support structures
-  * Includes [utils.h](https://github.com/jltsiren/gcsa2/blob/master/utils.h)
-* [utils.h](https://github.com/jltsiren/gcsa2/blob/master/utils.h): Basic definitions
+* [algorithms.h](https://github.com/jltsiren/gcsa2/blob/master/include/gcsa/algorithms.h): Algorithms
+  * Includes [gcsa.h](https://github.com/jltsiren/gcsa2/blob/master/include/gcsa/gcsa.h)
+  * Includes [lcp.h](https://github.com/jltsiren/gcsa2/blob/master/include/gcsa/lcp.h)
+* [gcsa.h](https://github.com/jltsiren/gcsa2/blob/master/include/gcsa/gcsa.h): GCSA
+  * Includes [files.h](https://github.com/jltsiren/gcsa2/blob/master/include/gcsa/files.h)
+* [lcp.h](https://github.com/jltsiren/gcsa2/blob/master/include/gcsa/lcp.h): LCP array
+  * Includes [files.h](https://github.com/jltsiren/gcsa2/blob/master/include/gcsa/files.h)
+* [files.h](https://github.com/jltsiren/gcsa2/blob/master/include/gcsa/files.h): Graph files and file formats
+  * Includes [support.h](https://github.com/jltsiren/gcsa2/blob/master/include/gcsa/support.h)
+* [support.h](https://github.com/jltsiren/gcsa2/blob/master/include/gcsa/support.h): Support structures
+  * Includes [utils.h](https://github.com/jltsiren/gcsa2/blob/master/include/gcsa/utils.h)
+* [utils.h](https://github.com/jltsiren/gcsa2/blob/master/include/gcsa/utils.h): Basic definitions
 
 ## Background
 
