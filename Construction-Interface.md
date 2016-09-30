@@ -44,7 +44,7 @@ build_gcsa [options] base_name [base_name2 ..]
 
 ## Input graph
 
-Input data is handled using `InputGraph`, which is defined in [files.h](https://github.com/jltsiren/gcsa2/blob/master/files.h).
+Input data is handled using `InputGraph`, which is defined in [files.h](https://github.com/jltsiren/gcsa2/blob/master/include/gcsa/files.h).
 
 ### Construction
 
@@ -83,7 +83,7 @@ The following queries are intended for the user:
 
 ## GCSA
 
-`GCSA` is defined in [gcsa.h](https://github.com/jltsiren/gcsa2/blob/master/gcsa.h).
+`GCSA` is defined in [gcsa.h](https://github.com/jltsiren/gcsa2/blob/master/include/gcsa/gcsa.h).
 
 ### Construction parameters
 
@@ -116,7 +116,7 @@ Builds the **index** from the input graph.
 
 ## LCP array
 
-`LCPArray` is defined in [lcp.h](https://github.com/jltsiren/gcsa2/blob/master/lcp.h).
+`LCPArray` is defined in [lcp.h](https://github.com/jltsiren/gcsa2/blob/master/include/gcsa/lcp.h).
 
 ```
 LCPArray(const InputGraph& graph, const ConstructionParameters& parameters = ConstructionParameters())
