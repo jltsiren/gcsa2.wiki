@@ -10,6 +10,7 @@
 * Reorganized the files.
   * Benchmarks are now under `benchmark/`.
   * Headers are now under `include/gcsa/`.
+* Added a proper header to the LCP file.
 
 ## Releases
 
