@@ -1,5 +1,11 @@
 ##  Current version
 
+* ...
+
+## Releases
+
+### v0.8 (2016-10-01)
+
 * Faster CSA-based encoding that replaces the earlier FMI-based encoding.
   * 3.5x to 4x faster `find()` queries and 1.5x to 2x faster `locate()` queries, resulting in BWA-like performance.
   * The index is also a bit smaller.
@@ -11,8 +17,6 @@
   * Benchmarks are now under `benchmark/`.
   * Headers are now under `include/gcsa/`.
 * Added a proper header to the LCP file.
-
-## Releases
 
 ### v0.7 (2016-08-16)
 
