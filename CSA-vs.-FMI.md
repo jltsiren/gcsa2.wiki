@@ -39,8 +39,21 @@ The main difference between a compressed suffix array (2) and an FM-index is the
 * **GCSA** [6] is a compressed suffix array (2). (It was originally called Graph CSA.)
 * The **Succinct de Bruijn Graph** [7] is an FM-index.
 * The **Graph FM-index** in HISAT2 [8] is an FM-index.
-* **GCSA2 v0.7** and below was an FM-index.
-* **GCSA2 v0.8** and above uses FM-index-like queries with an encoding based on compressed suffix arrays (2).
+* **GCSA2 v0.7** [9] and below was an FM-index.
+* **GCSA2 v0.8** [9] and above uses FM-index-like queries in a compressed suffix array (2).
+
+## Performance
+
+A compressed suffix array (2) always has faster `find()` queries than a **wavelet tree-based** FM-index using the same bitvector encoding. This is because `rank()` queries in the wavelet tree require multiple `rank()` queries on bitvectors. The relative performance on `locate()` and `extract()` queries depends on several factors:
+
+* In **plain bitvectors**, `select()` queries are an order of magnitude slower than `rank()` queries. Hence the FM-index will be faster with small alphabets and equally fast with the byte alphabet.
+* The difference between `rank()` and `select()` queries on **compressed bitvectors** is generally small. As a result, the compressed suffix array (2) will be faster, regardless of alphabet size.
+
+A compressed suffix array (2) using **plain bitvectors** is much larger than an FM-index, unless the alphabet is small. Both index types use similar space with **compressed bitvectors**.
+
+FM-indexes for small alphabets (e.g. in **BWA**) often use the **original FM-index** encoding instead of wavelet trees. If the BWT is not compressed, such index achieves similar size and performance as a wavelet-tree based FM-index with plain bitvectors. The time/space trade-offs quickly become worse with larger alphabets.
+
+If the alphabet is small, a compressed suffix array (2) using plain bitvectors can be made faster with **FM-index-like** `locate()` and `extract()` queries. While the index has to look at *Bc[i]* for multiple characters *c* to determine *BWT[i]*, `access()` queries are very fast in plain bitvectors. GCSA2 v0.8 improves the time/space trade-off by using plain bitvectors only for the bases (`ACGT`) and compressed bitvectors for the technical characters (`$N#`). It gains an edge over most compressed suffix array (1) implementations by using bitvectors that **interleave** the `rank()` support with the bitvector, improving memory locality.
 
 ## References
 
@@ -52,3 +65,4 @@ The main difference between a compressed suffix array (2) and an FM-index is the
 6. Jouni Sirén, Niko Välimäki, and Veli Mäkinen: **Indexing Graphs for Path Queries with Applications in Genome Research**. IEEE/ACM Transactions on Computational Biology and Bioinformatics 11(2):375-388, 2014.
 7. Alexander Bowe, Taku Onodera, Kunihiko Sadakane, and Tetsuo Shibuya: **Succinct de Bruijn Graphs**. Proc. WABI 2012, pp. 225-235, Springer, 2012.
 8. Daewhan Kim et al: **HISAT2**. [https://ccb.jhu.edu/software/hisat2/](https://ccb.jhu.edu/software/hisat2/)
+9. Jouni Sirén: **Indexing Variation Graphs**. Accepted to ALENEX 2017. arXiv:1604.06605, 2017.
