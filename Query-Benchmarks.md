@@ -31,7 +31,22 @@ do
 done
 ```
 
-### Results (v0.7)
+### Results (v0.8)
+
+|Pattern length   |           16|           32|           64|          128|
+|:----------------|:-----------:|:-----------:|:-----------:|:-----------:|
+|Patterns         |       351584|       351555|       351567|       351596|
+|Matching patterns|       347453|       333258|       326101|       316500|
+|Matching nodes   |   2476958723|    112223394|      2625471|       316500|
+|Occurrences      |    872392294|     34262169|      1345914|       374917|
+|`find()`         |4.75 µs/query|10.8 µs/query|22.5 µs/query|45.3 µs/query|
+|`parent()`       |0.42 µs/query|0.28 µs/query|0.26 µs/query|0.26 µs/query|
+|`count()`        |0.87 µs/query|0.38 µs/query|0.29 µs/query|0.26 µs/query|
+|`locate()`       |  5.85 µs/occ|  5.44 µs/occ|  2.92 µs/occ|  3.13 µs/occ|
+
+The new encoding that avoids `select()` queries in backward searching improves the performance significantly over v0.7.
+
+### Old results (v0.7)
 
 |Pattern length   |           16|           32|           64|          128|
 |:----------------|:-----------:|:-----------:|:-----------:|:-----------:|
