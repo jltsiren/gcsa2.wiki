@@ -41,10 +41,10 @@ The resulting index `human_e4_d3.gcsa` works correctly with patterns of length 1
 
 There are four phases in index construction:
 
-1. **Preprocessing** the input graph and building some supporting data structures. This takes **1.5 hours** and requires **48 gigabytes** of memory. Preprocessing is mostly I/O bound.
-1. **Transforming** the input graph into an order-128 pruned de Bruijn graph. This requires **10.5 hours** while using less memory than preprocessing. Some parts of this phase are CPU-bound, while others are I/O bound.
-1. **Building** the index and the LCP array. This heavily I/O bound phase takes **4 hours** and increases memory usage to **57 gigabytes**.
-1. **Verifying** the index (optional). This phase is heavily CPU-bound and takes slightly over **1.5 hours**. Because the entire input graph has to be loaded into memory, memory usage increases to **127 gigabytes**.
+1. **Preprocessing** the input graph and building some supporting data structures. This takes **an hour** and requires **48 gigabytes** of memory. Preprocessing is mostly I/O bound.
+1. **Transforming** the input graph into an order-128 pruned de Bruijn graph. This requires **9 hours** while using less memory than preprocessing. Some parts of this phase are CPU-bound, while others are I/O bound.
+1. **Building** the index and the LCP array. This heavily I/O bound phase takes **4 hours** and increases memory usage to **52 gigabytes**.
+1. **Verifying** the index (optional). This phase is heavily CPU-bound and takes slightly over **an hour**. Because the entire input graph has to be loaded into memory, memory usage increases to **128 gigabytes**.
 
 While the index can be built on a system with 64 gigabytes of memory, it is better to have at least 96 gigabytes. Some graph transformations write large files to disk and then read them into memory immediately. This is obviously much faster, if the file is still in disk cache.
 
@@ -84,28 +84,47 @@ Threads:            32
 Temp directory:     .
 Verbosity:          full
 
-Index built in 57886.8 seconds
-Memory usage: 56.644 GB
-I/O volume: 2842.67 GB read, 2300.21 GB write
+Index built in 50601.5 seconds
+Memory usage: 52.3142 GB
+I/O volume: 2842.72 GB read, 2300.21 GB write
 
 Paths:            5728783771
 Edges:            5903661943
 Samples:          824889654 (at 538785240 positions, 41 bits each)
 Max query:        128
 
-Core index:       4392.59 MB
-Samples:          4998.39 MB
+Core index:       3870.03 MB
+Samples:          4913.03 MB
 Counter:          1270.71 MB
 LCP array:        4856.35 MB
-Total size:       15518 MB
+Total size:       14910.1 MB
 
-Queried the index with 1531142677 patterns in 5597.06 seconds (273562 patterns / second)
+Queried the index with 1531142677 patterns in 4199.1 seconds (364636 patterns / second)
 Index verification complete
 
-Final memory usage: 127.424 GB
+Final memory usage: 127.902 GB
 ```
 
-## Results (v0.7)
+## Results (v0.8)
+
+|Doubling steps        |      1|      2|      3|
+|----------------------|:-----:|:-----:|:-----:|
+|Path length           |     32|     64|    128|
+|Kmers                 |  6.20G|  16.7G|   116G|
+|Path nodes            |  4.37G|  5.24G|  5.73G|
+|Index size            |       |       |       |
+|- Graph only          |2.89 GB|3.46 GB|3.78 GB|
+|- Basic index         |9.50 GB|8.64 GB|8.58 GB|
+|- With extensions     |13.2 GB|13.5 GB|14.6 GB|
+|Construction time     | 7.44 h| 10.4 h| 14.1 h|
+|Memory usage          |59.8 GB|51.9 GB|52.3 GB|
+|Disk usage            | 387 GB| 415 GB| 478 GB|
+|Disk I/O: read        |1.37 TB|2.02 TB|2.78 TB|
+|Disk I/O: write       |0.88 TB|1.51 TB|2.25 TB|
+
+With more doubling steps, the path graph starts to resemble the input graph better. As a result, the index requires less samples, index construction takes less memory, and the size of the basic index gets smaller. The improvements in construction time over v0.7 come from lower Lustre load during the benchmarks.
+
+## Old results (v0.7)
 
 |Doubling steps        |      1|      2|      3|
 |----------------------|:-----:|:-----:|:-----:|
@@ -121,22 +140,3 @@ Final memory usage: 127.424 GB
 |Disk usage            | 387 GB| 415 GB| 478 GB|
 |Disk I/O: read        |1.37 TB|2.02 TB|2.78 TB|
 |Disk I/O: write       |0.88 TB|1.51 TB|2.25 TB|
-
-With more doubling steps, the path graph starts to resemble the input graph better. As a result, the index requires less samples, index construction takes less memory, and the size of the basic index gets smaller.
-
-## Old results (v0.6)
-
-|Doubling steps        |      1|      2|      3|
-|----------------------|:-----:|:-----:|:-----:|
-|Path length           |     32|     64|    128|
-|Paths                 |  4.39G|  5.27G|  5.76G|
-|- de Bruijn Graph     |  6.23G|  16.9G|   118G|
-|Index size            |13.7 GB|14.2 GB|15.3 GB|
-|- GCSA only           |11.1 GB|10.4 GB|10.5 GB|
-|- GCSA without samples|5.18 GB|6.04 GB|6.53 GB|
-|- LCP array           |2.60 GB|3.74 GB|4.77 GB|
-|Construction time     | 9.85 h| 13.6 h| 18.0 h|
-|Memory usage          |63.2 GB|56.1 GB|56.9 GB|
-|Disk usage            | 401 GB| 424 GB| 489 GB|
-|Disk I/O: read        |1.55 TB|2.23 TB|3.00 TB|
-|Disk I/O: write       |1.05 TB|1.71 TB|2.47 TB|
