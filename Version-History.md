@@ -92,7 +92,7 @@
 * Faster kmer counting etc.
   * We can enumerate the internal nodes of the suffix tree by keeping track of the successor characters of the current substring. An internal node has multiple successors.
   * How does this generalize to graphs? Can we find all kmers efficiently?
-  * Can we find maximal exact matches without the LCP array?
+  * Can we find maximal exact matches without the LCP array? Yes, by building BWT for the query and then iterating through the internal nodes of both suffix trees with the above algorithm.
   * Belazzougui et al: Linear-time string indexing and analysis in small space. arXiv:1609.06378.
 
 ### Other ideas
