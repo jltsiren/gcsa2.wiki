@@ -89,6 +89,11 @@
 * Include version information in command line helps.
 * Support for more than 3 doubling steps.
 * Fast in-memory construction for small graphs.
+* Faster kmer counting etc.
+  * We can enumerate the internal nodes of the suffix tree by keeping track of the successor characters of the current substring. An internal node has multiple successors.
+  * How does this generalize to graphs? Can we find all kmers efficiently?
+  * Can we find maximal exact matches without the LCP array?
+  * Belazzougui et al: Linear-time string indexing and analysis in small space. arXiv:1609.06378.
 
 ### Other ideas
 
