@@ -89,14 +89,14 @@
 * Include version information in command line helps.
 * Support for more than 3 doubling steps.
 * Fast in-memory construction for small graphs.
-* Faster kmer counting etc.
-  * We can enumerate the internal nodes of the suffix tree by keeping track of the successor characters of the current substring. An internal node has multiple successors. How does this generalize to graphs?
-  * Can we enumerate the kmers in a graph with this approach? Cycles and/or long unary paths might be a problem.
-  * Can we find maximal exact matches without the LCP array? Yes, by building BWT for the query and then iterating through the internal nodes of both suffix trees with the above algorithm.
-  * Belazzougui et al: Linear-time string indexing and analysis in small space. arXiv:1609.06378.
 
 ### Other ideas
 
+* Faster kmer counting etc.
+  * We can enumerate the internal nodes of the suffix tree by keeping track of the successor characters of the current substring. An internal node has multiple successors. How does this generalize to graphs?
+  * Can we enumerate the kmers in a graph with this approach? Cycles and/or long unary paths might be a problem.
+  * Can we find maximal exact matches without the LCP array? Yes, by building BWT for the query and then iterating through the internal nodes of both suffix trees with the above algorithm. This would be slower than the current approach, and we would lose the ability to report non-maximal matches before they get too long.
+  * Belazzougui et al: Linear-time string indexing and analysis in small space. arXiv:1609.06378.
 * Bidirectional BWT using the forward and reverse complement strands in the same index.
   * We need a guarantee that the number of path nodes matching a pattern and its reverse complement is always the same, at least up to the order of the graph.
   * This is trivially true in a de Bruijn graph.
