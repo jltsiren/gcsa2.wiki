@@ -115,7 +115,7 @@ Final memory usage: 127.902 GB
 |Index size            |       |       |       |
 |- Graph only          |2.89 GB|3.46 GB|3.78 GB|
 |- Basic index         |9.50 GB|8.64 GB|8.58 GB|
-|- With extensions     |13.2 GB|13.5 GB|14.6 GB|
+|- With extensions     |13.2 GB|13.6 GB|14.6 GB|
 |Construction time     | 7.44 h| 10.4 h| 14.1 h|
 |Memory usage          |59.8 GB|51.9 GB|52.3 GB|
 |Disk usage            | 387 GB| 415 GB| 478 GB|
