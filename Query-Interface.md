@@ -121,6 +121,8 @@ Low-level queries work with **comp values** and **lexicographic ranges** of path
 
 * `bool sampled(size_type path_node) const`: Tells whether the path node with **lexicographic rank** `path_node` **contains samples**.
 * `range_type sampleRange(size_type path_node) const`: Returns the **range of sampled nodes** for the path node with **lexicographic rank** `path_node`, assuming that it contains samples.
+* `inline size_type firstSample(size_type path_node) const`: Returns the position of the **first sampled node** for the path node with **lexicographic rank** `path_node`, assuming that it contains samples.
+* `inline bool lastSample(size_type i) const`: Tells whether the sampled node at **position** `i` is the **last sampled node** for a path node.
 * `node_type sample(size_type i) const`: Returns the `i`th **sampled node**.
 
 ## LCP array
