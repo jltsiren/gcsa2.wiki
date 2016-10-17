@@ -75,17 +75,27 @@
 
 ## Future work
 
+### Planned for v0.9
+
+* Add node mappings to `SameFromSet::fromNodes()`.
+  * `node = identifier % (max_node + 1)` for haplotype-based pruning.
+  * Multiple nodes for a single identifier for e.g. determinized graphs.
+* Add support for haplotype-based pruning.
+  * When a complex subgraph is found, vg should output paths corresponding to known haplotypes instead of using pruning heuristics.
+  * This duplicates vg nodes; use ((node, haplotype), orientation, offset) as input graph nodes.
+  * Encode (node, haplotype) as `identifier = (max_node + 1) * haplotype + node`.
+  * Include `max_node` in `ConstructionParameters`.
+* Add a tool for determinizing small non-deterministic graphs.
+  * Extract the input graph using `vg kmers -gB -k 1`.
+  * Use the determinization code from the old GCSA.
+  * Produce a mapping from the nodes of the determinized graph to sets of positions in the variation graph.
+  * Use prefix-doubling to generate 16-mers from the determinized graph.
+
 ### Planned for v0.9 or later
 
 * Integrated tests.
   * Empty graph, chr22, chr20-22.
   * Construction, verification, queries.
-* Add support for haplotype-based pruning.
-  * When a complex subgraph is found, vg should output paths corresponding to known haplotypes instead of using pruning heuristics.
-  * This duplicates vg nodes; use ((node, haplotype), orientation, offset) as input graph nodes.
-  * Encode (node, haplotype) as `identifier = (max_node + 1) * haplotype + node`. Now `node == identifier % (max_node + 1)`.
-  * Include `max_node` in binary graph headers; add into `ConstructionParameters` for the text format.
-  * Map the integers encoding (node, haplotype) to actual vg node identifiers during `merge()` (in `SameFromSet::fromNodes()`).
 * Include version information in command line helps.
 * Support for more than 3 doubling steps.
 * Fast in-memory construction for small graphs.
