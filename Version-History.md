@@ -90,6 +90,7 @@
   * Use the determinization code from the old GCSA.
   * Produce a mapping from the nodes of the determinized graph to sets of positions in the variation graph.
   * Use prefix-doubling to generate 16-mers from the determinized graph.
+* Change the sampling condition from `offset == 0` to `identifier % sample_rate == 0`.
 
 ### Planned for v0.9 or later
 
