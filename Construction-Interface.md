@@ -6,7 +6,7 @@ There are several approaches to index construction:
 
 1. One graph file, which may be a concatenation of multiple files. This option indexes all possible combinations of the paths.
 1. Multiple files containing disjoint subgraphs (e.g. chromosomes). This option uses less memory than option 1.
-1. Multiple files containing overlapping subgraphs (e.g. pruned variation graphs and reference paths). This option uses less memory than option 1 but ignores most paths crossing from one subgraph into another.
+1. Multiple files containing overlapping subgraphs (e.g. pruned variation graphs and reference paths). This option uses less memory than option 1 but ignores most paths crossing from one subgraph into another. The input graph must be reverse deterministic.
 
 If GCSA construction encounters an **unrecoverable error** (e.g. a file cannot be opened), the program exits with `std::exit(EXIT_FAILURE)`.
 
