@@ -9,6 +9,7 @@
 * Faster CSA-based encoding that replaces the earlier FMI-based encoding.
   * 3.5x to 4x faster `find()` queries and 1.5x to 2x faster `locate()` queries, resulting in BWA-like performance.
   * The index is also a bit smaller.
+  * Due to this encoding, GCSA2 lost the ability to index overlapping subgraphs, unless the input graph is reverse deterministic.
 * Compare the kmers in two indexes (for k <= 64).
   * Report the number of shared kmers and kmers unique to one of the indexes.
   * Optionally output the kmers in the symmetric difference.
