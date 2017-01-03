@@ -10,15 +10,6 @@ There are several approaches to index construction:
 
 If GCSA construction encounters an **unrecoverable error** (e.g. a file cannot be opened), the program exits with `std::exit(EXIT_FAILURE)`.
 
-The construction writes status information to `stderr`. There are four possible verbosity levels, which can be set using `Verbosity::set(size_type new_level)`:
-
-|Level                |Numerical|Description|
-|---------------------|:-------:|-----------|
-|`Verbosity::SILENT`  |        0|No status information|
-|`Verbosity::BASIC`   |        1|Basic progress information and statistics on the input and the final index|
-|`Verbosity::EXTENDED`|        2|Adds intermediate statistics during construction|
-|`Verbosity::FULL`    |        3|Adds information on reading/writing/sorting/etc individual files (default)|
-
 See also [[Data Model]] and [[Graph Formats]].
 
 ## Construction program
@@ -41,6 +32,27 @@ build_gcsa [options] base_name [base_name2 ..]
 * `-V N`: Set verbosity level to `N`. Default: 3.
 
 **Example:** `build_gcsa -d 2 -o 20_22 chr20_e4 chr21_e4 chr22_e4` builds GCSA from graph files `chr20_e4.graph`, `chr21_e4.graph`, and `chr22_e4.graph`. There are two doubling steps, and the output is written to `20_22.gcsa` (GCSA) and `20_22.lcp` (LCP array).
+
+## Global settings
+
+### Verbosity
+
+The construction writes **status information** to `stderr`. There are four possible **verbosity levels**, which can be set using `Verbosity::set(size_type new_level)`:
+
+|Level                |Numerical|Description|
+|---------------------|:-------:|-----------|
+|`Verbosity::SILENT`  |        0|No status information|
+|`Verbosity::BASIC`   |        1|Basic progress information and statistics on the input and the final index|
+|`Verbosity::EXTENDED`|        2|Adds intermediate statistics during construction|
+|`Verbosity::FULL`    |        3|Adds information on reading/writing/sorting/etc individual files (default)|
+
+### Temporary files
+
+GCSA2 construction uses large **temporary files** in order to save memory. By default, these files are written to the current **working directory**, but the directory can be changed with `TempFile::setDirectory(const std::string& directory)`.
+
+The temporary directory should be on a **fast disk**. Peak **disk usage** is typically 4-5 times the size of the input in addition to input and output files. The construction terminates if the size of the current graph exceeds the **size limit**. As there can be two temporary graphs on disk at once, space usage is limited to 2x the size limit.
+
+GCSA2 **deletes** the temporary files under normal circumstances. If the construction **crashes** (e.g. due to invalid input or running out of memory), some files may remain. The **naming scheme** for the temporary files is `gcsa_host_process_counter` (e.g. `gcsa_vr-4-1-14_15606_40`). (The prefix was `.gcsa_` in v0.8 and earlier.)
 
 ## Input graph
 
