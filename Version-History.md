@@ -1,6 +1,6 @@
 ##  Current version
 
-* ...
+* Temporary file prefix changed from `.gcsa_` to `gcsa_`.
 
 ## Releases
 
