@@ -1,6 +1,7 @@
 ##  Current version
 
 * Temporary file prefix changed from `.gcsa_` to `gcsa_`.
+* Abort construction when reading/writing temporary files fails.
 
 ## Releases
 
