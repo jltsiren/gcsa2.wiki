@@ -2,6 +2,7 @@
 
 * Temporary file prefix changed from `.gcsa_` to `gcsa_`.
 * Abort construction when reading/writing temporary files fails.
+* Fixed a buffer overflow in LCP construction.
 
 ## Releases
 
@@ -77,11 +78,16 @@
 
 ## Future work
 
-### Planned for v0.9
+### Planned for v1.0
+
+* Include version information in command line helps.
+
+### Planned for v1.1 or later
 
 * Add node mappings to `SameFromSet::fromNodes()`.
   * `node = identifier % (max_node + 1)` for haplotype-based pruning.
   * Multiple nodes for a single identifier for e.g. determinized graphs.
+  * The general idea is to index a transformed graph but use the index for searching the original graph.
 * Add support for haplotype-based pruning.
   * When a complex subgraph is found, vg should output paths corresponding to known haplotypes instead of using pruning heuristics.
   * This duplicates vg nodes; use ((node, haplotype), orientation, offset) as input graph nodes.
@@ -93,18 +99,14 @@
   * Produce a mapping from the nodes of the determinized graph to sets of positions in the variation graph.
   * Use prefix-doubling to generate 16-mers from the determinized graph.
 * Change the sampling condition from `offset == 0` to `identifier % sample_rate == 0`.
+* Fast in-memory construction for small graphs.
+* Support for more than 3 doubling steps.
 
-### Planned for v0.9 or later
+### Other ideas
 
 * Integrated tests.
   * Empty graph, chr22, chr20-22.
   * Construction, verification, queries.
-* Include version information in command line helps.
-* Support for more than 3 doubling steps.
-* Fast in-memory construction for small graphs.
-
-### Other ideas
-
 * Faster kmer counting etc.
   * We can enumerate the internal nodes of the suffix tree by keeping track of the successor characters of the current substring. An internal node has multiple successors. How does this generalize to graphs?
   * Can we enumerate the kmers in a graph with this approach? Cycles and/or long unary paths might be a problem.
