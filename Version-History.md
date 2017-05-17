@@ -3,6 +3,7 @@
 * Temporary file prefix changed from `.gcsa_` to `gcsa_`.
 * Abort construction when reading/writing temporary files fails.
 * Fixed a buffer overflow in LCP construction.
+* Tools display GCSA2 version.
 
 ## Releases
 
@@ -77,10 +78,6 @@
 * `find()` and `locate()` queries.
 
 ## Future work
-
-### Planned for v1.0
-
-* Include version information in command line helps.
 
 ### Planned for v1.1 or later
 
