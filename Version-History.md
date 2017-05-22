@@ -1,11 +1,15 @@
 ##  Current version
 
+* ...
+
+## Releases
+
+### v1.0 (2017-05-22)
+
 * Temporary file prefix changed from `.gcsa_` to `gcsa_`.
 * Abort construction when reading/writing temporary files fails.
 * Fixed a buffer overflow in LCP construction.
 * Tools display GCSA2 version.
-
-## Releases
 
 ### v0.8 (2016-10-01)
 
@@ -46,7 +50,7 @@
 
 * Smaller indexes through a more aggressive `prune()`. The old implementation could only prune labels to multiples of the original kmer length.
 * Slightly faster index construction: asynchronous reading of temporary files, using `sdsl::bit_vector_il` in `DeBruijnGraph`.
-* Stable construction inteface, high-level interface, and low-level interface.
+* Stable construction interface, high-level interface, and low-level interface.
 * A new index file format and a tool for converting indexes to the current format.
 
 ### v0.4 (2015-11-22)
