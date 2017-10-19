@@ -9,7 +9,7 @@ The main GCSA file format consists of a header and a body. The LCP array is stor
 |3            |1          |v0.8         |Faster and smaller GCSA encoding based on compressed suffix arrays. A proper file format for the LCP array.|
 |2            |0          |v0.6         |Added counting structures to the body. The first version of the LCP array.|
 |1            |-          |v0.5         |Added a proper header to the file.|
-|0            |-          |v0.1 to v0.4 | |
+|0            |-          |until v0.4   | |
 
 There used to be a tool for converting index files to the new version. It turned out to be inconvenient to maintain, as the new index extensions cannot be efficiently generated from the index itself.
 
