@@ -100,6 +100,8 @@
   * Produce a mapping from the nodes of the determinized graph to sets of positions in the variation graph.
   * Use prefix-doubling to generate 16-mers from the determinized graph.
 * Change the sampling condition from `offset == 0` to `identifier % sample_rate == 0`.
+* Faster kmer counting: scan the BWT k times as in the BCR algorithm.
+  * Speed this up further by traversing the trie to a certain depth first.
 * Fast in-memory construction for small graphs.
 * Support for more than 3 doubling steps.
 
