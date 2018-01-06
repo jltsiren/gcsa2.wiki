@@ -8,6 +8,8 @@
 
 ## Public interface
 
+Everything is in namespace `gcsa`.
+
 * [algorithms.h](https://github.com/jltsiren/gcsa2/blob/master/include/gcsa/algorithms.h): Algorithms
   * Includes [gcsa.h](https://github.com/jltsiren/gcsa2/blob/master/include/gcsa/gcsa.h)
   * Includes [lcp.h](https://github.com/jltsiren/gcsa2/blob/master/include/gcsa/lcp.h)
