@@ -70,3 +70,21 @@
 
 * The labels are encoded as strings of **comma-separated characters**.
 * If a path is represented as **multiple lines**, each line can have all possible extension labels or only those corresponding to the extension nodes on that line, whichever is more convenient.
+
+## Node mapping
+
+### General
+
+* Every field is an **unsigned 64-bit integer**.
+* The mapping is a **function** *f* from node identifiers to node identifiers such that:
+  * *f(x) = x* for all *x < first_node*.
+  * *f(x)* is defined separately for all *x >= first_node*.
+
+### Header
+
+* The identifier *first_node* of the **first node** that has a mapping.
+* The first **unassigned node identifier**.
+
+### Body
+
+* For each node identifier that has a mapping in **sorted order**: the identifier the node **maps to**.
