@@ -73,7 +73,7 @@ This creates an **input graph** and determines the number of paths in the graph 
 * `base_names`: A list of base names for the graph files.
 * `binary_format`: Whether the graph files are in binary format or in text format. The extension for binary format is `.graph`, while the extension for text format is `.gcsa2`.
 * `alphabet`: The mapping between characters and comp values.
-* `mapping_name`: Name of the file containing the mapping from the node identifiers used during construction to the identifiers returned by `locate()` queries. Use empty string for no mapping.
+* `mapping_name`: Name of the file containing the node mapping (see below). Use empty string for no mapping.
 
 **Example:**
 ```
@@ -94,6 +94,18 @@ The following queries are intended for the user:
 * `void read(std::vector<KMer>& kmers) const`: **Reads the graph** into `kmers`. Clears the existing contents of the vector.
 * `void readKeys(std::vector<key_type>& keys) const`: **Reads the unique keys** into `keys`. The keys are sorted in lexicographic order. Clears the existing contents of the vector.
 * `void readFrom(std::vector<node_type>& from_nodes, bool use_mapping = false) const`: **Reads the unique from nodes** into `from_nodes`. The nodes are sorted in increasing order. Set `use_mapping` to get the node identifiers that would be returned by `locate()` queries. Clears the existing contents of the vector.
+
+### Node mapping
+
+Node mapping maps the node identifiers used during construction to the identifiers returned by `locate()` queries (see [[Data Model]]). It operates on the node identifiers in the **original graph**, as given by `Node::id(node_type node)`. The mapping is implemented in `NodeMapping`, which is defined in [support.h](https://github.com/jltsiren/gcsa2/blob/master/include/gcsa/support.h).
+
+* `explicit NodeMapping(size_type first_node_id)`: Creates an empty mapping. Nodes with explicitly stored mappings start from `first_node_id`. It should be larger than any existing node id in the graph.
+* `size_type operator() (size_type i) const`: Return the mapping for node `i`.
+* `size_type insert(size_type node_id)`: Appends a new mapping from the return value to `node_id`.
+
+Node mapping uses the SDSL serialization interface. It can be used to **append** new mappings to an existing mapping when indexing multiple subgraphs (e.g. chromosomes) in **separate files**.
+
+Function `Node::map(std::vector<node_type>& nodes, const NodeMapping& mapping)` applies the mapping defined in `mapping` to each **input graph node** in `nodes`.
 
 ## GCSA
 
