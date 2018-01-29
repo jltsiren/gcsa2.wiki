@@ -5,13 +5,15 @@
 ## Index verification
 
 ```
-bool verifyIndex(const GCSA& index, const LCPArray* lcp, std::vector<KMer>& kmers, size_type kmer_length)
+bool verifyIndex(const GCSA& index, const LCPArray* lcp, std::vector<KMer>& kmers, size_type kmer_length, const NodeMapping& mapping = NodeMapping())
 bool verifyIndex(const GCSA& index, const LCPArray* lcp, const InputGraph& graph)
 ```
 
 This algorithm determines whether the **index has been built correctly**. It queries the index with all **distict path labels** in `kmers` or `graph`, compares the returned **start nodes** with those found in the input, and compares the number of start nodes with the results of a counting query. Verification should be done with the **entire input graph**, which is loaded into memory. It will also work with a **subset of the paths**, as long as the subset contains either **all paths** or **no paths** with any **given label**.
 
 The pointer to an `LCPArray` object is optional. If it is specified (`lcp != 0`), the algorithm also verifies the correctness of `parent()` queries. This is done by searching for **prefixes** of the pattern, until one of them returns a different **lexicographic range** than the **full pattern**. This range should be the same as the result of the `parent()` query.
+
+If a **node mapping** is given, either as `mapping` or in `graph`, the algorithm uses it for verifying `count()` and `locate()` queries. By default, the mapping is an **identity mapping**.
 
 If the verification **fails**, the error messages are written to `stderr`. If there are too many errors, further error messages will be suppressed. If the construction has failed badly enough, verification (like any querying) may result in a crash. This is typically caused by **missing predecessors** or **successors** in the input graph.
 
