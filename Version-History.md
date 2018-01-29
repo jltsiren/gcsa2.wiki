@@ -1,6 +1,7 @@
 ##  Current version
 
-* ...
+* Node mappings for using separate sets of node identifiers for graph transformations and `locate()` queries.
+  * Intended use: simplify complex subgraphs by duplicating nodes and unfolding paths, index the unfolded graph, and build an index that maps to the original graph.
 
 ## Releases
 
@@ -85,15 +86,6 @@
 
 ### Planned for v1.1 or later
 
-* Add node mappings to `SameFromSet::fromNodes()`.
-  * `node = identifier % (max_node + 1)` for haplotype-based pruning.
-  * Multiple nodes for a single identifier for e.g. determinized graphs.
-  * The general idea is to index a transformed graph but use the index for searching the original graph.
-* Add support for haplotype-based pruning.
-  * When a complex subgraph is found, vg should output paths corresponding to known haplotypes instead of using pruning heuristics.
-  * This duplicates vg nodes; use ((node, haplotype), orientation, offset) as input graph nodes.
-  * Encode (node, haplotype) as `identifier = (max_node + 1) * haplotype + node`.
-  * Include `max_node` in `ConstructionParameters`.
 * Add a tool for determinizing small non-deterministic graphs.
   * Extract the input graph using `vg kmers -gB -k 1`.
   * Use the determinization code from the old GCSA.
