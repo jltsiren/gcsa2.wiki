@@ -25,6 +25,7 @@ build_gcsa [options] base_name [base_name2 ..]
 * `-d N`: Use `N` doubling steps, where `N` can be 1, 2, or 3. Default: 3.
 * `-D X`: Use directory `X` for temporary files. Default: the working directory.
 * `-l N`: Limit the size of the graphs on disk to `N` gigabytes. Peak disk usage may be up to 2x higher. Default: 500.
+* `-m X`: Use the node mapping in file `X`.
 * `-o X`: Use `X` as the base name for the output. Default: base name of the first input.
 * `-t`: The graph files are in text format.
 * `-T N`: Use `N` threads. Alternatively set the environment variable `OMP_NUM_THREADS`. The default depends on the hardware.
@@ -61,8 +62,8 @@ Input data is handled using `InputGraph`, which is defined in [files.h](https://
 ### Construction
 
 ```
-InputGraph(const std::vector<std::string>& files, bool binary_format, const Alphabet& alphabet = Alphabet())
-InputGraph(size_type file_count, char** base_names, bool binary_format, const Alphabet& alphabet = Alphabet())
+InputGraph(const std::vector<std::string>& files, bool binary_format, const Alphabet& alphabet = Alphabet(),  const std::string& mapping_name = "")
+InputGraph(size_type file_count, char** base_names, bool binary_format, const Alphabet& alphabet = Alphabet(),  const std::string& mapping_name = "")
 ```
 
 This creates an **input graph** and determines the number of paths in the graph by reading the graph files. If the files are in binary format, only the headers need to be checked. Graphs in text format must be parsed completely.
@@ -72,6 +73,7 @@ This creates an **input graph** and determines the number of paths in the graph 
 * `base_names`: A list of base names for the graph files.
 * `binary_format`: Whether the graph files are in binary format or in text format. The extension for binary format is `.graph`, while the extension for text format is `.gcsa2`.
 * `alphabet`: The mapping between characters and comp values.
+* `mapping_name`: Name of the file containing the mapping from the node identifiers used during construction to the identifiers returned by `locate()` queries. Use empty string for no mapping.
 
 **Example:**
 ```
@@ -91,7 +93,7 @@ The following queries are intended for the user:
 * `size_type files() const`: The **number of graph files**.
 * `void read(std::vector<KMer>& kmers) const`: **Reads the graph** into `kmers`. Clears the existing contents of the vector.
 * `void readKeys(std::vector<key_type>& keys) const`: **Reads the unique keys** into `keys`. The keys are sorted in lexicographic order. Clears the existing contents of the vector.
-* `void readFrom(std::vector<node_type>& from_nodes) const`: **Reads the unique from nodes** into `from_nodes`. The nodes are sorted in increasing order. Clears the existing contents of the vector.
+* `void readFrom(std::vector<node_type>& from_nodes, bool use_mapping = false) const`: **Reads the unique from nodes** into `from_nodes`. The nodes are sorted in increasing order. Set `use_mapping` to get the node identifiers that would be returned by `locate()` queries. Clears the existing contents of the vector.
 
 ## GCSA
 
