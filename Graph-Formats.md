@@ -76,7 +76,7 @@
 ### General
 
 * Every field is an **unsigned 64-bit integer**.
-* The mapping is a **function** *f* from node identifiers to node identifiers (in the original graph) such that:
+* The mapping is a **function** *f* from node identifiers to node identifiers in the **original graph** such that:
   * *f(x) = x* for all *x < first_node*.
   * *f(x)* is defined separately for all *x >= first_node*.
 
