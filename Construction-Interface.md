@@ -99,9 +99,9 @@ The following queries are intended for the user:
 
 Node mapping maps the node identifiers used during construction to the identifiers returned by `locate()` queries (see [[Data Model]]). It operates on the node identifiers in the **original graph**, as given by `Node::id(node_type node)`. The mapping is implemented in `NodeMapping`, which is defined in [support.h](https://github.com/jltsiren/gcsa2/blob/master/include/gcsa/support.h).
 
-* `explicit NodeMapping(size_type first_node_id)`: Creates an empty mapping. Nodes with explicitly stored mappings start from `first_node_id`. It should be larger than any existing node id in the graph.
-* `size_type operator() (size_type i) const`: Return the mapping for node `i`.
-* `size_type insert(size_type node_id)`: Appends a new mapping from the return value to `node_id`.
+* `explicit NodeMapping(size_type first_node_id)`: Creates an **empty mapping**. Nodes with explicitly stored mappings start from `first_node_id`. It should be larger than any existing node id in the graph.
+* `size_type operator() (size_type i) const`: Return the **mapping** for node `i`.
+* `size_type insert(size_type node_id)`: Appends a **new mapping** from the return value to `node_id`.
 
 Node mapping uses the SDSL serialization interface. It can be used to **append** new mappings to an existing mapping when indexing multiple subgraphs (e.g. chromosomes) in **separate files**.
 
