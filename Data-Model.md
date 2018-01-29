@@ -36,3 +36,11 @@ GCSA2 always indexes a **single graph**. However, it is possible to index **mult
 * One of the subgraphs contains the path from *u* to *w* and the other contains the path from *u'* to *w'*, but neither subgraph contains the path from *u* to *w'* or the path from *u'* to *w*.
 
 The resulting path graph has a node with key *X* and value *{v}*, a node with key *aXb* and value *{u}*, and a node with key *aXc* and value *{u'}*. The latter two should be a single node in a maximally pruned de Bruijn graph, but we cannot merge them, because their value sets are different. (Note that the old GCSA encoding did not have this issue, as it supported multiple predecessors with the same character.)
+
+## Node mappings
+
+In some cases, we may want to use one set of **node identifiers** for construction and return another set with `locate()` queries. For example, if the original graph has **complex regions** that cannot be fully indexed, we can **unfold** the complex regions into a set of paths (e.g. observed haplotypes). This creates **duplicates** of the original nodes in the input graph. We use the duplicate nodes for **prefix-doubling** and **merging**, and then map the identifiers to the original ones before **building the index**.
+
+The mapping is a **function** *f* from node identifiers in the **original graph** to themselves. Let *M* be an **upper bound** such that *v < M* for all original graph nodes *v*. The mapping is *f(x) = x* for all *x < M*, while *f(x)* is **stored separately** for all *x >= M*.
+
+Note that GCSA construction does not work well with **duplicated paths**. Instead of unfolding complex regions into sets of disjoint paths, it is better to merge the nodes on the paths by **shared suffixes**. When indexing **both orientations**, the paths should be merged by both **prefixes** and **suffixes**.
