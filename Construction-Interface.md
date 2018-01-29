@@ -104,7 +104,7 @@ Node mapping maps the node identifiers used during construction to the identifie
 * `size_type operator() (size_type i) const`: Return the **mapping** for node `i`.
 * `size_type insert(size_type node_id)`: Appends a **new mapping** from the return value to `node_id`.
 
-Node mapping uses the SDSL serialization interface. It can be used to **append** new mappings to an existing mapping when indexing multiple subgraphs (e.g. chromosomes) in **separate files**.
+Node mapping uses the **SDSL serialization** interface (see below). It can be used to **append** new mappings to an existing mapping when indexing multiple subgraphs (e.g. chromosomes) in **separate files**.
 
 Function `Node::map(std::vector<node_type>& nodes, const NodeMapping& mapping)` applies the mapping defined in `mapping` to each **input graph node** in `nodes`.
 
