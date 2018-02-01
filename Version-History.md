@@ -2,6 +2,7 @@
 
 * Node mappings for using separate sets of node identifiers for graph transformations and `locate()` queries.
   * Intended use: simplify complex subgraphs by duplicating nodes and unfolding paths, index the unfolded graph, and build an index that maps to the original graph.
+* Support for 4 doubling steps (paths of length up to 256).
 
 ## Releases
 
@@ -95,7 +96,6 @@
 * Faster kmer counting: scan the BWT k times as in the BCR algorithm.
   * Speed this up further by traversing the trie to a certain depth first.
 * Fast in-memory construction for small graphs.
-* Support for more than 3 doubling steps.
 
 ### Other ideas
 
