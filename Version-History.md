@@ -3,6 +3,7 @@
 * Node mappings for using separate sets of node identifiers for graph transformations and `locate()` queries.
   * Intended use: simplify complex subgraphs by duplicating nodes and unfolding paths, index the unfolded graph, and build an index that maps to the original graph.
 * Support for 4 doubling steps (paths of length up to 256).
+* Optionally specify a sample period instead of always sampling the initial offsets of original nodes.
 
 ## Releases
 
@@ -85,14 +86,13 @@
 
 ## Future work
 
-### Planned for v1.1 or later
+### Planned for v1.2 or later
 
 * Add a tool for determinizing small non-deterministic graphs.
   * Extract the input graph using `vg kmers -gB -k 1`.
   * Use the determinization code from the old GCSA.
   * Produce a mapping from the nodes of the determinized graph to sets of positions in the variation graph.
   * Use prefix-doubling to generate 16-mers from the determinized graph.
-* Change the sampling condition from `offset == 0` to `identifier % sample_rate == 0`.
 * Faster kmer counting: scan the BWT k times as in the BCR algorithm.
   * Speed this up further by traversing the trie to a certain depth first.
 * Fast in-memory construction for small graphs.
