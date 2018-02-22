@@ -8,6 +8,8 @@ There are several approaches to index construction:
 1. Multiple files containing disjoint subgraphs (e.g. chromosomes). This option uses less memory than option 1.
 1. Multiple files containing overlapping subgraphs (e.g. pruned variation graphs and reference paths). This option uses less memory than option 1 but ignores most paths crossing from one subgraph into another. The input graph must be reverse deterministic.
 
+GCSA **samples** (stores explicitly) the **start nodes** of a path node if it cannot derive them from the only predecessor of the path node. On unary paths, we need **additional samples** for performance reasons. We sample the start nodes, if at least one of them is divisible by the **sample period**. The old behavior, where we sampled the **initial offsets** of each original node, can be achieved with sample period 1024.
+
 If GCSA construction encounters an **unrecoverable error** (e.g. a file cannot be opened), the program exits with `std::exit(EXIT_FAILURE)`.
 
 See also [[Data Model]] and [[Graph Formats]].
@@ -19,17 +21,25 @@ Using `build_gcsa` is the easiest way to build GCSA indexes.
 ```
 build_gcsa [options] base_name [base_name2 ..]
 ```
+### Input/output options
 
 * `-b`: The graph files are in binary format. This is the default.
-* `-B N`: Set the branching factor in the range minimum tree over the LCP array to `N`. Default: 64.
+* `-t`: The graph files are in text format.
+* `-o X`: Use `X` as the base name for the output. Default: base name of the first input.
+
+### Index construction options
+
 * `-d N`: Use `N` doubling steps, where `N` can be 1, 2, 3, or 4. Default: 4.
+* `-m X`: Use the node mapping in file `X`.
+* `-s N`: Set the sample period to `N`. Default: 64.
+* `-B N`: Set the branching factor in the range minimum tree over the LCP array to `N`. Default: 64.
+* `-v`: Verify the index by querying it with the kmers in the input graph. This may increase the memory usage of the construction significantly. See [[Algorithms]] for more information.
+
+### Other options
+
 * `-D X`: Use directory `X` for temporary files. Default: the working directory.
 * `-l N`: Limit the size of the graphs on disk to `N` gigabytes. Peak disk usage may be up to 2x higher. Default: 500.
-* `-m X`: Use the node mapping in file `X`.
-* `-o X`: Use `X` as the base name for the output. Default: base name of the first input.
-* `-t`: The graph files are in text format.
 * `-T N`: Use `N` threads. Alternatively set the environment variable `OMP_NUM_THREADS`. The default depends on the hardware.
-* `-v`: Verify the index by querying it with the kmers in the input graph. This may increase the memory usage of the construction significantly. See [[Algorithms]] for more information.
 * `-V N`: Set verbosity level to `N`. Default: 3.
 
 **Example:** `build_gcsa -d 2 -o 20_22 chr20_e4 chr21_e4 chr22_e4` builds GCSA from graph files `chr20_e4.graph`, `chr21_e4.graph`, and `chr22_e4.graph`. There are two doubling steps, and the output is written to `20_22.gcsa` (GCSA) and `20_22.lcp` (LCP array).
@@ -93,7 +103,7 @@ The following queries are intended for the user:
 * `size_type files() const`: The **number of graph files**.
 * `void read(std::vector<KMer>& kmers) const`: **Reads the graph** into `kmers`. Clears the existing contents of the vector.
 * `void readKeys(std::vector<key_type>& keys) const`: **Reads the unique keys** into `keys`. The keys are sorted in lexicographic order. Clears the existing contents of the vector.
-* `void readFrom(std::vector<node_type>& from_nodes, bool use_mapping = false) const`: **Reads the unique from nodes** into `from_nodes`. The nodes are sorted in increasing order. Set `use_mapping` to get the node identifiers that would be returned by `locate()` queries. Clears the existing contents of the vector.
+* `void readFrom(std::vector<node_type>& from_nodes, bool use_mapping = false) const`: **Reads the unique start nodes** into `from_nodes`. The nodes are sorted in increasing order. Set `use_mapping` to get the node identifiers that would be returned by `locate()` queries. Clears the existing contents of the vector.
 
 ### Node mapping
 
@@ -118,6 +128,7 @@ Function `Node::map(std::vector<node_type>& nodes, const NodeMapping& mapping)` 
 
 * `void setSteps(size_type steps)`: Sets the number of **doubling steps** to `steps`. Default 4, acceptable values 1 to 4.
 * `void setLimit(size_type gigabytes)`: Sets the **size limit** for disk-based graphs to `gigabytes` GB per graph. Default 500, acceptable values 1 to 16384.
+* `void setSamplePeriod(size_type period)`: Sets the **sample period**. Default 64, minimum 1.
 * `void setLCPBranching(size_type factor)`: Sets the **branching factor** in the range minimum tree over the LCP array to `factor`. Default 64, minimum 2.
 
 **Example:**
