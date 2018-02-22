@@ -73,12 +73,12 @@ struct GCSAHeader
 * `alpha` is an object for mapping between **comp values** and **characters**. It also stores the **cumulative counts** of comp values in the BWT.
 * `fast_bwt` and `sparse_bwt` contain the **indicator bitvectors** `Bc` for each comp value `c` in the alphabet. We have `Bc[i] == 1` iff `BWT[i]` contains `c` (if the path node with lexicographic rank `i` has a predecessor with label `c`). By default, we use the fast encoding for the bases (`ACGT`) and the smaller sparse encoding for the technical characters (`$N#`).
 * `edges` is a mapping between **path nodes** and **outgoing edges**.
-* `sampled_paths` marks the **path nodes** with **sampled from-nodes**.
-* `stored_samples` contains the **sampled from-nodes**.
-* `samples` is a mapping between **path nodes** with samples and the **sampled from-nodes**.
+* `sampled_paths` marks the **path nodes** with **sampled start nodes**.
+* `stored_samples` contains the **sampled start nodes**.
+* `samples` is a mapping between **path nodes** with samples and the **sampled start nodes**.
 * `_rank` and `_select` denote structures supporting **rank** and **select** queries on the corresponding bitvector.
-* `extra_pointers` stores the number of additional **from-nodes** in each **path node**. The encoding supports counting the **sum** of stored values over **lexicographic ranges**.
-* `redundant_pointers` stores the number of **from-nodes** that become **redundant** at each **internal suffix tree node** in inorder. The encoding is a **less compressed** variant of the one used for `extra_pointers`.
+* `extra_pointers` stores the number of additional **start nodes** in each **path node**. The encoding supports counting the **sum** of stored values over **lexicographic ranges**.
+* `redundant_pointers` stores the number of **start nodes** that become **redundant** at each **internal suffix tree node** in inorder. The encoding is a **less compressed** variant of the one used for `extra_pointers`.
 
 ## LCP array header
 
