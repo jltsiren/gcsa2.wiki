@@ -82,6 +82,7 @@ struct GCSAHeader
 
 ## LCP array header
 
+```
 struct LCPHeader
 {
   uint32_t tag;
@@ -90,6 +91,7 @@ struct LCPHeader
   uint64_t branching;
   uint64_t flags;
 };
+```
 
 * `tag` identifies the **file format**. Its value must be `0x6C5A7C94`.
 * `version` identifies the **version** of the LCP file. The current version is `1`.
