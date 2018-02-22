@@ -22,7 +22,7 @@ build_gcsa [options] base_name [base_name2 ..]
 
 * `-b`: The graph files are in binary format. This is the default.
 * `-B N`: Set the branching factor in the range minimum tree over the LCP array to `N`. Default: 64.
-* `-d N`: Use `N` doubling steps, where `N` can be 1, 2, 3, or 4. Default: 3.
+* `-d N`: Use `N` doubling steps, where `N` can be 1, 2, 3, or 4. Default: 4.
 * `-D X`: Use directory `X` for temporary files. Default: the working directory.
 * `-l N`: Limit the size of the graphs on disk to `N` gigabytes. Peak disk usage may be up to 2x higher. Default: 500.
 * `-m X`: Use the node mapping in file `X`.
@@ -116,7 +116,7 @@ Function `Node::map(std::vector<node_type>& nodes, const NodeMapping& mapping)` 
 
 `ConstructionParameters` is a structure containing GCSA construction parameters. The default constructor creates a structure with default parameters, which can be changed with the following functions. The functions silently adjust the parameters up or down to guarantee that they are within the acceptable range.
 
-* `void setSteps(size_type steps)`: Sets the number of **doubling steps** to `steps`. Default 3, acceptable values 1 to 4.
+* `void setSteps(size_type steps)`: Sets the number of **doubling steps** to `steps`. Default 4, acceptable values 1 to 4.
 * `void setLimit(size_type gigabytes)`: Sets the **size limit** for disk-based graphs to `gigabytes` GB per graph. Default 500, acceptable values 1 to 16384.
 * `void setLCPBranching(size_type factor)`: Sets the **branching factor** in the range minimum tree over the LCP array to `factor`. Default 64, minimum 2.
 
