@@ -88,3 +88,7 @@ The following results only consider the actual GCSA2 construction. Generating th
 |- Samples              |     9.3 GB|   10.4 GB|
 |- Counter              |     2.5 GB|    2.9 GB|
 |– LCP array            |    10.9 GB|   12.2 GB|
+|**Kmers**              |           |          |
+|- k = 32               |      11.2G|     11.9G|
+|- k = 48               |           |          |
+|- k = 64               |           |          |
