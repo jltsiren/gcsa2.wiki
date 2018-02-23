@@ -9,7 +9,7 @@ We build a 256-mer index both strands of the 1000GP graph. This is a much more e
 Before we can build the index, we must prune the complex regions of the graph. Otherwise these regions will generate orders of magnitude more kmers than what we can index. We use two pruning modes:
 
 * `-r` (restored) restores the reference path after pruning.
-* `-u` (unfolded) adds paths corresponding to the reference and the haplotypes stored in the GBWT index.
+* `-u` (unfolded) adds paths corresponding to the reference and the haplotypes stored in the GBWT index. With this option, pruning only removes unobserved recombinations from the graph.
 
 In order to build the pruned graphs, run the following in `~/graphs`:
 
@@ -91,4 +91,5 @@ The following results only consider the actual GCSA2 construction. Generating th
 |**Kmers**              |             |             |
 |- k = 32               |        11.2G|        11.9G|
 |- k = 48               |             |             |
-|- k = 64               |             |             |
+
+The kmer counts do not include kmers containing character N, unlike in the earlier benchmarks.
