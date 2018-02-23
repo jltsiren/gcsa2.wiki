@@ -8,8 +8,8 @@ We build a 256-mer index both strands of the 1000GP graph. This is a much more e
 
 Before we can build the index, we must prune the complex regions of the graph. Otherwise these regions will generate orders of magnitude more kmers than what we can index. We use two pruning modes:
 
-* `--restore-paths` (restored) restores the reference path after pruning.
-* `--unfold-paths` (unfolded) adds paths corresponding to the reference and the haplotypes stored in the GBWT index.
+* `-r` (restored) restores the reference path after pruning.
+* `-u` (unfolded) adds paths corresponding to the reference and the haplotypes stored in the GBWT index.
 
 In order to build the pruned graphs, run the following in `~/graphs`:
 
@@ -33,3 +33,34 @@ done
 ```
 
 The pruning takes several hours. Unfolding creates duplicates of the pruned nodes and stores a mapping from the duplicates to the corresponding original nodes in `~/indexes/node_mapping`.
+
+## Index construction
+
+We run the following in `~/indexes`. Instead of using `vg index`, we first output the input kmers using `vg kmers` and then build the indexes with `build_gcsa`. This gives use more control over the placement of temporary files.
+
+```
+#!/bin/bash
+
+VG=~/vg/bin/vg
+BUILD_GCSA=~/vg/deps/gcsa2/build_gcsa
+GRAPHS=~/graphs
+LOGS=~/logs
+MAPPING=node_mapping
+KMER_DIR=/disk1/tmp
+INDEX_DIR=/disk2/tmp
+
+export TMPDIR=/large_disk/tmp
+
+for type in unfolded restored; do
+  for i in $(seq 1 22; echo X; echo Y); do
+    $VG kmers -k 16 -g -B -p ${GRAPHS}/chr${i}_${type}.vg > ${KMER_DIR}/chr${i}.graph
+  done
+  LOGFILE=${LOGS}/gcsa_${type}.log
+  ERRFILE=${LOGS}/gcsa_${type}.err
+  OUTPUT=${INDEX_DIR}/${type}
+  rm -f $LOGFILE $ERRFILE
+  ${BUILD_GCSA} -l 2048 -o $OUTPUT -m $MAPPING -D $TMPDIR $(for i in $(seq 1 22; echo X; echo Y); do echo ${KMER_DIR}/chr${i}; done) >> $LOGFILE 2>> $ERRFILE
+  rm -f ${TMPDIR}/gcsa*
+  rm -f ${KMER_DIR}/*.graph
+done
+```
