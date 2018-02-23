@@ -6,7 +6,10 @@ We build a 256-mer index both strands of the 1000GP graph. This is a much more e
 
 ## Pruning the graphs
 
-Before we can build the index, we must prune the complex regions of the graph. Otherwise these regions will generate orders of magnitude more kmers than what we can index. We use two pruning modes: `--restore-paths` (restored), which restores the reference path after pruning, and `--unfold-paths` (unfolded), which adds paths corresponding to the reference and the haplotypes stored in the GBWT index.
+Before we can build the index, we must prune the complex regions of the graph. Otherwise these regions will generate orders of magnitude more kmers than what we can index. We use two pruning modes:
+
+* `--restore-paths` (restored) restores the reference path after pruning.
+* `--unfold-paths` (unfolded) adds paths corresponding to the reference and the haplotypes stored in the GBWT index.
 
 In order to build the pruned graphs, run the following in `~/graphs`:
 
