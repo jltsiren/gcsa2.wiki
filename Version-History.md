@@ -1,11 +1,16 @@
 ##  Current version
 
-* Node mappings for using separate sets of node identifiers for graph transformations and `locate()` queries.
-  * Intended use: simplify complex subgraphs by duplicating nodes and unfolding paths, index the unfolded graph, and build an index that maps to the original graph.
-* Support for 4 doubling steps (paths of length up to 256).
-* Optionally specify a sample period instead of always sampling the initial offsets of original nodes.
+* ...
 
 ## Releases
+
+### v1.1 (2018-02-23)
+
+* Node mappings for using separate sets of node identifiers for graph transformations and `locate()` queries.
+  * Intended for graphs pruned with `vg prune --unfold-paths`, which replaces complex subgraphs with subgraphs that only contain specific paths.
+  * Build a path graph for the unfolded graph but create an index that maps to the original graph.
+* Support for 4 doubling steps (paths of length up to 256).
+* Optionally specify a sample period instead of always sampling the initial offsets of the original nodes.
 
 ### v1.0 (2017-05-22)
 
