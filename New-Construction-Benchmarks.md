@@ -68,3 +68,11 @@ done
 The indexes are written to a temporary directory `/disk2/tmp`, because they are too large to store on the root disk. Cleaning up the temporary files `${TMPDIR}/gcsa*` is a good practice, as failed index construction may leave them behind.
 
 The following results only consider the actual GCSA2 construction. Generating the input kmers takes a few hours for each index.
+
+|Mode               |   Restored|  Unfolded|
+|-------------------|:---------:|:--------:|
+|Construction time  |     37.4 h|    43.6 h|
+|- Preprocessing    |      3.2 h|     2.9 h|
+|- Prefix-doubling  |     24.6 h|    28.2 h|
+|- Merging          |      3.1 h|     4.1 h|
+|- Construction     |      6.5 h|     8.5 h|
