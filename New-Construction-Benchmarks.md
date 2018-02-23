@@ -36,7 +36,9 @@ The pruning takes several hours. Unfolding creates duplicates of the pruned node
 
 ## Index construction
 
-We run the following in `~/indexes`. Instead of using `vg index`, we first output the input kmers using `vg kmers` and then build the indexes with `build_gcsa`. This gives use more control over the placement of temporary files.
+Instead of using `vg index`, we first output the input kmers using `vg kmers` and then build the indexes with `build_gcsa`. This gives use more control over the placement of temporary files. By using the node mapping with the unfolded graphs, we create a haplotype-aware index that includes the kmers from all 1000GP haplotypes. 
+
+Run the following in `~/indexes`:
 
 ```
 #!/bin/bash
