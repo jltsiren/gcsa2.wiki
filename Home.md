@@ -3,7 +3,8 @@
 * Graphs: [[Data model|Data Model]] | [[File formats|Graph Formats]]
 * [[GCSA formats|GCSA Formats]]
 * Interface: [[Construction|Construction Interface]] | [[Queries|Query Interface]] | [[Algorithms|Algorithms]]
-* Benchmarks: [[Construction|Construction Benchmarks]] | [[Queries|Query Benchmarks]]
+* Benchmarks (v1.1): [[Construction|New Construction Benchmarks]]
+* Benchmarks (v0.8): [[Construction|Construction Benchmarks]] | [[Queries|Query Benchmarks]]
 * [[Version history|Version History]]
 
 ## Public interface
