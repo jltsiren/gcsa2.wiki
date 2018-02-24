@@ -93,5 +93,6 @@ The following results only consider the actual GCSA2 construction. Generating th
 |**Kmers**              |             |             |
 |- k = 32               |        11.2G|        11.9G|
 |- k = 48               |        17.2G|        19.4G|
+|- k = 64               |        26.9G|        30.4G|
 
 The kmer counts do not include kmers containing character N, unlike in the earlier benchmarks.
