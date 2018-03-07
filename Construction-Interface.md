@@ -61,7 +61,7 @@ The construction writes **status information** to `stderr`. There are four possi
 
 GCSA2 construction uses large **temporary files** in order to save memory. By default, these files are written to the current **working directory**, but the directory can be changed with `TempFile::setDirectory(const std::string& directory)`.
 
-The temporary directory should be on a **fast disk**. Peak **disk usage** is typically 4-5 times the size of the input in addition to input and output files. The construction terminates if the size of the current graph exceeds the **size limit**. As there can be two temporary graphs on disk at once, space usage is limited to 2x the size limit.
+The temporary directory should be on a **fast disk**. Peak **disk space usage** is typically 4-5 times the size of the input in addition to input and output files. The **construction terminates** if space usage exceeds the specified limit.
 
 GCSA2 **deletes** the temporary files under normal circumstances. If the construction **crashes** (e.g. due to invalid input or running out of memory), some files may remain. The **naming scheme** for the temporary files is `gcsa_host_process_counter` (e.g. `gcsa_vr-4-1-14_15606_40`). (The prefix was `.gcsa_` in v0.8 and earlier.)
 
