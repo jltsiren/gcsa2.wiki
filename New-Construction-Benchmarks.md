@@ -60,7 +60,7 @@ for type in unfolded restored; do
   ERRFILE=${LOGS}/gcsa_${type}.err
   OUTPUT=${INDEX_DIR}/${type}
   rm -f $LOGFILE $ERRFILE
-  ${BUILD_GCSA} -l 2048 -o $OUTPUT -m $MAPPING -D $TMPDIR $(for i in $(seq 1 22; echo X; echo Y); do echo ${KMER_DIR}/chr${i}; done) >> $LOGFILE 2>> $ERRFILE
+  ${BUILD_GCSA} -o $OUTPUT -m $MAPPING -D $TMPDIR $(for i in $(seq 1 22; echo X; echo Y); do echo ${KMER_DIR}/chr${i}; done) >> $LOGFILE 2>> $ERRFILE
   rm -f ${TMPDIR}/gcsa*
   rm -f ${KMER_DIR}/*.graph
 done
