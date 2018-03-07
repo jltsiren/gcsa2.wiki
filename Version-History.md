@@ -2,6 +2,7 @@
 
 * Read and write data in smaller blocks to avoid the issue with >2 GB reads in GCC on macOS.
 * Delete temporary files when `std::exit()` is called.
+* Size limit is now the total for all temporary files. The default was increased to 2048 GB.
 
 ## Releases
 
