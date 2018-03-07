@@ -127,7 +127,8 @@ Function `Node::map(std::vector<node_type>& nodes, const NodeMapping& mapping)` 
 `ConstructionParameters` is a structure containing GCSA construction parameters. The default constructor creates a structure with default parameters, which can be changed with the following functions. The functions silently adjust the parameters up or down to guarantee that they are within the acceptable range.
 
 * `void setSteps(size_type steps)`: Sets the number of **doubling steps** to `steps`. Default 4, acceptable values 1 to 4.
-* `void setLimit(size_type gigabytes)`: Sets the **size limit** for disk-based graphs to `gigabytes` GB per graph. Default 500, acceptable values 1 to 16384.
+* `void setLimit(size_type gigabytes)`: Sets the total **size limit** for all temporary files to `gigabytes` GB per graph. Default 2048, acceptable values 1 to 16384.
+* `void setLimitBytes(size_type bytes)`: As above, but in bytes. Acceptable values from 1 byte to 16 terabytes.
 * `void setSamplePeriod(size_type period)`: Sets the **sample period**. Default 64, minimum 1.
 * `void setLCPBranching(size_type factor)`: Sets the **branching factor** in the range minimum tree over the LCP array to `factor`. Default 64, minimum 2.
 
