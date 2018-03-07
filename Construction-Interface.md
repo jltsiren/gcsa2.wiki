@@ -38,7 +38,7 @@ build_gcsa [options] base_name [base_name2 ..]
 ### Other options
 
 * `-D X`: Use directory `X` for temporary files. Default: the working directory.
-* `-l N`: Limit the size of the graphs on disk to `N` gigabytes. Peak disk usage may be up to 2x higher. Default: 500.
+* `-l N`: Limit disk space usage for temporary files to `N` gigabytes. Default: 2048.
 * `-T N`: Use `N` threads. Alternatively set the environment variable `OMP_NUM_THREADS`. The default depends on the hardware.
 * `-V N`: Set verbosity level to `N`. Default: 3.
 
