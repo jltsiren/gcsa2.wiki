@@ -25,10 +25,9 @@ cp $MAPPING $OUTPUT_MAPPING
 for i in $(seq 1 22; echo X; echo Y)
 do
   INPUT=chr${i}
-  XG_INDEX=${INDEXES}/${INPUT}.xg
   GBWT_INDEX=${INDEXES}/${INPUT}.gbwt
-  $VG prune -r -x $XG_INDEX -p ${INPUT}.vg > ${INPUT}_restored.vg
-  $VG prune -u -x $XG_INDEX -g $GBWT_INDEX -a -m $OUTPUT_MAPPING -p ${INPUT}.vg > ${INPUT}_unfolded.vg
+  $VG prune -r -p ${INPUT}.vg > ${INPUT}_restored.vg
+  $VG prune -u -g $GBWT_INDEX -a -m $OUTPUT_MAPPING -p ${INPUT}.vg > ${INPUT}_unfolded.vg
 done
 ```
 
