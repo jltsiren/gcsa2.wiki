@@ -57,8 +57,7 @@ for type in unfolded restored; do
   echo "Start time: $START" >> $LOGFILE
   echo >> $LOGFILE
 
-  OUTPUT=${TMPDIR}/${type}.gcsa
-  $VG index -g $OUTPUT -f $MAPPING \
+  $VG index -g ${type}.gcsa -f $MAPPING \
       $(for i in $(seq 22; echo X; echo Y); do echo chr${i}_${type}.vg; done) 2>> $LOGFILE
   rm -f ${TMPDIR}/vg-kmers-tmp-*
   rm -f ${TMPDIR}/gcsa_*
@@ -70,7 +69,7 @@ for type in unfolded restored; do
 done
 ```
 
-The indexes are written to the temporary directory, because they are too large to store on the root disk. Cleaning up the temporary files is a good practice, as failed index construction may leave them behind.
+Cleaning up the temporary files is a good practice, as failed index construction may leave them behind.
 
 **The following is now obsolete.**
 
