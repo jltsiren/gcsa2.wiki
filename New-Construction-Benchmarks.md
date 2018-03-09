@@ -35,7 +35,7 @@ The pruning takes several hours. Unfolding creates duplicates of the pruned node
 
 ## Index construction
 
-Instead of using `vg index`, we first output the input kmers using `vg kmers` and then build the indexes with `build_gcsa`. This gives use more control over the placement of temporary files. By using the node mapping with the unfolded graphs, we create a haplotype-aware index that includes the kmers from all 1000GP haplotypes. 
+GCSA construction is much faster than before due to using SSD as temporary disk. By using the node mapping with the unfolded graphs, we create a haplotype-aware index that includes the kmers from all 1000GP haplotypes. 
 
 Run the following in `~/indexes`:
 
@@ -43,32 +43,36 @@ Run the following in `~/indexes`:
 #!/bin/bash
 
 VG=~/vg/bin/vg
-BUILD_GCSA=~/vg/deps/gcsa2/build_gcsa
 GRAPHS=~/graphs
 LOGS=~/logs
 MAPPING=node_mapping
-KMER_DIR=/disk1/tmp
-INDEX_DIR=/disk2/tmp
 
 export TMPDIR=/large_disk/tmp
 
 for type in unfolded restored; do
-  for i in $(seq 1 22; echo X; echo Y); do
-    $VG kmers -k 16 -g -B -p ${GRAPHS}/chr${i}_${type}.vg > ${KMER_DIR}/chr${i}.graph
-  done
   LOGFILE=${LOGS}/gcsa_${type}.log
-  ERRFILE=${LOGS}/gcsa_${type}.err
-  OUTPUT=${INDEX_DIR}/${type}
-  rm -f $LOGFILE $ERRFILE
-  ${BUILD_GCSA} -o $OUTPUT -m $MAPPING -D $TMPDIR $(for i in $(seq 1 22; echo X; echo Y); do echo ${KMER_DIR}/chr${i}; done) >> $LOGFILE 2>> $ERRFILE
-  rm -f ${TMPDIR}/gcsa*
-  rm -f ${KMER_DIR}/*.graph
+  rm -f $LOGFILE
+
+  START=$(date +%s)
+  echo "Start time: $START" >> $LOGFILE
+  echo >> $LOGFILE
+
+  OUTPUT=${TMPDIR}/${type}.gcsa
+  $VG index -g $OUTPUT -f $MAPPING \
+      $(for i in $(seq 22; echo X; echo Y); do echo chr${i}_${type}.vg; done) 2>> $LOGFILE
+  rm -f ${TMPDIR}/vg-kmers-tmp-*
+  rm -f ${TMPDIR}/gcsa_*
+
+  STOP=$(date +%s)
+  echo >> $LOGFILE
+  echo "Finish time: $STOP" >> $LOGFILE
+  echo "Total time: $(($STOP-$START)) seconds" >> $LOGFILE
 done
 ```
 
-The indexes are written to a temporary directory `/disk2/tmp`, because they are too large to store on the root disk. Cleaning up the temporary files `${TMPDIR}/gcsa*` is a good practice, as failed index construction may leave them behind.
+The indexes are written to the temporary directory, because they are too large to store on the root disk. Cleaning up the temporary files is a good practice, as failed index construction may leave them behind.
 
-The following results only consider the actual GCSA2 construction. Generating the input kmers takes a few hours for each index, and the kmers take 209 GB (restored
+**The following is now obsolete.**
 
 |Mode                   |     Restored|     Unfolded|
 |-----------------------|:-----------:|:-----------:|
