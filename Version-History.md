@@ -95,6 +95,12 @@
 
 ### Planned for v1.2 or later
 
+* Fast in-memory construction for small graphs.
+* Multithreaded `prune()` / `merge()` / `build()`.
+  * These steps are now the bottleneck, as large SSDs make `extend()` fast.
+
+### Other ideas
+
 * Add a tool for determinizing small non-deterministic graphs.
   * Extract the input graph using `vg kmers -gB -k 1`.
   * Use the determinization code from the old GCSA.
@@ -102,10 +108,6 @@
   * Use prefix-doubling to generate 16-mers from the determinized graph.
 * Faster kmer counting: scan the BWT k times as in the BCR algorithm.
   * Speed this up further by traversing the trie to a certain depth first.
-* Fast in-memory construction for small graphs.
-
-### Other ideas
-
 * Integrated tests.
   * Empty graph, chr22, chr20-22.
   * Construction, verification, queries.
