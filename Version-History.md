@@ -96,8 +96,9 @@
 ### Planned for v1.2 or later
 
 * Fast in-memory construction for small graphs.
+* Use use dynamic instead of static schedule in the OMP loop in `extend()`.
 * Multithreaded `prune()` / `merge()` / `build()`.
-  * These steps are now the bottleneck, as large SSDs make `extend()` fast.
+  * These steps may be the bottleneck, as large SSDs make `extend()` fast.
 
 ### Other ideas
 
