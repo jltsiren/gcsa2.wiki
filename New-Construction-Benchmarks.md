@@ -71,25 +71,26 @@ done
 
 Cleaning up the temporary files is a good practice, as failed index construction may leave them behind.
 
-**The following is now obsolete.**
+**"Restored" has not been updated yet.**
 
 |Mode                   |     Restored|     Unfolded|
 |-----------------------|:-----------:|:-----------:|
-|**Construction time**  |   **37.4 h**|   **43.6 h**|
-|- Preprocessing        |        3.2 h|        2.9 h|
-|- Prefix-doubling      |       24.6 h|       28.2 h|
-|- Merging              |        3.1 h|        4.1 h|
-|- Construction         |        6.5 h|        8.5 h|
-|**Memory usage**       |   **102 GB**|   **108 GB**|
-|**Disk usage**         | **1,220 GB**| **1,622 GB**|
+|**Construction time**  |   **37.4 h**|   **34.7 h**|
+|- Kmer generation      |             |        0.6 h|
+|- Preprocessing        |        3.2 h|        3.0 h|
+|- Prefix-doubling      |       24.6 h|       20.4 h|
+|- Merging              |        3.1 h|        3.4 h|
+|- Construction         |        6.5 h|        7.3 h|
+|**Memory usage**       |   **102 GB**|   **106 GB**|
+|**Disk usage**         | **1,220 GB**| **1,632 GB**|
 |- Kmers                |       209 GB|       221 GB|
-|- Temporary files      |     1,010 GB|     1,401 GB|
-|**Disk I/O**           |**13,203 GB**|**15,852 GB**|
-|- Read                 |     7,153 GB|     8,538 GB|
-|- Write                |     6,050 GB|     7,314 GB|
-|**Index size**         |  **30.4 GB**|  **34.0 GB**|
+|- Temporary files      |     1,010 GB|     1,410 GB|
+|**Disk I/O**           |**13,203 GB**|**16,111 GB**|
+|- Read                 |     7,153 GB|     8,557 GB|
+|- Write                |     6,050 GB|     7,554 GB|
+|**Index size**         |  **30.4 GB**|  **33.2 GB**|
 |- Core index           |       7.7 GB|       8.5 GB|
-|- Samples              |       9.3 GB|      10.4 GB|
+|- Samples              |       9.3 GB|       9.7 GB|
 |- Counter              |       2.5 GB|       2.9 GB|
 |– LCP array            |      10.9 GB|      12.2 GB|
 |**Kmers**              |             |             |
