@@ -79,12 +79,14 @@ This counts the number of distinct start nodes of all paths matching pattern `GA
 ```
 void locate(size_type path, std::vector<node_type>& results, bool append = false, bool sort = true) const
 void locate(range_type range, std::vector<node_type>& results, bool append = false, bool sort = true) const
+void locate(range_type range, size_type positions, std::vector<node_type>& results) const
 ```
 
 This query determines all **start nodes** in the given **lexicographic range** of path nodes.
 
 * `path`: The lexicographic rank of a single path node.
 * `range`: A lexicographic range of path nodes.
+* `positions`: Return at most this many start nodes. If there are more, the located subset is chosen randomly.
 * `results`: The vector where the results should be written to.
 * `append`: Append the results to the existing contents of the vector instead of clearing it first.
 * `sort`: Sort the start nodes and remove duplicates.
