@@ -4,6 +4,7 @@
 * Read and write data in smaller blocks to avoid the issue with >2 GB reads in GCC on macOS.
 * Delete temporary files when `std::exit()` is called.
 * Size limit is now the total for all temporary files. The default was increased to 2048 GB.
+* Faster index construction: faster preprocessing, better scheduling in `PathGraph::extend()`.
 
 ## Releases
 
@@ -97,7 +98,6 @@
 ### Planned for v1.2 or later
 
 * Fast in-memory construction for small graphs.
-* Use use dynamic instead of static schedule in the OMP loop in `extend()`.
 * Multithreaded `prune()` / `merge()` / `build()`.
   * These steps may be the bottleneck, as large SSDs make `extend()` fast.
 
