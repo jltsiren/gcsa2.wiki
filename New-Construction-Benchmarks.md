@@ -53,12 +53,16 @@ for type in unfolded restored; do
   LOGFILE=${LOGS}/gcsa_${type}.log
   rm -f $LOGFILE
 
+  if [ "$type" == "unfolded" ]; then
+    USE_MAPPING="-f $MAPPING"
+  fi
+
   START=$(date +%s)
   echo "Start time: $START" >> $LOGFILE
   echo >> $LOGFILE
 
-  $VG index -g ${type}.gcsa -f $MAPPING \
-      $(for i in $(seq 22; echo X; echo Y); do echo chr${i}_${type}.vg; done) 2>> $LOGFILE
+  $VG index -g ${type}.gcsa $USE_MAPPING -p \
+      $(for i in $(seq 1 22; echo X; echo Y); do echo ${GRAPHS}/chr${i}_${type}.vg; done) 2>> $LOGFILE
   rm -f ${TMPDIR}/vg-kmers-tmp-*
   rm -f ${TMPDIR}/gcsa_*
 
@@ -70,8 +74,6 @@ done
 ```
 
 Cleaning up the temporary files is a good practice, as failed index construction may leave them behind.
-
-**"Restored" has not been updated yet.**
 
 |Mode                   |     Restored|     Unfolded|
 |-----------------------|:-----------:|:-----------:|
