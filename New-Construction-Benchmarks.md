@@ -75,19 +75,19 @@ Cleaning up the temporary files is a good practice, as failed index construction
 
 |Mode                   |     Restored|     Unfolded|
 |-----------------------|:-----------:|:-----------:|
-|**Construction time**  |   **37.4 h**|   **34.7 h**|
-|- Kmer generation      |             |        0.6 h|
-|- Preprocessing        |        3.2 h|        3.0 h|
-|- Prefix-doubling      |       24.6 h|       20.4 h|
-|- Merging              |        3.1 h|        3.4 h|
-|- Construction         |        6.5 h|        7.3 h|
-|**Memory usage**       |   **102 GB**|   **106 GB**|
-|**Disk usage**         | **1,220 GB**| **1,632 GB**|
-|- Kmers                |       209 GB|       221 GB|
-|- Temporary files      |     1,010 GB|     1,410 GB|
-|**Disk I/O**           |**13,203 GB**|**16,111 GB**|
-|- Read                 |     7,153 GB|     8,557 GB|
-|- Write                |     6,050 GB|     7,554 GB|
+|**Construction time**  |   **29.1 h**|   **34.7 h**|
+|- Kmer generation      |        0.6 h|        0.6 h|
+|- Preprocessing        |        3.1 h|        3.0 h|
+|- Prefix-doubling      |       16.0 h|       20.4 h|
+|- Merging              |        2.8 h|        3.4 h|
+|- Construction         |        6.6 h|        7.3 h|
+|**Memory usage**       |   **104 GB**|   **106 GB**|
+|**Disk usage**         | **1,215 GB**| **1,632 GB**|
+|- Kmers                |       210 GB|       221 GB|
+|- Temporary files      |     1,006 GB|     1,410 GB|
+|**Disk I/O**           |**13,370 GB**|**16,111 GB**|
+|- Read                 |     7,125 GB|     8,557 GB|
+|- Write                |     6,245 GB|     7,554 GB|
 |**Index size**         |  **30.4 GB**|  **33.2 GB**|
 |- Core index           |       7.7 GB|       8.5 GB|
 |- Samples              |       9.3 GB|       9.7 GB|
