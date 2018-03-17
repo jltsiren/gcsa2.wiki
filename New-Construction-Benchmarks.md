@@ -90,11 +90,11 @@ Cleaning up the temporary files is a good practice, as failed index construction
 |**Disk I/O**           |**13,370 GB**|**16,111 GB**|
 |- Read                 |     7,125 GB|     8,557 GB|
 |- Write                |     6,245 GB|     7,554 GB|
-|**Index size**         |  **30.4 GB**|  **33.2 GB**|
-|- Core index           |       7.7 GB|       8.5 GB|
-|- Samples              |       9.3 GB|       9.7 GB|
+|**Index size**         |  **29.3 GB**|  **33.2 GB**|
+|- Core index           |       7.5 GB|       8.5 GB|
+|- Samples              |       8.5 GB|       9.7 GB|
 |- Counter              |       2.5 GB|       2.9 GB|
-|– LCP array            |      10.9 GB|      12.2 GB|
+|– LCP array            |      10.8 GB|      12.2 GB|
 |**Kmers**              |             |             |
 |- k = 32               |        11.2G|        11.9G|
 |- k = 48               |        17.2G|        19.4G|
