@@ -97,7 +97,7 @@ Cleaning up the temporary files is a good practice, as failed index construction
 |– LCP array            |      10.8 GB|      12.2 GB|
 |**Kmers**              |             |             |
 |- k = 32               |        11.2G|        11.9G|
-|- k = 48               |        17.2G|        19.4G|
+|- k = 48               |        17.7G|        19.4G|
 |- k = 64               |        26.9G|        30.4G|
 
 The kmer counts do not include kmers containing character N, unlike in the earlier benchmarks.
