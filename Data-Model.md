@@ -28,6 +28,8 @@ GCSA is similar to a **de Bruijn graph** with a **mapping** from path nodes (nod
 
 GCSA2 always indexes a **single graph**. However, it is possible to index **multiple subgraphs**  of the input graph independently at the same time, and combine the subgraphs into a single index. In the general case, the subgraphs must be **disjoint** (e.g. chromosomes), except for the source/sink nodes. Paths will not cross from one subgraph into another during prefix-doubling. Merging the path graphs into a single maximally pruned de Bruijn graph may produce paths that exist in the input graph but not in any of the subgraphs.
 
+Note that it is possible to use the **same node identifiers** for real nodes in one subgraph and for source/sink nodes in another subgraph. This can be useful if the original graph has no source/sink nodes: we can add the source and the sink **independently** to each subgraph.
+
 **Overlapping** subgraphs (e.g. a pruned variation graph and the reference path) can also be indexed, if the input graph is **reverse deterministic**. The input graph is reverse deterministic, if each node has at most one predecessor with a given label. To see why this is necessary, consider the following situation:
 
 * The input graph has a path starting from node *v* with a globally unique label *X*.
