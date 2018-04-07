@@ -1,6 +1,6 @@
 ## General
 
-This benchmarks with GCSA2 v1.1 follows the [GBWT construction benchmarks](https://github.com/jltsiren/gbwt/wiki/Construction-Benchmarks). It assumes that we already have the per-chromosome VG graphs and GBWT indexes.
+This benchmark with GCSA2 v1.2 follows the [GBWT construction benchmarks](https://github.com/jltsiren/gbwt/wiki/Construction-Benchmarks). It assumes that we already have the per-chromosome VG graphs and GBWT indexes.
 
 We build a 256-mer index both strands of the 1000GP graph. This is a much more expensive task than building a 128-mer index for the forward strand in the [earlier benchmarks](https://github.com/jltsiren/gcsa2/wiki/Construction-Benchmarks).
 
@@ -77,27 +77,27 @@ Cleaning up the temporary files is a good practice, as failed index construction
 
 |Mode                   |     Restored|     Unfolded|
 |-----------------------|:-----------:|:-----------:|
-|**Construction time**  |   **29.1 h**|   **34.7 h**|
-|- Kmer generation      |        0.6 h|        0.6 h|
-|- Preprocessing        |        3.1 h|        3.0 h|
-|- Prefix-doubling      |       16.0 h|       20.4 h|
-|- Merging              |        2.8 h|        3.4 h|
-|- Construction         |        6.6 h|        7.3 h|
-|**Memory usage**       |   **104 GB**|   **106 GB**|
-|**Disk usage**         | **1,215 GB**| **1,632 GB**|
+|**Construction time**  |   **25.5 h**|   **28.9 h**|
+|- Kmer generation      |        0.8 h|        1.0 h|
+|- Preprocessing        |        1.2 h|        1.1 h|
+|- Prefix-doubling      |       13.6 h|       15.5 h|
+|- Merging              |        2.8 h|        3.5 h|
+|- Construction         |        7.1 h|        7.8 h|
+|**Memory usage**       |   **105 GB**|   **107 GB**|
+|**Disk usage**         | **1,215 GB**| **1,622 GB**|
 |- Kmers                |       210 GB|       221 GB|
-|- Temporary files      |     1,006 GB|     1,410 GB|
-|**Disk I/O**           |**13,370 GB**|**16,111 GB**|
-|- Read                 |     7,125 GB|     8,557 GB|
-|- Write                |     6,245 GB|     7,554 GB|
-|**Index size**         |  **29.3 GB**|  **33.2 GB**|
+|- Temporary files      |     1,006 GB|     1,401 GB|
+|**Disk I/O**           |**13,370 GB**|**16,060 GB**|
+|- Read                 |     7,125 GB|     8,525 GB|
+|- Write                |     6,245 GB|     7,535 GB|
+|**Index size**         |  **29.3 GB**|  **33.7 GB**|
 |- Core index           |       7.5 GB|       8.5 GB|
-|- Samples              |       8.5 GB|       9.7 GB|
-|- Counter              |       2.5 GB|       2.9 GB|
+|- Samples              |       8.5 GB|      10.0 GB|
+|- Counter              |       2.5 GB|       3.0 GB|
 |– LCP array            |      10.8 GB|      12.2 GB|
 |**Kmers**              |             |             |
 |- k = 32               |        11.2G|        11.9G|
 |- k = 48               |        17.7G|        19.4G|
-|- k = 64               |        26.9G|        30.4G|
+|- k = 64               |        27.0G|        30.4G|
 
 The kmer counts do not include kmers containing character N, unlike in the earlier benchmarks.
