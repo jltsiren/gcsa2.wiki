@@ -1,12 +1,16 @@
 ##  Current version
 
-* New functionality: `locate(range, max_positions, results)` returns a random subset of matching positions in the query range.
+## Releases
+
+* ...
+
+### v1.2 (2018-05-10)
+
+* New functionality: `locate(range, max_positions, results)` returns a random subset of the matching positions in the query range.
 * Read and write data in smaller blocks to avoid the issue with >2 GB reads in GCC on macOS.
 * Delete temporary files when `std::exit()` is called.
 * Size limit is now the total for all temporary files. The default was increased to 2048 GB.
 * Faster index construction: faster preprocessing, better scheduling in `PathGraph::extend()`.
-
-## Releases
 
 ### v1.1 (2018-02-23)
 
