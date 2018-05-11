@@ -1,8 +1,8 @@
 ##  Current version
 
-## Releases
-
 * ...
+
+## Releases
 
 ### v1.2 (2018-05-10)
 
