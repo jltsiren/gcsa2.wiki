@@ -1,6 +1,6 @@
 ##  Current version
 
-* ...
+* Use deterministic shuffle in `locate(range, max_positions, results)` to avoid platform-specific behavior.
 
 ## Releases
 
