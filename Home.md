@@ -9,7 +9,7 @@
 
 ## Public interface
 
-Everything is in namespace `gcsa`.
+Everything is in namespace `gcsa`. Use linker option `-lgcsa2` to link against the GCSA2 library.
 
 * [algorithms.h](https://github.com/jltsiren/gcsa2/blob/master/include/gcsa/algorithms.h): Algorithms
   * Includes [gcsa.h](https://github.com/jltsiren/gcsa2/blob/master/include/gcsa/gcsa.h)
