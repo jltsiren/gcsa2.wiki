@@ -2,7 +2,7 @@
 
 * Use deterministic shuffle in `locate(range, max_positions, results)` to avoid platform-specific behavior.
 * Support for Clang.
-* Serialization and statistics fixes for empty indexes.
+* Construction, serialization, and statistics fixes for empty indexes.
 * Installation script.
 
 ## Releases
