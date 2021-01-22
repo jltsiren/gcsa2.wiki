@@ -4,6 +4,7 @@
 * Support for Clang.
 * Construction, serialization, and statistics fixes for empty indexes.
 * Installation script.
+* Uses the vgteam fork of SDSL.
 
 ## Releases
 
