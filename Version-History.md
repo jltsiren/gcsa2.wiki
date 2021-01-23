@@ -1,12 +1,16 @@
 ##  Current version
 
-* Use deterministic shuffle in `locate(range, max_positions, results)` to avoid platform-specific behavior.
-* Support for Clang.
-* Construction, serialization, and statistics fixes for empty indexes.
-* Installation script.
-* Uses the vgteam fork of SDSL.
+* ...
 
 ## Releases
+
+### v1.3 (2021-01-22)
+
+* Uses C++14 and the vgteam fork of SDSL.
+* Support for Clang.
+* Deterministic shuffle in `locate(range, max_positions, results)` to avoid platform-specific behavior.
+* Construction, serialization, and statistics fixes for empty indexes.
+* Installation script.
 
 ### v1.2 (2018-05-10)
 
