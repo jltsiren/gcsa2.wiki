@@ -10,7 +10,7 @@ There are several approaches to index construction:
 
 GCSA **samples** (stores explicitly) the **start nodes** of a path node if it cannot derive them from the only predecessor of the path node. On unary paths, we need **additional samples** for performance reasons. We sample the start nodes, if at least one of them is divisible by the **sample period**. The old behavior, where we sampled the **initial offsets** of each original node, can be achieved with sample period 1024.
 
-If GCSA construction encounters an **unrecoverable error** (e.g. a file cannot be opened), the program exits with `std::exit(EXIT_FAILURE)`.
+If GCSA construction encounters an **unrecoverable error**, the program exits with `std::exit(EXIT_SIZE_LIMIT_EXCEEDED)` (temporary disk usage exceeds the configured limit) or `std::exit(EXIT_FAILURE)` (other reasons).
 
 See also [[Data Model]] and [[Graph Formats]].
 
