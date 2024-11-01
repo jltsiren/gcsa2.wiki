@@ -52,10 +52,10 @@ The construction writes **status information** to `stderr`. There are four possi
 
 |Level                |Numerical|Description|
 |---------------------|:-------:|-----------|
-|`Verbosity::SILENT`  |        0|No status information|
+|`Verbosity::SILENT`  |        0|No status information (default)|
 |`Verbosity::BASIC`   |        1|Basic progress information and statistics on the input and the final index|
 |`Verbosity::EXTENDED`|        2|Adds intermediate statistics during construction|
-|`Verbosity::FULL`    |        3|Adds information on reading/writing/sorting/etc individual files (default)|
+|`Verbosity::FULL`    |        3|Adds information on reading/writing/sorting/etc individual files|
 
 ### Temporary files
 
