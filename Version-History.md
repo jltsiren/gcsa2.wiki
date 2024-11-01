@@ -1,6 +1,6 @@
 ##  Current version
 
-* ...
+* GCSA2 is now silent by default; adjust with `Verbosity::set()` if necessary.
 
 ## Releases
 
