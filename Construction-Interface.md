@@ -173,6 +173,8 @@ Most of the work is done inside the `GCSA` constructor, as the LCP array is also
 ## Serialization
 
 GCSA classes use the [SDSL](https://github.com/simongog/sdsl-lite) standards for serializing and loading structures.
+If sanity checks fail during loading, the function will throw `std::runtime_error`.
+This makes the behavior of GCSA2 consistent with GBWT and GBWTGraph.
 
 ```
 size_type serialize(std::ostream& out, sdsl::structure_tree_node* v = nullptr, std::string name = "") const
