@@ -1,5 +1,6 @@
 ##  Current version
 
+* Uses C++17.
 * GCSA2 is now silent by default; adjust with `Verbosity::set()` if necessary.
 * `GCSA::load()` and `LCPArray::load()` throw `std::runtime_error` if sanity checks fail.
 
