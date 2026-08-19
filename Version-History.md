@@ -1,10 +1,16 @@
 ##  Current version
 
-* Uses C++17.
-* GCSA2 is now silent by default; adjust with `Verbosity::set()` if necessary.
-* `GCSA::load()` and `LCPArray::load()` throw `std::runtime_error` if sanity checks fail.
+* ...
 
 ## Releases
+
+### v1.4 (2026-08-19)
+
+* Uses C++17.
+* Supports macOS on ARM.
+* GCSA2 is now silent by default; adjust with `Verbosity::set()` if necessary.
+* `GCSA::load()` and `LCPArray::load()` throw `std::runtime_error` if sanity checks fail.
+* General polishing.
 
 ### v1.3 (2021-01-22)
 
